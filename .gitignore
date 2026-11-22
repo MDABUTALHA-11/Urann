@@ -8,8 +8,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+**/node_modules
 server/node_modules
 dist
+**/dist
+Digital_AI_ Creator/
 dist-ssr
 *.local
 .env

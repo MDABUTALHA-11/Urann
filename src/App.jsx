@@ -79,6 +79,10 @@ import {
 } from './scholarshipsData.js'
 
 import ContinentsScholarships from './components/ContinentsScholarships'
+import RunningScholarshipsPage from './components/RunningScholarshipsPage'
+import UpcomingScholarshipsPage from './components/UpcomingScholarshipsPage'
+import ScholarshipCalculatorPage from './components/ScholarshipCalculatorPage'
+import './components/ScholarshipPages.css'
 import './App.css'
 
 // Official WhatsApp Community Group URL
@@ -318,7 +322,13 @@ function App() {
 
   // Interactive Student Tools Trigger
   const handleToolClick = (toolId) => {
-    if (toolId === 'cv-builder' || toolId === 'sop-generator') {
+    if (toolId === 'scholarship-calculator') {
+      navigateTo('calculator')
+    } else if (toolId === 'running-scholarships') {
+      navigateTo('running')
+    } else if (toolId === 'upcoming-scholarships') {
+      navigateTo('upcoming')
+    } else if (toolId === 'cv-builder' || toolId === 'sop-generator') {
       setShowTemplateDownloaderModal(true)
     } else if (toolId === 'scholarship-finder') {
       scrollToExplorer('all')
@@ -413,6 +423,30 @@ function App() {
               onClick={() => navigateTo('home')}
             >
               Home
+            </button>
+            <button
+              type="button"
+              className={`nav-item-link ${currentPage === 'running' ? 'active' : ''}`}
+              onClick={() => navigateTo('running')}
+              style={{ color: currentPage === 'running' ? '#dc2626' : '#dc2626', fontWeight: 800 }}
+            >
+              🔥 Running
+            </button>
+            <button
+              type="button"
+              className={`nav-item-link ${currentPage === 'upcoming' ? 'active' : ''}`}
+              onClick={() => navigateTo('upcoming')}
+              style={{ color: currentPage === 'upcoming' ? '#2563eb' : '#1d4ed8', fontWeight: 800 }}
+            >
+              📅 Upcoming
+            </button>
+            <button
+              type="button"
+              className={`nav-item-link ${currentPage === 'calculator' ? 'active' : ''}`}
+              onClick={() => navigateTo('calculator')}
+              style={{ color: currentPage === 'calculator' ? '#7c3aed' : '#6d28d9', fontWeight: 800 }}
+            >
+              🧮 Calculator
             </button>
             <button
               type="button"
@@ -538,6 +572,9 @@ function App() {
         {mobileMenuOpen && (
           <div className="mobile-nav-drawer">
             <button className={`mobile-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>🏠 Home</button>
+            <button className={`mobile-nav-link ${currentPage === 'running' ? 'active' : ''}`} onClick={() => navigateTo('running')} style={{ color: '#dc2626', fontWeight: 800 }}>🔥 Running Scholarships (Live Portals)</button>
+            <button className={`mobile-nav-link ${currentPage === 'upcoming' ? 'active' : ''}`} onClick={() => navigateTo('upcoming')} style={{ color: '#2563eb', fontWeight: 800 }}>📅 Upcoming Scholarships (2026/27)</button>
+            <button className={`mobile-nav-link ${currentPage === 'calculator' ? 'active' : ''}`} onClick={() => navigateTo('calculator')} style={{ color: '#7c3aed', fontWeight: 800 }}>🧮 Scholarship Math & Eligibility Calculator</button>
             <button className={`mobile-nav-link ${currentPage === 'services' ? 'active' : ''}`} onClick={() => navigateTo('services')}>🛠️ Standalone Services (Dedicated Page)</button>
             <button className={`mobile-nav-link ${currentPage === 'pricing' ? 'active' : ''}`} onClick={() => navigateTo('pricing')}>🏷️ Application Plans & Pricing (Dedicated Page)</button>
             <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => scrollToExplorer('all'), 80); }}>🎓 Scholarships (7 Continents)</button>
@@ -651,13 +688,21 @@ function App() {
                 <button
                   type="button"
                   className="btn-hero-video-glass"
-                  onClick={() => {
-                    const el = document.getElementById('pricing-plans')
-                    if (el) el.scrollIntoView({ behavior: 'smooth' })
-                  }}
+                  onClick={() => navigateTo('running')}
+                  style={{ background: 'rgba(220, 38, 38, 0.85)', color: '#ffffff', borderColor: '#ef4444' }}
                 >
-                  <Tag size={15} />
-                  <span>Application Plans ($20-$35)</span>
+                  <Clock size={15} />
+                  <span>🔥 Running Scholarships (Live)</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="btn-hero-video-glass"
+                  onClick={() => navigateTo('calculator')}
+                  style={{ background: 'rgba(124, 58, 237, 0.85)', color: '#ffffff', borderColor: '#a855f7' }}
+                >
+                  <GraduationCap size={15} />
+                  <span>🧮 Odds & Eligibility Calculator</span>
                 </button>
               </div>
 
@@ -1973,6 +2018,35 @@ function App() {
             </div>
           </section>
         )}
+
+        {/* ====================================================================
+            PAGE 4: RUNNING SCHOLARSHIPS (ACTIVE APPLICATION PORTALS)
+           ==================================================================== */}
+        {currentPage === 'running' && (
+          <RunningScholarshipsPage
+            onOpenPlanModal={(plan) => setSelectedPlanBookingModal(plan)}
+            onNavigate={navigateTo}
+          />
+        )}
+
+        {/* ====================================================================
+            PAGE 5: UPCOMING SCHOLARSHIPS (ANNUAL ROADMAP & SCHEDULES)
+           ==================================================================== */}
+        {currentPage === 'upcoming' && (
+          <UpcomingScholarshipsPage
+            onOpenPlanModal={(plan) => setSelectedPlanBookingModal(plan)}
+            onNavigate={navigateTo}
+          />
+        )}
+
+        {/* ====================================================================
+            PAGE 6: SCHOLARSHIP ELIGIBILITY & ODDS CALCULATOR (MATHEMATICAL ENGINE)
+           ==================================================================== */}
+        {currentPage === 'calculator' && (
+          <ScholarshipCalculatorPage
+            onNavigate={navigateTo}
+          />
+        )}
       </main>
 
       {/* ====================================================================
@@ -2026,6 +2100,9 @@ function App() {
             <div className="footer-col">
               <h4>Tools & Guides</h4>
               <div className="footer-links-list">
+                <button className="footer-link-btn" onClick={() => navigateTo('calculator')} style={{ color: '#a855f7', fontWeight: 700 }}>🧮 Scholarship Odds Calculator</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('running')} style={{ color: '#ef4444', fontWeight: 700 }}>🔥 Running Scholarships</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('upcoming')} style={{ color: '#38bdf8', fontWeight: 700 }}>📅 Upcoming Cycles (2026/27)</button>
                 <button className="footer-link-btn" onClick={() => setShowTemplateDownloaderModal(true)}>Academic CV Builder</button>
                 <button className="footer-link-btn" onClick={() => setShowTemplateDownloaderModal(true)}>SOP Generator</button>
                 <button className="footer-link-btn" onClick={() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }) }}>Global Solvency Calculator ($ USD)</button>

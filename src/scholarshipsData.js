@@ -1522,6 +1522,30 @@ export const STUDY_ABROAD_COUNTRIES = [
 // 10 Essential Student Tools for Study Abroad Success
 export const STUDENT_TOOLS = [
   {
+    id: 'scholarship-calculator',
+    title: '🧮 Scholarship Odds & Math Calculator',
+    icon: '🧮',
+    desc: 'Calculate which scholarships you can or cannot apply for with explicit mathematical threshold proofs.',
+    actionText: 'Calculate My Odds',
+    badge: 'Mathematical Engine'
+  },
+  {
+    id: 'running-scholarships',
+    title: '🔥 Running Scholarships & Portals',
+    icon: '🔥',
+    desc: 'Actively open government scholarships accepting submissions with verified direct application links.',
+    actionText: 'View Open Portals',
+    badge: 'Live Windows'
+  },
+  {
+    id: 'upcoming-scholarships',
+    title: '📅 12-Month Upcoming Calendar',
+    icon: '📅',
+    desc: 'Annual cycle roadmap for upcoming scholarships to prepare transcripts, IELTS, and references ahead.',
+    actionText: 'Explore Calendar',
+    badge: '2026/2027 Roadmap'
+  },
+  {
     id: 'scholarship-finder',
     title: 'Scholarship Finder',
     icon: '🎓',
