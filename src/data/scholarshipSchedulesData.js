@@ -15,6 +15,7 @@ import erasmusImg from '../assets/erasmus.png'
 import hungaricumImg from '../assets/hungaricum.png'
 import turkiyeImg from '../assets/turkiye.png'
 import commonwealthImg from '../assets/commonwealth.png'
+import umyIndonesiaImg from '../assets/umy_indonesia.jpg'
 
 export const RUNNING_SCHOLARSHIPS = [
   {
@@ -481,6 +482,65 @@ export const RUNNING_SCHOLARSHIPS = [
     ],
     applicationTips: 'You must apply early to a French university (by Nov/Dec) and request Eiffel nomination. The university committee screens candidates and submits the top nominees to Campus France.',
     portalInstructions: '1. Apply for admission to a French university offering Eiffel-eligible degrees. 2. Contact the International Relations office requesting Eiffel sponsorship. 3. University submits the dossier to Campus France by Jan 10.'
+  },
+  {
+    id: 'umy-indonesia-2027-running',
+    name: 'Universitas Muhammadiyah Yogyakarta (UMY) Scholarship 2027',
+    badge: '🔥 Batch 2 Open Now • 2027/2028 Intake',
+    status: 'Running',
+    portalUrl: 'https://internationaladmissions.umy.ac.id/',
+    infoUrl: 'https://internationaladmissions.umy.ac.id/scholarship-information/',
+    country: 'Indonesia',
+    flag: '🇮🇩',
+    continent: 'Asia',
+    image: umyIndonesiaImg,
+    logo: umyIndonesiaImg,
+    degrees: ['Bachelor', 'Master', 'PhD'],
+    fundingType: 'Full & Partial Scholarship Tiers',
+    financialBenefits: {
+      tuition: 'Full Tuition Fee Waiver (Full, Partial Plus & Partial tiers)',
+      stipend: 'Bachelor (S1): IDR 1,850,000/mo | Master (S2): IDR 2,350,000/mo | PhD (S3): IDR 2,600,000/mo (Full Scholarship)',
+      accommodation: 'Dormitory Accommodation (Full & Partial Plus tiers)',
+      insurance: 'Minor Health Treatment Coverage',
+      languagePrep: 'Indonesian Language Course (BIPA)'
+    },
+    schedule: {
+      openDate: 'Batch 2 Open: October 5, 2026 (Batch 3: Jan 1 – Mar 31, 2027 | Batch 4: Apr 1 – May 31, 2027)',
+      deadline: 'December 31, 2026 (Batch 2 Deadline — Batch 3 & 4 also available in 2027)',
+      evaluation: 'Two-stage selection: Document Evaluation & Interview (per batch)',
+      interview: 'Online Selection Interview after document screening',
+      results: 'Announced per batch (5 outcomes: Full, Partial Plus, Partial, Self-Funded, Rejected)',
+      visaAndTravel: 'Mid-2027 (Student Visa & Arrival Preparation)',
+      classStart: 'September 2027 (2027/2028 Academic Year)'
+    },
+    eligibilityRules: {
+      minCgpa: 2.75,
+      minCgpaPercent: 70,
+      maxAgeUg: 99,
+      maxAgeMaster: 99,
+      maxAgePhd: 99,
+      workExpYearsRequired: 0,
+      ieltsMandatory: false,
+      moiAccepted: true,
+      allowedNationalities: 'All international applicants (including Bangladesh)'
+    },
+    mathFormulaDetails: {
+      undergradThreshold: 'High school graduation certificate with strong academic record',
+      masterThreshold: 'Relevant Bachelor’s degree & official academic transcripts',
+      phdThreshold: 'Relevant Master’s degree, transcripts & Research Proposal',
+      ieltsRule: 'IELTS, TOEFL, Duolingo, or TOEIC accepted; language-test waiver possible for previous English-medium education (confirm waiver with UMY before applying)'
+    },
+    requiredDocuments: [
+      'Academic Certificates (High School for S1, Bachelor for S2, Master for S3)',
+      'Official Academic Transcripts (All study levels)',
+      'Valid Passport',
+      'Motivation Letter',
+      'English Proficiency Evidence (IELTS/TOEFL/Duolingo/TOEIC or confirmed English-medium waiver)',
+      'Two Recommendation Letters (Master’s & PhD applicants)',
+      'Research Proposal (PhD applicants only)'
+    ],
+    applicationTips: 'Applicants are initially considered for a Full Scholarship, but it is competitive and not guaranteed—outcomes include Full, Partial Plus, Partial, Self-Funded, or Rejected. Confirm English-medium waiver eligibility and verify latest stipend regulations on the official UMY portal before submitting. Batch 2 closes Dec 31, 2026, with Batch 3 (Jan–Mar 2027) and Batch 4 (Apr–May 2027) following.',
+    portalInstructions: '1. Visit internationaladmissions.umy.ac.id and register an applicant account. 2. Verify your email address. 3. Complete personal and academic details. 4. Select your preferred degree programme (S1/S2/S3). 5. Upload required documents and submit before the batch deadline. 6. Monitor email for interview updates.'
   }
 ]
 

@@ -17,10 +17,11 @@ import countryAustralia from './assets/country_australia.jpg'
 import countryCanada from './assets/country_canada.jpg'
 import countryUsa from './assets/country_usa.jpg'
 import countryTurkiye from './assets/country_turkiye.jpg'
+import umyIndonesiaImg from './assets/umy_indonesia.jpg'
 
 export const CONTINENTS = [
-  { id: 'all', name: 'All Continents', icon: '🌐', count: 35 },
-  { id: 'asia', name: 'Asia', icon: '🌏', count: 8 },
+  { id: 'all', name: 'All Continents', icon: '🌐', count: 36 },
+  { id: 'asia', name: 'Asia', icon: '🌏', count: 9 },
   { id: 'europe', name: 'Europe', icon: '🌍', count: 11 },
   { id: 'north-america', name: 'North America', icon: '🌎', count: 3 },
   { id: 'south-america', name: 'South America', icon: '🌎', count: 4 },
@@ -343,6 +344,50 @@ export const SCHOLARSHIPS_DATA = [
       cgpaTarget: '3.00+ out of 4.00',
       attestation: 'Education Board & MOFA attestation of degree certificates',
       timeline: 'Typically opens in May/June each calendar year'
+    }
+  },
+  {
+    id: 'umy-indonesia-2027',
+    name: 'Universitas Muhammadiyah Yogyakarta (UMY) Scholarship 2027',
+    shortName: 'UMY Indonesia',
+    country: 'Indonesia',
+    countryCode: 'ID',
+    continent: 'asia',
+    flag: '🇮🇩',
+    image: umyIndonesiaImg,
+    degree: "Bachelor's (S1), Master's (S2) & PhD (S3)",
+    degreeLevel: 'All Degrees',
+    fundingType: 'Fully Funded',
+    coverage: {
+      tuition: true,
+      stipend: true,
+      accommodation: true,
+      airfare: false,
+      healthInsurance: true
+    },
+    stipendAmount: 'IDR 1,850,000 (S1) | IDR 2,350,000 (S2) | IDR 2,600,000 (S3) / month',
+    deadline: '31 December 2026 (Batch 2) | Batch 3 & 4 in 2027',
+    status: 'Open',
+    officialSource: 'internationaladmissions.umy.ac.id',
+    officialUrl: 'https://internationaladmissions.umy.ac.id/',
+    badge: '✓ Official Source',
+    popular: true,
+    subject: 'All Eligible Undergraduate, Master’s & Doctoral Programmes',
+    ieltsRequired: false,
+    ieltsNote: 'IELTS, TOEFL, Duolingo, or TOEIC accepted. Applicants with previous English-medium education may be eligible for a language-test waiver (confirm with UMY before applying).',
+    eligibility: 'International applicants (all countries, including Bangladesh) with high school graduation (S1), relevant bachelor’s (S2), or relevant master’s (S3), English proficiency, and ability to attend document evaluation & interview.',
+    description: 'The 2027/2028 UMY International Students Scholarship offers tuition waiver, monthly living stipend, dormitory accommodation, minor health treatment, and Indonesian Language Course (BIPA). Applicants are initially considered for a Full Scholarship, with five possible outcomes (Full, Partial Plus, Partial, Self-Funded, Rejected) based on document evaluation and interview.',
+    perks: [
+      'Full Tuition Fee Waiver',
+      'Monthly Stipend: IDR 1.85M (S1) / 2.35M (S2) / 2.6M (S3)',
+      'Dormitory Accommodation & Minor Health Treatment',
+      'Indonesian Language Course (BIPA)'
+    ],
+    bdSpecifics: {
+      embassy: 'Embassy of the Republic of Indonesia in Dhaka, Road 53, Gulshan-2',
+      cgpaTarget: 'Strong academic record (High school / Bachelor / Master transcripts)',
+      attestation: 'Academic certificates, transcripts, passport, motivation letter (+ 2 rec letters for S2/S3 & research proposal for S3)',
+      timeline: 'Batch 2: Oct 5 – Dec 31, 2026 | Batch 3: Jan 1 – Mar 31, 2027 | Batch 4: Apr 1 – May 31, 2027 (Starts Sept 2027)'
     }
   },
 

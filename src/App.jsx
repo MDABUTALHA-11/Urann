@@ -54,7 +54,9 @@ import {
   VolumeX,
   CreditCard,
   AlertCircle,
-  Loader2
+  Loader2,
+  Bookmark,
+  Smartphone
 } from 'lucide-react'
 
 // Demo Template Generator Helpers
@@ -82,6 +84,11 @@ import ContinentsScholarships from './components/ContinentsScholarships'
 import RunningScholarshipsPage from './components/RunningScholarshipsPage'
 import UpcomingScholarshipsPage from './components/UpcomingScholarshipsPage'
 import ScholarshipCalculatorPage from './components/ScholarshipCalculatorPage'
+import WorldMapSection from './components/WorldMapSection'
+import ScholarshipMatchQuiz from './components/ScholarshipMatchQuiz'
+import ShortlistDrawer from './components/ShortlistDrawer'
+import AppDownloadModal, { AppDownloadBanner } from './components/AppDownloadModal'
+import { ScrollReveal } from './components/MotionEffects'
 import './components/ScholarshipPages.css'
 import './App.css'
 
@@ -161,8 +168,122 @@ function App() {
   const [paymentSuccessOrder, setPaymentSuccessOrder] = useState(null)
   const [paymentStatusNotice, setPaymentStatusNotice] = useState(null)
 
+  // App Download & PWA Install State
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null)
+  const [isAppInstalled, setIsAppInstalled] = useState(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true)
+  )
+  const [showAppDownloadModal, setShowAppDownloadModal] = useState(false)
+  const [appDownloadPlatform, setAppDownloadPlatform] = useState('android')
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault()
+      setDeferredInstallPrompt(e)
+    }
+    const handleAppInstalled = () => {
+      setIsAppInstalled(true)
+      setDeferredInstallPrompt(null)
+    }
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+    window.addEventListener('appinstalled', handleAppInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      window.removeEventListener('appinstalled', handleAppInstalled)
+    }
+  }, [])
+
+  const triggerNativeAppInstall = async () => {
+    if (!deferredInstallPrompt) {
+      setShowAppDownloadModal(true)
+      return
+    }
+    deferredInstallPrompt.prompt()
+    const choiceResult = await deferredInstallPrompt.userChoice
+    if (choiceResult.outcome === 'accepted') {
+      setDeferredInstallPrompt(null)
+    }
+  }
+
+  const openAppDownloadModal = (platform = 'android') => {
+    setAppDownloadPlatform(platform)
+    setShowAppDownloadModal(true)
+  }
+
+  // Saved Shortlist & Application Tracker State (persisted in localStorage)
+  const [showShortlistDrawer, setShowShortlistDrawer] = useState(false)
+  const [savedScholarshipIds, setSavedScholarshipIds] = useState(() => {
+    try {
+      const raw = localStorage.getItem('uraan_saved_scholarships')
+      return raw ? JSON.parse(raw) : []
+    } catch {
+      return []
+    }
+  })
+  const [shortlistTracker, setShortlistTracker] = useState(() => {
+    try {
+      const raw = localStorage.getItem('uraan_shortlist_tracker')
+      return raw ? JSON.parse(raw) : {}
+    } catch {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('uraan_saved_scholarships', JSON.stringify(savedScholarshipIds))
+    } catch {}
+  }, [savedScholarshipIds])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('uraan_shortlist_tracker', JSON.stringify(shortlistTracker))
+    } catch {}
+  }, [shortlistTracker])
+
+  const toggleSaveScholarship = (id) => {
+    setSavedScholarshipIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    )
+  }
+
+  const updateShortlistStatus = (id, status) => {
+    setShortlistTracker((prev) => ({
+      ...prev,
+      [id]: { ...(prev[id] || { docs: {} }), status }
+    }))
+  }
+
+  const toggleShortlistDoc = (id, docId) => {
+    setShortlistTracker((prev) => {
+      const current = prev[id] || { status: 'Researching', docs: {} }
+      return {
+        ...prev,
+        [id]: {
+          ...current,
+          docs: { ...current.docs, [docId]: !current.docs?.[docId] }
+        }
+      }
+    })
+  }
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
+    const pageParam = params.get('page')
+    const scholarshipParam = params.get('scholarship')
+
+    if (pageParam && ['home', 'running', 'upcoming', 'calculator', 'templates', 'tracker', 'about', 'contact', 'privacy', 'terms'].includes(pageParam)) {
+      setCurrentPage(pageParam)
+    }
+
+    if (scholarshipParam && pageParam !== 'running') {
+      const matchedScholarship = SCHOLARSHIPS_DATA.find((s) => s.id === scholarshipParam)
+      if (matchedScholarship) {
+        setSelectedScholarshipModal(matchedScholarship)
+      }
+    }
+
     const paymentStatus = params.get('payment_status')
     const tranId = params.get('tran_id')
     const sessionId = params.get('session_id')
@@ -541,6 +662,30 @@ function App() {
             </button>
 
             <button
+              className="btn-shortlist-nav"
+              onClick={() => setShowShortlistDrawer(true)}
+              title="View My Saved Scholarship Shortlist"
+            >
+              <Bookmark size={14} fill={savedScholarshipIds.length > 0 ? 'currentColor' : 'none'} />
+              <span>Saved ({savedScholarshipIds.length})</span>
+            </button>
+
+            <button
+              className="btn-download-app-nav"
+              onClick={() => {
+                if (deferredInstallPrompt) {
+                  triggerNativeAppInstall()
+                } else {
+                  openAppDownloadModal('android')
+                }
+              }}
+              title="Download & Install Uraan App"
+            >
+              <Smartphone size={14} />
+              <span>{isAppInstalled ? 'App Ready' : 'Get App'}</span>
+            </button>
+
+            <button
               className="btn-download-templates-nav"
               onClick={() => setShowTemplateDownloaderModal(true)}
               title="Download Demo CV, Motivation Letter & SOP with Given Name"
@@ -581,6 +726,8 @@ function App() {
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowTemplateDownloaderModal(true); }}>📄 Free CV, Motivation & SOP Builder</button>
             <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }}>💰 Solvency Calculator ($ USD)</button>
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowVisaDhakaModal(true); }}>🛂 Dhaka Visa & Attestation Guide</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowShortlistDrawer(true); }}>🔖 My Saved Shortlist ({savedScholarshipIds.length})</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); openAppDownloadModal('android'); }} style={{ color: '#2563eb', fontWeight: 800 }}>📱 Download Uraan App</button>
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowCommunityModal(true); }}>💬 Join Official WhatsApp Community</button>
           </div>
         )}
@@ -593,8 +740,16 @@ function App() {
         {currentPage === 'home' && (
           <>
             {/* ====================================================================
+                INTERACTIVE WORLD MAP UNDER NAVBAR
+               ==================================================================== */}
+            <WorldMapSection
+              savedIds={savedScholarshipIds}
+              onToggleSave={toggleSaveScholarship}
+              onSelectScholarship={(sch) => setSelectedScholarshipModal(sch)}
+            />
+
+            {/* ====================================================================
                 HERO VIDEO BANNER: Student Journey Video with Cinematic Text Overlay
-                Positioned directly after the Navbar
                ==================================================================== */}
         <section className="hero-video-banner-section" aria-label="Student Journey Video Banner">
           <div className="hero-video-wrapper">
@@ -970,6 +1125,17 @@ function App() {
         />
 
         {/* ====================================================================
+            SMART SCHOLARSHIP MATCHMAKER QUIZ
+           ==================================================================== */}
+        <ScrollReveal variant="up" delay={80}>
+          <ScholarshipMatchQuiz
+            savedIds={savedScholarshipIds}
+            onToggleSave={toggleSaveScholarship}
+            onSelectScholarship={(sch) => setSelectedScholarshipModal(sch)}
+          />
+        </ScrollReveal>
+
+        {/* ====================================================================
             POPULAR FULLY FUNDED SCHOLARSHIPS SECTION
            ==================================================================== */}
         <section id="popular-scholarships" className="section-popular-scholarships">
@@ -1033,12 +1199,24 @@ function App() {
                     Deadline: <strong>{pop.deadline}</strong>
                   </div>
 
-                  <button
-                    className="btn-pop-view"
-                    onClick={() => setSelectedScholarshipModal(pop)}
-                  >
-                    <span>View Scholarship →</span>
-                  </button>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <button
+                      className="btn-pop-view"
+                      style={{ flex: 1 }}
+                      onClick={() => setSelectedScholarshipModal(pop)}
+                    >
+                      <span>View Scholarship →</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn-pop-save ${savedScholarshipIds.includes(pop.id) ? 'saved' : ''}`}
+                      onClick={() => toggleSaveScholarship(pop.id)}
+                      title={savedScholarshipIds.includes(pop.id) ? 'Saved in Shortlist' : 'Save to Shortlist'}
+                      aria-label="Save scholarship"
+                    >
+                      <Bookmark size={16} fill={savedScholarshipIds.includes(pop.id) ? 'currentColor' : 'none'} />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -2047,6 +2225,18 @@ function App() {
             onNavigate={navigateTo}
           />
         )}
+
+        {/* ====================================================================
+            APP DOWNLOAD PROMO BANNER (PWA / ANDROID / iOS / DESKTOP)
+           ==================================================================== */}
+        <ScrollReveal variant="up">
+          <AppDownloadBanner
+            canNativeInstall={Boolean(deferredInstallPrompt)}
+            isInstalled={isAppInstalled}
+            onTriggerInstall={triggerNativeAppInstall}
+            onOpenDownloadModal={openAppDownloadModal}
+          />
+        </ScrollReveal>
       </main>
 
       {/* ====================================================================
@@ -3405,6 +3595,31 @@ function App() {
           <span className="whatsapp-notif-pill">1</span>
         </button>
       </aside>
+      {/* ====================================================================
+          MY SAVED SCHOLARSHIP SHORTLIST DRAWER
+         ==================================================================== */}
+      <ShortlistDrawer
+        isOpen={showShortlistDrawer}
+        onClose={() => setShowShortlistDrawer(false)}
+        savedIds={savedScholarshipIds}
+        trackerState={shortlistTracker}
+        onRemoveSaved={(id) => toggleSaveScholarship(id)}
+        onUpdateStatus={updateShortlistStatus}
+        onToggleDoc={toggleShortlistDoc}
+        onOpenScholarship={(sch) => setSelectedScholarshipModal(sch)}
+      />
+
+      {/* ====================================================================
+          APP DOWNLOAD & INSTALL MODAL
+         ==================================================================== */}
+      <AppDownloadModal
+        isOpen={showAppDownloadModal}
+        initialPlatform={appDownloadPlatform}
+        onClose={() => setShowAppDownloadModal(false)}
+        canNativeInstall={Boolean(deferredInstallPrompt)}
+        isInstalled={isAppInstalled}
+        onTriggerInstall={triggerNativeAppInstall}
+      />
     </div>
   )
 }

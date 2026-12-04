@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import {
   Search,
   Calendar,
@@ -25,6 +25,14 @@ export default function RunningScholarshipsPage() {
   const [selectedContinent, setSelectedContinent] = useState('all')
   const [selectedScholarshipModal, setSelectedScholarshipModal] = useState(null)
   const [activeTab, setActiveTab] = useState('cards') // 'cards' | 'schedule-table'
+
+  useEffect(() => {
+    const schParam = new URLSearchParams(window.location.search).get('scholarship')
+    if (schParam) {
+      const matched = RUNNING_SCHOLARSHIPS.find((s) => s.id === schParam)
+      if (matched) setSelectedScholarshipModal(matched)
+    }
+  }, [])
 
   const filteredScholarships = useMemo(() => {
     return RUNNING_SCHOLARSHIPS.filter((sch) => {
