@@ -1,6 +1,6 @@
 // Uraan PWA Service Worker
-const CACHE_NAME = 'uraan-app-v2'
-const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/uraan-logo.jpeg']
+const CACHE_NAME = 'uraan-app-v3'
+const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/uraan-logo.jpeg']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

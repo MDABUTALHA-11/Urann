@@ -15,16 +15,16 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/uraan-logo.jpeg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "/uraan-logo.jpeg",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
@@ -33,21 +33,21 @@
       "short_name": "Running",
       "description": "View active scholarship portals open right now",
       "url": "/?page=running",
-      "icons": [{ "src": "/uraan-logo.jpeg", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Scholarship Calculator",
       "short_name": "Calculator",
       "description": "Calculate your scholarship eligibility math",
       "url": "/?page=calculator",
-      "icons": [{ "src": "/uraan-logo.jpeg", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Upcoming Cycles",
       "short_name": "Upcoming",
       "description": "12-month upcoming scholarship roadmap",
       "url": "/?page=upcoming",
-      "icons": [{ "src": "/uraan-logo.jpeg", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
