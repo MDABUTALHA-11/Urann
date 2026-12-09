@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
-import uraanLogo from './assets/uraan_logo.png'
+import uraanLogo from './assets/uraan_logo.jpeg'
 import heroVideo from './assets/student_journey.mp4'
 import avatarAyesha from './assets/avatar_ayesha.jpg'
 import avatarRakib from './assets/avatar_rakib.jpg'
@@ -56,8 +56,10 @@ import {
   AlertCircle,
   Loader2,
   Bookmark,
-  Smartphone
+  Smartphone,
+  User
 } from 'lucide-react'
+import StudentProfileModal, { getDefaultTimeline } from './components/StudentProfileModal'
 
 // Demo Template Generator Helpers
 import {
@@ -241,6 +243,44 @@ function App() {
       localStorage.setItem('uraan_shortlist_tracker', JSON.stringify(shortlistTracker))
     } catch {}
   }, [shortlistTracker])
+
+  // Student Profile & Goal Timeline State
+  const [showStudentProfileModal, setShowStudentProfileModal] = useState(false)
+  const [studentProfile, setStudentProfile] = useState(() => {
+    try {
+      const raw = localStorage.getItem('uraan_student_profile')
+      return raw ? JSON.parse(raw) : {
+        name: '',
+        about: '',
+        countryToRead: 'Germany',
+        customCountry: '',
+        targetDate: '',
+        avatar: ''
+      }
+    } catch {
+      return { name: '', about: '', countryToRead: 'Germany', customCountry: '', targetDate: '', avatar: '' }
+    }
+  })
+  const [studentTimeline, setStudentTimeline] = useState(() => {
+    try {
+      const raw = localStorage.getItem('uraan_student_timeline')
+      return raw ? JSON.parse(raw) : getDefaultTimeline('Germany')
+    } catch {
+      return getDefaultTimeline('Germany')
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('uraan_student_profile', JSON.stringify(studentProfile))
+    } catch {}
+  }, [studentProfile])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('uraan_student_timeline', JSON.stringify(studentTimeline))
+    } catch {}
+  }, [studentTimeline])
 
   const toggleSaveScholarship = (id) => {
     setSavedScholarshipIds((prev) =>
@@ -695,6 +735,21 @@ function App() {
             </button>
 
             <button
+              className="btn-student-profile-nav"
+              onClick={() => setShowStudentProfileModal(true)}
+              title="Open Student Profile & Goal Timeline"
+            >
+              {studentProfile.avatar ? (
+                <img src={studentProfile.avatar} alt={studentProfile.name || 'Student'} className="nav-profile-avatar" />
+              ) : (
+                <User size={14} />
+              )}
+              <span>
+                {studentProfile.name ? studentProfile.name.split(' ')[0] : 'Profile'} ({studentTimeline.filter((m) => m.status === 'completed').length}/{studentTimeline.length})
+              </span>
+            </button>
+
+            <button
               className="btn-join-community"
               onClick={() => setShowCommunityModal(true)}
               title="Join Uraan Community & WhatsApp Group"
@@ -727,6 +782,7 @@ function App() {
             <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }}>💰 Solvency Calculator ($ USD)</button>
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowVisaDhakaModal(true); }}>🛂 Dhaka Visa & Attestation Guide</button>
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowShortlistDrawer(true); }}>🔖 My Saved Shortlist ({savedScholarshipIds.length})</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowStudentProfileModal(true); }}>👤 Student Profile & Goal Timeline</button>
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); openAppDownloadModal('android'); }} style={{ color: '#2563eb', fontWeight: 800 }}>📱 Download Uraan App</button>
             <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowCommunityModal(true); }}>💬 Join Official WhatsApp Community</button>
           </div>
@@ -3619,6 +3675,18 @@ function App() {
         canNativeInstall={Boolean(deferredInstallPrompt)}
         isInstalled={isAppInstalled}
         onTriggerInstall={triggerNativeAppInstall}
+      />
+
+      {/* ====================================================================
+          STUDENT PROFILE & GOAL TIMELINE MODAL
+         ==================================================================== */}
+      <StudentProfileModal
+        isOpen={showStudentProfileModal}
+        onClose={() => setShowStudentProfileModal(false)}
+        profile={studentProfile}
+        onSaveProfile={setStudentProfile}
+        timeline={studentTimeline}
+        onSaveTimeline={setStudentTimeline}
       />
     </div>
   )

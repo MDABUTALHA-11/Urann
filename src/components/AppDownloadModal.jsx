@@ -12,7 +12,7 @@ import {
   Zap,
   Share
 } from 'lucide-react'
-import uraanLogo from '../assets/uraan_logo.png'
+import uraanLogo from '../assets/uraan_logo.jpeg'
 
 export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNativeInstall, isInstalled }) {
   return (
