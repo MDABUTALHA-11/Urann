@@ -174,12 +174,16 @@ img {
   border-bottom: 1px solid var(--border);
 }
 
+.site-header .container {
+  width: min(1420px, calc(100% - 32px));
+}
+
 .nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 70px;
-  gap: 20px;
+  gap: 12px;
 }
 
 .brand-logo {
@@ -245,20 +249,24 @@ img {
 .desktop-nav-menu {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .nav-item-link {
   position: relative;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #475569;
-  padding: 8px 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  padding: 6px 4px;
   transition: color 0.15s ease;
   background: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .app.dark .nav-item-link {
@@ -288,7 +296,8 @@ img {
 .nav-actions-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .nav-icon-btn {
@@ -3320,7 +3329,11 @@ img {
   .mobile-nav-toggle {
     display: flex !important;
   }
-  .nav-container {
+  .site-header .container {
+  width: min(1420px, calc(100% - 32px));
+}
+
+.nav-container {
     min-height: 64px;
     gap: 12px;
   }
@@ -3677,7 +3690,11 @@ img {
   .site-header {
     padding: 0;
   }
-  .nav-container {
+  .site-header .container {
+  width: min(1420px, calc(100% - 32px));
+}
+
+.nav-container {
     min-height: 60px;
     gap: 8px;
   }
@@ -4169,7 +4186,7 @@ img {
     width: min(1240px, calc(100% - 48px));
   }
   .desktop-nav-menu {
-    gap: 22px;
+    gap: 10px;
   }
   .popular-sch-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -4265,7 +4282,11 @@ button, a, input, select, textarea {
   .container {
     width: calc(100% - 18px);
   }
-  .nav-container {
+  .site-header .container {
+  width: min(1420px, calc(100% - 32px));
+}
+
+.nav-container {
     min-height: 56px;
     gap: 4px;
   }
@@ -5998,14 +6019,9 @@ h1, h2, h3, h4, .brand-name, .hero-title, .section-title {
   border: 1.5px solid #ffffff;
 }
 
-/* Global Red (#dc2626 -> #991b1b) & Green (#16a34a -> #15803d) Button Theme */
-button,
-.btn,
-[class*="btn-"],
-[class*=" btn-"],
-a.wa-community-link-btn,
-a.hero-cta-btn,
-a.portal-btn {
+/* Global Red (#dc2626 -> #991b1b) & Green (#16a34a -> #15803d) Button Theme (Main content & Modals only; never Navbar/Footer) */
+main :is(button, .btn, [class*="btn-"], [class*=" btn-"], a.wa-community-link-btn, a.hero-cta-btn, a.portal-btn),
+.modal-overlay :is(button, .btn, [class*="btn-"], [class*=" btn-"], a.wa-community-link-btn, a.hero-cta-btn, a.portal-btn) {
   background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
   background-color: #dc2626 !important;
   color: #ffffff !important;
@@ -6018,91 +6034,88 @@ a.portal-btn {
 }
 
 /* Alternate unclassed sibling buttons & assign Green to Apply/Download/Secondary/Confirm buttons */
-button:nth-of-type(even),
-.btn-download-templates-nav,
-.btn-download-app-nav,
-.btn-shortlist-nav,
-.btn-hero-video-secondary,
-.btn-hero-video-glass,
-.btn-hero-primary,
-.btn-card-official-apply,
-.btn-pop-view,
-.btn-pop-save,
-.btn-cta-white,
-.btn-wa-direct-join,
-.btn-pkg-hero,
-.btn-add-service,
-.btn-pricing-main-wa,
-.btn-book-service-card,
-.btn-globe-secondary,
-.btn-app-download-platform,
-.btn-app-native-install,
-.btn-direct-apply,
-.btn-upcoming-portal-link,
-.btn-modal-portal-direct,
-.btn-modal-apply-link,
-.btn-print-summary,
-.btn-toggle-breakdown,
-.filter-chip-pill,
-.nav-icon-btn,
-.btn-explore,
-.btn-view-details,
-.btn-upcoming-details,
-a.wa-community-link-btn,
-a.portal-btn {
+main button:nth-of-type(even),
+.modal-overlay button:nth-of-type(even),
+main :is(
+  .btn-hero-video-secondary,
+  .btn-hero-video-glass,
+  .btn-hero-primary,
+  .btn-card-official-apply,
+  .btn-pop-view,
+  .btn-pop-save,
+  .btn-cta-white,
+  .btn-wa-direct-join,
+  .btn-pkg-hero,
+  .btn-add-service,
+  .btn-pricing-main-wa,
+  .btn-book-service-card,
+  .btn-globe-secondary,
+  .btn-app-download-platform,
+  .btn-app-native-install,
+  .btn-direct-apply,
+  .btn-upcoming-portal-link,
+  .btn-print-summary,
+  .btn-toggle-breakdown,
+  .filter-chip-pill,
+  .btn-explore,
+  .btn-view-details,
+  .btn-upcoming-details,
+  a.wa-community-link-btn,
+  a.portal-btn
+),
+.modal-overlay :is(
+  .btn-modal-portal-direct,
+  .btn-modal-apply-link,
+  .btn-wa-direct-join
+) {
   background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
   background-color: #16a34a !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
 }
 
-/* Explicitly keep Red on primary/featured/community/reset/close/active-tab buttons */
-button:nth-of-type(odd).btn-join-community,
-.btn-join-community,
-.btn-hero-video-primary,
-.finder-cta-btn,
-.btn-hero-secondary,
-.btn-card-view-details,
-.btn-explore-country,
-.btn-cta-ghost,
-.btn-pricing-cta,
-.btn-pricing-main-white,
-.btn-globe-primary,
-.btn-app-download-primary,
-.btn-student-profile-nav,
-.btn-form-reset,
-.btn-modal-close,
-.continent-tab-btn.active,
-.database-filters button.active,
-.filter-chip-pill.active,
-.btn-pop-save.saved {
+/* Explicitly keep Red on primary/featured/reset/close/active-tab buttons */
+main :is(
+  .btn-hero-video-primary,
+  .finder-cta-btn,
+  .btn-hero-secondary,
+  .btn-card-view-details,
+  .btn-explore-country,
+  .btn-cta-ghost,
+  .btn-pricing-cta,
+  .btn-pricing-main-white,
+  .btn-globe-primary,
+  .btn-app-download-primary,
+  .btn-form-reset,
+  .continent-tab-btn.active,
+  .database-filters button.active,
+  .filter-chip-pill.active,
+  .btn-pop-save.saved
+),
+.modal-overlay :is(
+  .btn-modal-close
+) {
   background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
   background-color: #dc2626 !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(153, 27, 27, 0.3);
 }
 
-button:hover:not(:disabled),
-.btn:hover,
-[class*="btn-"]:hover,
-[class*=" btn-"]:hover,
-a.wa-community-link-btn:hover,
-a.hero-cta-btn:hover,
-a.portal-btn:hover {
+main :is(button:hover:not(:disabled), .btn:hover, [class*="btn-"]:hover, [class*=" btn-"]:hover, a.wa-community-link-btn:hover, a.hero-cta-btn:hover, a.portal-btn:hover),
+.modal-overlay :is(button:hover:not(:disabled), .btn:hover, [class*="btn-"]:hover, [class*=" btn-"]:hover, a.wa-community-link-btn:hover, a.hero-cta-btn:hover, a.portal-btn:hover) {
   filter: brightness(1.12);
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(153, 27, 27, 0.36), 0 8px 22px rgba(21, 128, 61, 0.32) !important;
 }
 
-button:active:not(:disabled),
-.btn:active,
-[class*="btn-"]:active,
-[class*=" btn-"]:active {
+main :is(button:active:not(:disabled), .btn:active, [class*="btn-"]:active, [class*=" btn-"]:active),
+.modal-overlay :is(button:active:not(:disabled), .btn:active, [class*="btn-"]:active, [class*=" btn-"]:active) {
   transform: translateY(0);
   filter: brightness(0.96);
 }
 
-button:disabled {
+main button:disabled,
+.modal-overlay button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
