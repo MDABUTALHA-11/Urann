@@ -3698,13 +3698,13 @@ img {
   .site-header {
     padding: 0;
   }
-  .site-header .container {
-  width: min(1420px, calc(100% - 32px));
-}
 
-.nav-container {
+  .nav-container {
     min-height: 60px;
     gap: 8px;
+  }
+  .nav-actions-group {
+    gap: 5px;
   }
   .brand-cap-wrap {
     width: 36px;
@@ -3714,18 +3714,20 @@ img {
     font-size: 1.25rem;
   }
   .btn-download-templates-nav {
-    padding: 7px 10px;
+    padding: 7px 9px;
     font-size: 0.78rem;
   }
-  .btn-download-templates-nav span {
-    display: none;
-  }
-  .btn-join-community {
-    padding: 7px 12px;
-    font-size: 0.8rem;
-  }
+  .btn-download-templates-nav span,
+  .btn-student-profile-nav span,
   .btn-join-community span {
     display: none;
+  }
+  .btn-student-profile-nav {
+    padding: 6px 8px;
+  }
+  .btn-join-community {
+    padding: 7px 10px;
+    font-size: 0.8rem;
   }
   .mobile-nav-toggle {
     display: flex;
@@ -3751,12 +3753,15 @@ img {
   }
 
   /* Hero Video Section */
+  .hero-video-banner-section {
+    padding: 28px 0;
+  }
   .hero-video-wrapper {
-    min-height: 480px;
-    max-height: 85vh;
+    min-height: auto;
+    max-height: none;
   }
   .hero-video-content-container {
-    padding: 36px 14px 48px;
+    padding: 0;
   }
   .hero-video-badge {
     font-size: 0.76rem;
@@ -4287,16 +4292,18 @@ button, a, input, select, textarea {
 
 /* Extra Small Phones (<= 420px) */
 @media (max-width: 420px) {
-  .container {
+  .container,
+  .site-header .container {
     width: calc(100% - 18px);
   }
-  .site-header .container {
-  width: min(1420px, calc(100% - 32px));
-}
 
-.nav-container {
+  .nav-container {
     min-height: 56px;
     gap: 4px;
+  }
+  .btn-download-templates-nav,
+  .btn-download-app-nav {
+    display: none;
   }
   .brand-cap-wrap {
     width: 32px;
