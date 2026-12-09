@@ -2,7 +2,7 @@
    CONTINENTS SCHOLARSHIPS COMPONENT STYLES
    Uraan - 7 Continents Database
    Color System: Yellow, Red & Green Palette with Crisp White Cards
-   Strict Rule: Buttons are Yellow or Red (No Blue)
+   Strict Rule: Buttons are Red or Green (No Yellow/Blue)
    Feature: Continuous Right-to-Left Animation Marquee
    ========================================================================== */
 
@@ -319,11 +319,11 @@
   gap: 10px;
 }
 
-/* Control buttons: strict Yellow / Red rule */
+/* Control buttons: strict Red / Green rule */
 .marquee-ctrl-btn {
-  background: #fef08a;
-  color: #854d0e;
-  border: 1.5px solid #facc15;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border: 1.5px solid #15803d;
   padding: 7px 14px;
   border-radius: 10px;
   font-size: 0.82rem;
@@ -334,15 +334,15 @@
   gap: 6px;
   transition: all 0.15s ease;
   font-family: inherit;
-  box-shadow: 0 2px 6px rgba(234, 179, 8, 0.15);
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.22);
 }
 
 .marquee-ctrl-btn:hover {
-  background: #fde047;
-  color: #713f12;
-  border-color: #eab308;
+  background: #166534;
+  color: #ffffff;
+  border-color: #14532d;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(234, 179, 8, 0.25);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.32);
 }
 
 .marquee-ctrl-btn.active {
@@ -664,16 +664,16 @@
 
 .database-filters button:hover,
 .database-filters select:hover {
-  background: #fefce8;
-  color: #b45309;
-  border-color: #facc15;
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #22c55e;
 }
 
 .database-filters button.active,
 .database-filters select:focus {
-  background: #fef08a;
-  color: #713f12;
-  border-color: #eab308;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #ffffff;
+  border-color: #991b1b;
   outline: none;
 }
 
@@ -753,31 +753,31 @@
   color: #1e293b;
 }
 
-/* View Details Button: YELLOW CTA (Rule: Yellow or Red, not blue) */
+/* View Details Button: GREEN CTA (Rule: Red or Green) */
 .view-btn {
-  background: #facc15;
-  color: #713f12;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
   font-weight: 800;
   font-size: 0.84rem;
   padding: 8px 16px;
   border-radius: 10px;
-  border: 1.5px solid #ca8a04;
+  border: 1.5px solid #15803d;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 2px 8px rgba(234, 179, 8, 0.22);
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .view-btn:hover {
-  background: #eab308;
-  color: #451a03;
-  border-color: #a16207;
+  background: #166534;
+  color: #ffffff;
+  border-color: #14532d;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.38);
 }
 
 /* Empty State */

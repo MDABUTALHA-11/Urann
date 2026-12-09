@@ -114,22 +114,39 @@ function App() {
   const [isPlaying, setIsPlaying] = useState(true)
   const [isMuted, setIsMuted] = useState(true)
 
-  const togglePlayPause = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause()
+  useEffect(() => {
+    const videoEl = videoRef.current
+    if (!videoEl) return
+    videoEl.muted = true
+    const playPromise = videoEl.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
         setIsPlaying(false)
+      })
+    }
+  }, [])
+
+  const togglePlayPause = () => {
+    const videoEl = videoRef.current
+    if (!videoEl) return
+    if (videoEl.paused) {
+      const playPromise = videoEl.play()
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false))
       } else {
-        videoRef.current.play()
         setIsPlaying(true)
       }
+    } else {
+      videoEl.pause()
+      setIsPlaying(false)
     }
   }
 
   const toggleMute = () => {
     if (videoRef.current) {
-      videoRef.current.muted = !isMuted
-      setIsMuted(!isMuted)
+      const nextMuted = !isMuted
+      videoRef.current.muted = nextMuted
+      setIsMuted(nextMuted)
     }
   }
 
@@ -805,28 +822,11 @@ function App() {
             />
 
             {/* ====================================================================
-                HERO VIDEO BANNER: Student Journey Video with Cinematic Text Overlay
+                HERO VIDEO BANNER: Student Journey Video & Text (After 3D Map)
                ==================================================================== */}
         <section className="hero-video-banner-section" aria-label="Student Journey Video Banner">
           <div className="hero-video-wrapper">
-            <video
-              ref={videoRef}
-              className="hero-video-player"
-              autoPlay
-              loop
-              muted={isMuted}
-              playsInline
-              preload="auto"
-            >
-              <source src={heroVideo} type="video/mp4" />
-              <source src={`${import.meta.env.BASE_URL}vid/student_journey.mp4`} type="video/mp4" />
-              Your browser does not support HTML5 video.
-            </video>
-
-            {/* Dark & Frosted Vignette Overlay for Readability */}
-            <div className="hero-video-overlay" />
-
-            {/* Text & Action Layer Overlaid on Top of the Video */}
+            {/* Left Column: Text & Action Layer */}
             <div className="hero-video-content-container">
               <div className="hero-video-badge">
                 <Sparkles size={15} />
@@ -843,19 +843,7 @@ function App() {
               </p>
 
               {/* Floating Verified Scholar Acceptance Showcase */}
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '12px',
-                background: 'rgba(15, 23, 42, 0.72)',
-                backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                borderRadius: '999px',
-                padding: '6px 18px 6px 8px',
-                margin: '0 auto 20px',
-                color: '#ffffff',
-                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35)'
-              }}>
+              <div className="hero-scholar-showcase">
                 <div style={{ display: 'flex', marginLeft: '4px' }}>
                   <img src={avatarAyesha} alt="Ayesha R." style={{ width: 34, height: 34, borderRadius: '50%', border: '2px solid #ffffff', objectFit: 'cover' }} />
                   <img src={avatarRakib} alt="Rakib H." style={{ width: 34, height: 34, borderRadius: '50%', border: '2px solid #ffffff', marginLeft: -10, objectFit: 'cover' }} />
@@ -866,13 +854,13 @@ function App() {
                     <span>3,400+ Students Guided</span>
                     <span style={{ color: '#fbbf24' }}>★★★★★</span>
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>
                     DAAD, Chevening, MEXT & Erasmus Scholars 2026/27
                   </span>
                 </div>
               </div>
 
-              {/* Action Buttons on the Video */}
+              {/* Action Buttons */}
               <div className="hero-video-cta-group">
                 <button
                   type="button"
@@ -898,9 +886,8 @@ function App() {
 
                 <button
                   type="button"
-                  className="btn-hero-video-glass"
+                  className="btn-hero-video-primary"
                   onClick={() => navigateTo('running')}
-                  style={{ background: 'rgba(220, 38, 38, 0.85)', color: '#ffffff', borderColor: '#ef4444' }}
                 >
                   <Clock size={15} />
                   <span>🔥 Running Scholarships (Live)</span>
@@ -910,14 +897,13 @@ function App() {
                   type="button"
                   className="btn-hero-video-glass"
                   onClick={() => navigateTo('calculator')}
-                  style={{ background: 'rgba(124, 58, 237, 0.85)', color: '#ffffff', borderColor: '#a855f7' }}
                 >
                   <GraduationCap size={15} />
                   <span>🧮 Odds & Eligibility Calculator</span>
                 </button>
               </div>
 
-              {/* Stats Highlights Overlaid on Video */}
+              {/* Stats Highlights */}
               <div className="hero-video-stats-strip">
                 <div className="hero-video-stat-item">
                   <span className="stat-val">120+</span>
@@ -939,7 +925,29 @@ function App() {
                   <span className="stat-lbl">Solvency ($ USD) & Visa Guide</span>
                 </div>
               </div>
+            </div>
 
+            {/* Right Column: Properly Framed Video Player */}
+            <div className="hero-video-media-box">
+              <video
+                ref={videoRef}
+                className="hero-video-player"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                preload="auto"
+                poster={heroTravelPanorama}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+              >
+                <source src={heroVideo} type="video/mp4" />
+                <source src={`${import.meta.env.BASE_URL}vid/student_journey.mp4`} type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+
+              {/* Subtle bottom gradient for controls readability */}
+              <div className="hero-video-overlay" />
 
               {/* Interactive Video Playback & Sound Controls */}
               <div className="hero-video-controls-bar">

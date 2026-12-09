@@ -699,9 +699,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: var(--input-bg, #f1f5f9);
-  color: var(--text-primary, #334155);
-  border: 1px solid #cbd5e1;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #ffffff;
+  border: 1px solid #dc2626;
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 0.8rem;
@@ -712,15 +712,15 @@
 
 .dark .btn-view-details,
 .dark .btn-upcoming-details {
-  background: #334155;
-  border-color: #475569;
-  color: #f8fafc;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 .btn-view-details:hover,
 .btn-upcoming-details:hover {
-  background: #e2e8f0;
-  border-color: #94a3b8;
+  background: #b91c1c;
+  border-color: #991b1b;
 }
 
 .btn-direct-apply,
@@ -729,30 +729,30 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: #dc2626;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
   transition: all 0.2s ease;
 }
 
 .btn-direct-apply:hover {
-  background: #b91c1c;
-  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
+  background: #166534;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
 }
 
 .btn-upcoming-portal-link {
-  background: #2563eb;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
 }
 
 .btn-upcoming-portal-link:hover {
-  background: #1d4ed8;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+  background: #166534;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
 }
 
 /* Schedule Comparison Table */
@@ -1253,9 +1253,9 @@
 
 .btn-form-reset {
   margin-left: auto;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  color: #64748b;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border: 1px solid #dc2626;
+  color: #ffffff;
   padding: 6px;
   border-radius: 8px;
   cursor: pointer;
@@ -1263,14 +1263,14 @@
 }
 
 .dark .btn-form-reset {
-  background: #334155;
-  border-color: #475569;
-  color: #94a3b8;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 .btn-form-reset:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #b91c1c;
+  color: #ffffff;
 }
 
 .form-group-custom {
@@ -1456,9 +1456,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  color: #334155;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border: 1px solid #15803d;
+  color: #ffffff;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 0.78rem;
@@ -1468,13 +1468,13 @@
 }
 
 .dark .btn-print-summary {
-  background: #334155;
-  border-color: #475569;
-  color: #f8fafc;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border-color: #15803d;
+  color: #ffffff;
 }
 
 .btn-print-summary:hover {
-  background: #e2e8f0;
+  background: #166534;
 }
 
 .calc-counters-grid {
@@ -1778,13 +1778,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: transparent;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   border: none;
+  border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #2563eb;
+  color: #ffffff;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 6px 12px;
 }
 
 .btn-toggle-breakdown:hover {
@@ -2063,7 +2064,7 @@
 }
 
 .btn-modal-portal-direct {
-  background: #2563eb;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 8px;
@@ -2074,7 +2075,7 @@
 }
 
 .btn-modal-portal-direct:hover {
-  background: #1d4ed8;
+  background: #166534;
 }
 
 .modal-section-heading {
@@ -2258,18 +2259,18 @@
 .btn-modal-close {
   padding: 9px 18px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
+  border: 1px solid #dc2626;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
   font-size: 0.82rem;
   font-weight: 700;
-  color: #475569;
+  color: #ffffff;
   cursor: pointer;
 }
 
 .dark .btn-modal-close {
-  background: #334155;
-  border-color: #475569;
-  color: #f8fafc;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 .btn-modal-apply-link {
@@ -2278,7 +2279,7 @@
   gap: 6px;
   padding: 9px 18px;
   border-radius: 8px;
-  background: #dc2626;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
@@ -2286,7 +2287,7 @@
 }
 
 .btn-modal-apply-link:hover {
-  background: #b91c1c;
+  background: #166534;
 }
 
 /* Print Stylesheet for Report Printing */
