@@ -175,7 +175,7 @@ img {
 }
 
 .site-header .container {
-  width: min(1420px, calc(100% - 32px));
+  width: min(1440px, calc(100% - 32px));
 }
 
 .nav-container {
@@ -183,7 +183,8 @@ img {
   align-items: center;
   justify-content: space-between;
   min-height: 70px;
-  gap: 12px;
+  gap: 16px;
+  padding: 6px 0;
 }
 
 .brand-logo {
@@ -249,9 +250,11 @@ img {
 .desktop-nav-menu {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: nowrap;
+  justify-content: center;
+  flex: 1 1 auto;
   min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px 14px;
 }
 
 .nav-item-link {
@@ -259,7 +262,7 @@ img {
   font-size: 0.8rem;
   font-weight: 700;
   color: #334155;
-  padding: 6px 4px;
+  padding: 5px 4px;
   transition: color 0.15s ease;
   background: none;
   display: inline-flex;
@@ -297,6 +300,11 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-actions-group > button {
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
@@ -4186,7 +4194,7 @@ img {
     width: min(1240px, calc(100% - 48px));
   }
   .desktop-nav-menu {
-    gap: 10px;
+    gap: 4px 14px;
   }
   .popular-sch-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -6005,10 +6013,20 @@ h1, h2, h3, h4, .brand-name, .hero-title, .section-title {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-student-profile-nav:hover {
+  border-color: #dc2626;
+  color: #dc2626;
 }
 
 .nav-profile-avatar {
