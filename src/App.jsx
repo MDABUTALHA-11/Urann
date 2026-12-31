@@ -91,6 +91,7 @@ import ScholarshipMatchQuiz from './components/ScholarshipMatchQuiz'
 import ShortlistDrawer from './components/ShortlistDrawer'
 import AppDownloadModal, { AppDownloadBanner } from './components/AppDownloadModal'
 import MentorshipSection from './components/MentorshipSection'
+import IeltsMentorshipSection from './components/IeltsMentorshipSection'
 import { ScrollReveal } from './components/MotionEffects'
 import './components/ScholarshipPages.css'
 import './App.css'
@@ -980,6 +981,10 @@ function App() {
         </section>
 
         <MentorshipSection whatsappUrl={WHATSAPP_COMMUNITY_URL} />
+        <IeltsMentorshipSection
+          whatsappUrl={WHATSAPP_COMMUNITY_URL}
+          imageSrc={heroTravelPanorama}
+        />
 
         {/* ====================================================================
             SMART SCHOLARSHIP FINDER CARD & TRUST INDICATORS
