@@ -94,6 +94,7 @@ import MentorshipSection from './components/MentorshipSection'
 import { ScrollReveal } from './components/MotionEffects'
 import './components/ScholarshipPages.css'
 import './App.css'
+import './UraanEditorial.css'
 
 // Official WhatsApp Community Group URL
 const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/IIEuJnY77PK0xOIweN57rJ?s=cl&p=a&mlu=4&ilr=4'
