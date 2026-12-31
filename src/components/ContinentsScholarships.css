@@ -597,6 +597,72 @@
   font-size: 1.55rem;
   font-weight: 800;
   color: #0f172a;
+}
+
+.verified-country-strip {
+  width: 100%;
+  margin: 18px 0 16px;
+  overflow: hidden;
+  border-top: 1px solid #151515;
+  border-bottom: 1px solid #151515;
+  background: #ffe600;
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.verified-country-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: verifiedFlagMarquee 42s linear infinite;
+}
+
+.verified-country-strip:hover .verified-country-track {
+  animation-play-state: paused;
+}
+
+.verified-country-flag {
+  display: inline-flex;
+  min-width: 116px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-right: 1px solid rgba(21, 21, 21, 0.28);
+  border-radius: 0;
+  background: transparent;
+  color: #151515;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.verified-country-flag:hover,
+.verified-country-flag:focus-visible {
+  background: #fffefa;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.verified-country-flag span {
+  font-size: 1.7rem;
+  line-height: 1;
+  filter: none;
+}
+
+.verified-country-flag small {
+  max-width: 62px;
+  overflow: hidden;
+  color: #151515;
+  font-size: 0.64rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+@keyframes verifiedFlagMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
   margin: 0;
 }
 

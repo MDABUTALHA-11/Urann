@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { MapPin, ArrowRight, Bookmark, ExternalLink, Clock, Globe } from 'lucide-react'
+import { ArrowRight, Bookmark, ExternalLink, Clock } from 'lucide-react'
 import { SCHOLARSHIPS_DATA } from '../scholarshipsData'
 
 const MAP_COUNTRIES = [
@@ -69,10 +69,6 @@ export default function WorldMapSection({
       <div className="container">
         <div className="world-map-header">
           <div className="world-map-title-group">
-            <span className="world-map-pill">
-              <Globe size={14} />
-              <span>2D World Scholarship Map</span>
-            </span>
             <h2 className="world-map-heading">Choose a Country to Explore Scholarships</h2>
           </div>
           <p className="world-map-subtext">
@@ -231,25 +227,6 @@ export default function WorldMapSection({
           </div>
         </div>
 
-        <div className="world-map-country-bar">
-          <span className="world-map-country-bar-label">
-            <MapPin size={14} />
-            <span>All Countries:</span>
-          </span>
-          <div className="world-map-country-pills">
-            {allCountries.map((country) => (
-              <button
-                key={country.country}
-                type="button"
-                className={`world-map-country-pill ${selectedCountry === country.country ? 'active' : ''}`}
-                onClick={() => setSelectedCountry(country.country)}
-              >
-                <span>{country.flag}</span>
-                <span>{country.country}</span>
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )

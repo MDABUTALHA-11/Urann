@@ -551,6 +551,16 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
     return Array.from(new Set(list.map((s) => s.country))).sort();
   }, [active]);
 
+  const verifiedCountryFlags = useMemo(() => {
+    const countryMap = new Map();
+    scholarships.forEach((item) => {
+      if (!countryMap.has(item.country)) {
+        countryMap.set(item.country, { country: item.country, flag: item.flag });
+      }
+    });
+    return Array.from(countryMap.values());
+  }, []);
+
   // Render a single continent card
   const renderContinentCard = (continent, keyPrefix = "card") => (
     <article
@@ -751,6 +761,27 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                   ✕
                 </button>
               )}
+            </div>
+          </div>
+
+          <div className="verified-country-strip" aria-label="Verified scholarship countries">
+            <div className="verified-country-track">
+              {verifiedCountryFlags.concat(verifiedCountryFlags).map((country, index) => (
+                <button
+                  type="button"
+                  className="verified-country-flag"
+                  key={`${country.country}-${index}`}
+                  onClick={() => {
+                    setCountryFilter(country.country);
+                    setActive("all");
+                  }}
+                  title={`View scholarships in ${country.country}`}
+                  aria-label={`View scholarships in ${country.country}`}
+                >
+                  <span>{country.flag}</span>
+                  <small>{country.country}</small>
+                </button>
+              ))}
             </div>
           </div>
 

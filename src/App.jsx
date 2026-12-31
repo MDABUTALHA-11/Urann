@@ -844,12 +844,6 @@ function App() {
                 Discover real fully funded scholarships, world-class universities, and proven admission pathways — tailored for students from Bangladesh to 40+ countries worldwide.
               </p>
 
-              <svg className="pen-trace-motion" viewBox="0 0 520 54" role="img" aria-label="Write your own study abroad journey">
-                <path id="uraanJourneyPath" d="M12 38 C110 4 186 50 282 18 S430 8 508 34" fill="none" stroke="transparent" />
-                <text>
-                  <textPath href="#uraanJourneyPath" startOffset="0%">WRITE YOUR OWN JOURNEY</textPath>
-                </text>
-              </svg>
 
               {/* Floating Verified Scholar Acceptance Showcase */}
               <div className="hero-scholar-showcase">
