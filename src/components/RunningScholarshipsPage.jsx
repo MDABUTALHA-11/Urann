@@ -17,7 +17,6 @@ import {
   Check
 } from 'lucide-react'
 import { RUNNING_SCHOLARSHIPS } from '../data/scholarshipSchedulesData.js'
-import AdSenseSlot from './AdSenseSlot.jsx'
 
 export default function RunningScholarshipsPage() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -92,11 +91,6 @@ export default function RunningScholarshipsPage() {
           </div>
         </div>
       </section>
-
-      {/* Top Responsive AdSense Banner */}
-      <div className="container" style={{ marginTop: '24px', marginBottom: '24px' }}>
-        <AdSenseSlot slotId="9842103456" variant="horizontal" label="Advertisement • Global Education & Language Partners" />
-      </div>
 
       {/* Main Filter & View Toggle Bar */}
       <section className="container running-controls-section">
@@ -357,10 +351,6 @@ export default function RunningScholarshipsPage() {
         )}
       </section>
 
-      {/* In-feed AdSense Native Banner */}
-      <div className="container" style={{ marginTop: '40px', marginBottom: '40px' }}>
-        <AdSenseSlot slotId="8471920384" variant="card" label="Sponsored Resource • Certified Statement of Purpose & Visa Attestation" />
-      </div>
 
       {/* Comprehensive Application Advice Guide & FAQs */}
       <section className="container running-guide-section">

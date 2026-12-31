@@ -22,7 +22,6 @@ import {
   ArrowRight,
   Clock,
   Check,
-  Send,
   UserPlus,
   Menu,
   X,
@@ -608,41 +607,22 @@ function App() {
               type="button"
               className={`nav-item-link ${currentPage === 'running' ? 'active' : ''}`}
               onClick={() => navigateTo('running')}
-              style={{ color: currentPage === 'running' ? '#dc2626' : '#dc2626', fontWeight: 800 }}
             >
-              🔥 Running
+              Running
             </button>
             <button
               type="button"
               className={`nav-item-link ${currentPage === 'upcoming' ? 'active' : ''}`}
               onClick={() => navigateTo('upcoming')}
-              style={{ color: currentPage === 'upcoming' ? '#2563eb' : '#1d4ed8', fontWeight: 800 }}
             >
-              📅 Upcoming
+              Upcoming
             </button>
             <button
               type="button"
               className={`nav-item-link ${currentPage === 'calculator' ? 'active' : ''}`}
               onClick={() => navigateTo('calculator')}
-              style={{ color: currentPage === 'calculator' ? '#7c3aed' : '#6d28d9', fontWeight: 800 }}
             >
-              🧮 Calculator
-            </button>
-            <button
-              type="button"
-              className={`nav-item-link ${currentPage === 'services' ? 'active' : ''}`}
-              onClick={() => navigateTo('services')}
-              style={{ color: currentPage === 'services' ? '#dc2626' : '#92400e', fontWeight: 700 }}
-            >
-              🛠️ Standalone Services
-            </button>
-            <button
-              type="button"
-              className={`nav-item-link ${currentPage === 'pricing' ? 'active' : ''}`}
-              onClick={() => navigateTo('pricing')}
-              style={{ color: currentPage === 'pricing' ? '#dc2626' : '#dc2626', fontWeight: 700 }}
-            >
-              🏷️ Plans & Pricing
+              Calculator
             </button>
             <button
               type="button"
@@ -656,61 +636,48 @@ function App() {
             </button>
             <button
               type="button"
-              className="nav-item-link"
-              onClick={() => {
-                if (currentPage !== 'home') navigateTo('home')
-                setTimeout(() => {
-                  const el = document.getElementById('popular-scholarships')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                }, 80)
-              }}
+              className={`nav-item-link ${currentPage === 'pricing' ? 'active' : ''}`}
+              onClick={() => navigateTo('pricing')}
             >
-              Popular Awards
+              Plans
             </button>
-            <button
-              type="button"
-              className="nav-item-link"
-              onClick={() => {
-                if (currentPage !== 'home') navigateTo('home')
-                setTimeout(() => {
-                  const el = document.getElementById('study-destinations')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                }, 80)
-              }}
-            >
-              Countries
-            </button>
-            <button
-              type="button"
-              className="nav-item-link"
-              onClick={() => {
-                if (currentPage !== 'home') navigateTo('home')
-                setTimeout(() => {
-                  const el = document.getElementById('student-tools')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                }, 80)
-              }}
-            >
-              Student Tools
-            </button>
-            <button
-              type="button"
-              className="nav-item-link"
-              onClick={() => {
-                if (currentPage !== 'home') navigateTo('home')
-                setTimeout(() => {
-                  const el = document.getElementById('bangladesh-hub')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                }, 80)
-              }}
-              style={{ color: '#059669', fontWeight: 700 }}
-            >
-              🇧🇩 Made for BD
-            </button>
+            <details className="nav-more-menu">
+              <summary className="nav-more-trigger">More <span aria-hidden="true">⌄</span></summary>
+              <div className="nav-more-panel">
+                <button type="button" onClick={() => navigateTo('services')}>Standalone Services</button>
+                <button type="button" onClick={() => {
+                  if (currentPage !== 'home') navigateTo('home')
+                  setTimeout(() => document.getElementById('popular-scholarships')?.scrollIntoView({ behavior: 'smooth' }), 80)
+                }}>Popular Awards</button>
+                <button type="button" onClick={() => {
+                  if (currentPage !== 'home') navigateTo('home')
+                  setTimeout(() => document.getElementById('study-destinations')?.scrollIntoView({ behavior: 'smooth' }), 80)
+                }}>Countries</button>
+                <button type="button" onClick={() => {
+                  if (currentPage !== 'home') navigateTo('home')
+                  setTimeout(() => document.getElementById('student-tools')?.scrollIntoView({ behavior: 'smooth' }), 80)
+                }}>Student Tools</button>
+                <button type="button" onClick={() => {
+                  if (currentPage !== 'home') navigateTo('home')
+                  setTimeout(() => document.getElementById('bangladesh-hub')?.scrollIntoView({ behavior: 'smooth' }), 80)
+                }}>Made for BD</button>
+              </div>
+            </details>
           </nav>
 
           {/* Right Actions */}
           <div className="nav-actions-group">
+            <div className="nav-social-links" aria-label="Social media">
+              <a href="https://www.youtube.com/@ApplyPro" target="_blank" rel="noreferrer" aria-label="ApplyPro YouTube" title="ApplyPro YouTube">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/uraanscholar/" target="_blank" rel="noreferrer" aria-label="Uraan Instagram" title="Uraan Instagram">
+                <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://web.facebook.com/profile.php?id=61594911420967" target="_blank" rel="noreferrer" aria-label="Uraan Facebook" title="Uraan Facebook">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.667 5H18V0h-3.808C10.596 0 9 1.582 9 4.615V8z"/></svg>
+              </a>
+            </div>
             <button
               className="nav-icon-btn"
               aria-label="Toggle Dark Mode"
@@ -1765,16 +1732,16 @@ function App() {
               </div>
 
               {/* Visual Banner */}
-              <div style={{ borderRadius: '20px', overflow: 'hidden', height: '160px', marginBottom: '32px', position: 'relative', boxShadow: 'var(--shadow-card)' }}>
-                <img src={bannerMotivation} alt="Study Abroad Ambition" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 100%)', display: 'flex', alignItems: 'center', padding: '0 32px' }}>
-                  <div style={{ color: '#ffffff', maxWidth: '680px' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.15)', padding: '4px 12px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '8px', backdropFilter: 'blur(4px)' }}>
+              <div className="pricing-editorial-banner">
+                <div className="pricing-editorial-image">
+                  <img src={bannerMotivation} alt="Study abroad ambition" />
+                </div>
+                <div className="pricing-editorial-copy">
+                  <div className="pricing-editorial-kicker">
                       <Sparkles size={12} /> Transparent Global Support
-                    </div>
-                    <h3 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}>Achieve Your Dream of Studying Abroad Without Breaking the Bank</h3>
-                    <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#cbd5e1' }}>Direct mentorship, zero hidden agency commissions, 100% student advocacy starting at $20.</p>
                   </div>
+                  <h3>Achieve Your Dream of Studying Abroad Without Breaking the Bank</h3>
+                  <p>Direct mentorship, transparent fees and 100% student advocacy, starting from $20.</p>
                 </div>
               </div>
 
@@ -2057,16 +2024,16 @@ function App() {
               </div>
 
               {/* Visual Banner */}
-              <div style={{ borderRadius: '20px', overflow: 'hidden', height: '160px', marginBottom: '32px', position: 'relative', boxShadow: 'var(--shadow-card)' }}>
-                <img src={heroTravelPanorama} alt="Modular Services" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 100%)', display: 'flex', alignItems: 'center', padding: '0 32px' }}>
-                  <div style={{ color: '#ffffff', maxWidth: '680px' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.15)', padding: '4px 12px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '8px', backdropFilter: 'blur(4px)' }}>
+              <div className="pricing-editorial-banner">
+                <div className="pricing-editorial-image">
+                  <img src={heroTravelPanorama} alt="Study abroad modular services" />
+                </div>
+                <div className="pricing-editorial-copy">
+                  <div className="pricing-editorial-kicker">
                       <Layers size={12} /> A-La-Carte Modular Mentorship
-                    </div>
-                    <h3 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}>Targeted Mentorship Built by Scholars, for Scholars</h3>
-                    <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#cbd5e1' }}>From SOP polishing to mock visa interviews, pay only for what you need ($5–$9).</p>
                   </div>
+                  <h3>Targeted Mentorship Built by Scholars, for Scholars</h3>
+                  <p>From SOP polishing to mock visa interviews, pay only for what you need ($5–$9).</p>
                 </div>
               </div>
 
@@ -2315,20 +2282,17 @@ function App() {
                 Uraan is a modern education technology platform helping ambitious international students discover real fully funded scholarships, tuition-free universities, and study-abroad pathways with 100% official integrity.
               </p>
               <div className="footer-social-row">
-                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="Facebook">
+                <a href="https://web.facebook.com/profile.php?id=61594911420967" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="Facebook">
                   <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.667 5H18V0h-3.808C10.596 0 9 1.582 9 4.615V8z"/></svg>
                 </a>
-                <a href="https://youtube.com" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="YouTube">
+                <a href="https://www.youtube.com/@ApplyPro" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="YouTube">
                   <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="LinkedIn">
-                  <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <a href="https://www.instagram.com/uraanscholar/" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="Instagram">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                 </a>
                 <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="WhatsApp Community" style={{ background: '#25d366', color: '#ffffff' }}>
                   <MessageCircle size={16} />
-                </a>
-                <a href="https://t.me" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="Telegram">
-                  <Send size={15} />
                 </a>
               </div>
             </div>

@@ -14,7 +14,6 @@ import {
   Compass
 } from 'lucide-react'
 import { UPCOMING_SCHOLARSHIPS } from '../data/scholarshipSchedulesData.js'
-import AdSenseSlot from './AdSenseSlot.jsx'
 
 export default function UpcomingScholarshipsPage() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -80,11 +79,6 @@ export default function UpcomingScholarshipsPage() {
           </div>
         </div>
       </section>
-
-      {/* Top Google AdSense Unit */}
-      <div className="container" style={{ marginTop: '24px', marginBottom: '24px' }}>
-        <AdSenseSlot slotId="3940182941" variant="horizontal" label="Advertisement • Standardized Tests & Global Degree Prep" />
-      </div>
 
       {/* 12-Month Master Scholarship Calendar Roadmap */}
       <section className="container calendar-roadmap-section">
@@ -297,10 +291,6 @@ export default function UpcomingScholarshipsPage() {
         </div>
       </section>
 
-      {/* Mid-page AdSense Large Native Unit */}
-      <div className="container" style={{ marginTop: '40px', marginBottom: '40px' }}>
-        <AdSenseSlot slotId="7182938472" variant="card" label="Sponsored Resource • Certified Translation & Embassy Apostille Services" />
-      </div>
 
       {/* 6-Month Advance Preparation Playbook */}
       <section className="container playbook-section">

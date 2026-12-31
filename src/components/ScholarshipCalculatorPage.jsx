@@ -13,7 +13,6 @@ import {
   BookOpen
 } from 'lucide-react'
 import { SCHOLARSHIP_RULES_ENGINE } from '../data/scholarshipSchedulesData.js'
-import AdSenseSlot from './AdSenseSlot.jsx'
 
 export default function ScholarshipCalculatorPage() {
   // User Profile Form State
@@ -347,11 +346,6 @@ export default function ScholarshipCalculatorPage() {
           </div>
         </div>
       </section>
-
-      {/* Top Google AdSense Banner */}
-      <div className="container" style={{ marginTop: '20px', marginBottom: '24px' }}>
-        <AdSenseSlot slotId="4819203810" variant="horizontal" label="Advertisement • Academic Evaluation & Test Prep" />
-      </div>
 
       {/* Main Interactive Dashboard (2 Column Grid: Profile Inputs on Left, Real-Time Math Evaluation on Right) */}
       <div className="container calculator-main-layout">
@@ -755,10 +749,6 @@ export default function ScholarshipCalculatorPage() {
             })}
           </div>
 
-          {/* Bottom AdSense Native Slot */}
-          <div style={{ marginTop: '30px' }}>
-            <AdSenseSlot slotId="5928104839" variant="card" label="Sponsored Resource • Certified Profile Assessment & SOP Review" />
-          </div>
         </main>
       </div>
 
