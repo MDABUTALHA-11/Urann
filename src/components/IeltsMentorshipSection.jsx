@@ -30,10 +30,11 @@ const programmeFeatures = [
     title: 'IELTS Book & Resource Guidance',
     icon: BookOpen,
     items: [
-      'Listening ও Reading practice resources',
-      'Writing ও Speaking preparation materials',
-      'Academic / General Training selection',
-      'Official IELTS resources recommendation'
+      'Listening-এর জন্য উপযুক্ত বই ও resources',
+      'Reading practice materials',
+      'Writing preparation books ও resources',
+      'Speaking practice materials',
+      'Academic / General Training অনুযায়ী resource selection'
     ]
   },
   {
@@ -41,10 +42,11 @@ const programmeFeatures = [
     title: 'Online Practice Instructions',
     icon: MonitorPlay,
     items: [
-      'Listening ও Reading practice method',
+      'কীভাবে Listening practice করবেন',
+      'কীভাবে Reading questions solve করবেন',
       'Writing Task 1 ও Task 2 practice',
-      'Practice result review instructions',
-      'Official resource-based preparation'
+      'নিজের practice result review instructions',
+      'Official IELTS resources ব্যবহারের নির্দেশনা'
     ]
   },
   {
@@ -52,10 +54,11 @@ const programmeFeatures = [
     title: 'Speaking Partner Support',
     icon: Mic,
     items: [
-      'Speaking Part 1, 2 ও 3 practice',
+      'Speaking Part 1, 2 ও 3',
       'Regular online speaking sessions',
-      'Cue card ও speaking mock practice',
-      'Pronunciation, fluency ও vocabulary feedback'
+      'Cue Card ও Speaking Mock Practice',
+      'Pronunciation feedback',
+      'Fluency ও Vocabulary improvement suggestions'
     ]
   },
   {
@@ -66,7 +69,8 @@ const programmeFeatures = [
       'Weekly practice review',
       'Preparation progress tracking',
       'Weakness identification',
-      'Next-week targets ও final review'
+      'Next-week study targets',
+      'Final preparation review'
     ]
   },
   {
@@ -85,18 +89,18 @@ const programmeFeatures = [
 const programmeTimeline = [
   {
     month: 'MONTH 01',
-    title: 'Foundation & Planning',
-    text: 'Level assessment, target band selection এবং preparation roadmap তৈরি।'
+    title: 'Foundation & Preparation Planning',
+    text: 'Day 1–30 · Assessment, Target Band, বই ও resources selection.'
   },
   {
     month: 'MONTH 02',
-    title: 'Practice & Speaking',
-    text: 'Independent practice, speaking development ও weakness correction।'
+    title: 'Independent Practice & Speaking Development',
+    text: 'Day 31–60 · Independent practice ও speaking partner-based development.'
   },
   {
     month: 'MONTH 03',
-    title: 'Mocks & Final Preparation',
-    text: 'Mock practice, final review এবং test-day preparation guidance।'
+    title: 'Mock Practice & Final Preparation Guidance',
+    text: 'Day 61–90 · Mock practice, weakness review ও final preparation guidance.'
   }
 ]
 
@@ -111,15 +115,21 @@ function IeltsMentorshipSection({ whatsappUrl, imageSrc }) {
               <strong>URAAN  /  IELTS</strong>
             </div>
             <h2 id="ielts-mentorship-title">
-              IELTS-এর প্রস্তুতি।
+              IELTS শুরু
               <br />
-              <span>এবার পরিকল্পিতভাবে।</span>
+              <span>করবেন কীভাবে?</span>
             </h2>
             <p>
               কোন বই, কোন resources, কীভাবে চারটি module practice করবেন—
               90 দিনের instruction-based roadmap ও speaking support নিয়ে
               আপনার preparation journey শুরু হোক সঠিক পথে।
             </p>
+            <div className="ielts-module-row" aria-label="IELTS four modules">
+              <span><strong>L</strong> Listening</span>
+              <span><strong>R</strong> Reading</span>
+              <span><strong>W</strong> Writing</span>
+              <span><strong>S</strong> Speaking</span>
+            </div>
             <div className="ielts-hero-actions">
               <a
                 className="ielts-primary-button"
@@ -156,8 +166,10 @@ function IeltsMentorshipSection({ whatsappUrl, imageSrc }) {
             <strong>Mentorship, not a full coaching course</strong>
           </div>
           <p>
-            আপনাকে সঠিক প্রস্তুতির instruction, books ও resources,
-            practice direction এবং speaking support দেওয়া হবে।
+            Listening, Reading ও Writing-এর জন্য বই recommendation,
+            Online resources এবং Practice instructions।
+            Speaking-এর জন্য নির্ধারিত সময়ে সরাসরি Practice Partner,
+            Feedback ও Mock practice।
           </p>
         </div>
 
@@ -229,7 +241,7 @@ function IeltsMentorshipSection({ whatsappUrl, imageSrc }) {
           </div>
           <div className="ielts-fee-card">
             <span>PROGRAMME FEE</span>
-            <strong>৳[Your Programme Fee]</strong>
+            <strong>মাত্র ৳১,৫০০</strong>
             <small>Complete 90-day package</small>
           </div>
         </div>
@@ -240,12 +252,14 @@ function IeltsMentorshipSection({ whatsappUrl, imageSrc }) {
             <strong>Important Service Information</strong>
             <p>
               URAAN IELTS Mentorship একটি instruction-based preparation guidance
-              programme। Listening, Reading ও Writing-এর জন্য প্রয়োজনীয় বই,
-              resources ও practice instructions দেওয়া হবে; এই তিন module-এর
-              পূর্ণাঙ্গ classroom coaching অন্তর্ভুক্ত নয়। Speaking-এ নির্ধারিত
-              সময় অনুযায়ী practice partner support ও feedback দেওয়া হবে।
-              IELTS test fee, বই কেনার খরচ ও third-party charge আলাদাভাবে
-              অন্তর্ভুক্ত নয়। কোনো নির্দিষ্ট Band Score নিশ্চিত করা হয় না।
+              programme। এটি পূর্ণাঙ্গ IELTS Coaching Course নয়।
+              Listening, Reading ও Writing-এর জন্য প্রয়োজনীয় বই, Online
+              Resources ও Practice Instructions দেওয়া হবে; এই তিন Module-এর
+              নিয়মিত ক্লাস বা পূর্ণাঙ্গ পাঠদান অন্তর্ভুক্ত নয়। Speaking Module-এ
+              নির্ধারিত সময় অনুযায়ী সরাসরি Practice Partner Support ও Feedback
+              দেওয়া হবে। IELTS পরীক্ষার ফি, বই কেনার খরচ ও অন্যান্য
+              third-party charges অন্তর্ভুক্ত নয়। কোনো নির্দিষ্ট Band Score
+              নিশ্চিত করা হয় না।
             </p>
           </div>
         </aside>

@@ -86,6 +86,34 @@
   line-height: 1.8;
 }
 
+.ielts-module-row {
+  display: flex;
+  gap: 8px;
+  margin: -8px 0 22px;
+  flex-wrap: wrap;
+}
+
+.ielts-module-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ielts-ink);
+  font-size: 0.68rem;
+  font-weight: 850;
+}
+
+.ielts-module-row strong {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--ielts-ink);
+  border-radius: 50%;
+  background: var(--ielts-yellow);
+  box-shadow: 2px 2px 0 var(--ielts-ink);
+  font-size: 0.78rem;
+}
+
 .ielts-hero-actions {
   display: flex;
   align-items: center;

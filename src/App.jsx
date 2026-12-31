@@ -983,7 +983,7 @@ function App() {
         <MentorshipSection whatsappUrl={WHATSAPP_COMMUNITY_URL} />
         <IeltsMentorshipSection
           whatsappUrl={WHATSAPP_COMMUNITY_URL}
-          imageSrc={heroTravelPanorama}
+          imageSrc={`${import.meta.env.BASE_URL}ielts-pdf-assets/page1_ielts.png`}
         />
 
         {/* ====================================================================
