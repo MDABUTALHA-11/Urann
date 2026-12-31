@@ -5,6 +5,7 @@ import countryJapan from "../assets/country_japan.jpg";
 import countryGermany from "../assets/country_germany.jpg";
 import countryUsa from "../assets/country_usa.jpg";
 import heroTravelPanorama from "../assets/hero_travel_panorama.jpg";
+import { translateText, useLanguage } from "../LanguageContext";
 
 const continents = [
   {
@@ -453,6 +454,8 @@ const scholarships = [
 ];
 
 export default function ContinentsScholarships({ onSelectScholarship, initialContinent = "all" }) {
+  const language = useLanguage();
+  const tx = (text) => translateText(text, language);
   const [activeContinent, setActiveContinent] = useState(initialContinent);
   const [prevInitial, setPrevInitial] = useState(initialContinent);
 
@@ -572,16 +575,16 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
         <img src={continent.image} alt={continent.name} loading="lazy" />
         <div className="image-overlay"></div>
         <span className="continent-symbol">{continent.icon}</span>
-        <span className="verified-tag">✓ Verified</span>
+        <span className="verified-tag">✓ {tx("Verified")}</span>
       </div>
 
       <div className="card-content">
         <div className="card-title-row">
           <div>
-            <h3>{continent.name}</h3>
+            <h3>{tx(continent.name)}</h3>
             <span className="opportunity-count">
               {continent.count}{" "}
-              {continent.count === 1 ? "Opportunity" : "Opportunities"}
+              {tx(continent.count === 1 ? "Opportunity" : "Opportunities")}
             </span>
           </div>
         </div>
@@ -590,7 +593,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
 
         <div className="funding">
           <span>◆</span>
-          Government & University Funded
+          {tx("Government & University Funded")}
         </div>
 
         <button
@@ -601,7 +604,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
             handleExploreContinent(continent.id);
           }}
         >
-          Explore {continent.name}
+          {tx("Explore")} {tx(continent.name)}
           <span>→</span>
         </button>
       </div>
@@ -621,18 +624,19 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
           <div>
             <div className="eyebrow">
               <span className="eyebrow-line"></span>
-              7 CONTINENTS DATABASE
+              {language === "bn" ? "৭ মহাদেশের বৃত্তি ডেটাবেস" : "7 CONTINENTS DATABASE"}
             </div>
 
             <h2>
-              Scholarships
+              {tx("Scholarships")}
               <br />
-              <span>Around the World</span>
+              <span>{language === "bn" ? "বিশ্বজুড়ে" : "Around the World"}</span>
             </h2>
 
             <p>
-              Explore verified government and university-funded
-              scholarship opportunities from every corner of the world.
+              {language === "bn"
+                ? "বিশ্বের বিভিন্ন প্রান্তের যাচাইকৃত সরকারি ও বিশ্ববিদ্যালয়-অর্থায়িত বৃত্তির সুযোগ খুঁজুন।"
+                : "Explore verified government and university-funded scholarship opportunities from every corner of the world."}
             </p>
           </div>
 
@@ -640,7 +644,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
             <span className="check">✓</span>
             <div>
               <strong>33</strong>
-              <small>Verified Opportunities</small>
+              <small>{tx("Verified Opportunities")}</small>
             </div>
           </div>
         </div>
@@ -665,8 +669,8 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                 <strong>{continent.name}</strong>
                 <small>
                   {continent.count > 0
-                    ? `${continent.count} opportunities`
-                    : "Not available"}
+                    ? `${continent.count} ${tx("Opportunities")}`
+                    : tx("Not available")}
                 </small>
               </span>
             </button>
@@ -677,24 +681,28 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
         <div className="marquee-controls-bar">
           <div className="marquee-live-badge">
             <span className="live-dot-pulse"></span>
-            <span>Continuous Right-to-Left Explorer &bull; Hover Card to Pause</span>
+            <span>{language === "bn" ? "নিরবচ্ছিন্ন স্কলারশিপ অনুসন্ধান • থামাতে কার্ডের ওপর কার্সর রাখুন" : "Continuous Right-to-Left Explorer • Hover Card to Pause"}</span>
           </div>
           <div className="marquee-actions">
             <button
               type="button"
               className={`marquee-ctrl-btn ${isPaused ? "active" : ""}`}
               onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? "Resume continuous animation" : "Pause continuous animation"}
+              aria-label={language === "bn"
+                ? (isPaused ? "নিরবচ্ছিন্ন অ্যানিমেশন চালু করুন" : "নিরবচ্ছিন্ন অ্যানিমেশন থামান")
+                : (isPaused ? "Resume continuous animation" : "Pause continuous animation")}
             >
-              {isPaused ? "▶ Resume Slide" : "⏸ Pause Slide"}
+              {language === "bn" ? (isPaused ? "▶ স্লাইড চালু" : "⏸ স্লাইড থামান") : (isPaused ? "▶ Resume Slide" : "⏸ Pause Slide")}
             </button>
             <button
               type="button"
               className="marquee-ctrl-btn"
               onClick={() => setViewMode((prev) => (prev === "marquee" ? "grid" : "marquee"))}
-              title="Toggle between Continuous Slide and Static Grid view"
+              title={language === "bn" ? "স্লাইড ও গ্রিড ভিউ পরিবর্তন করুন" : "Toggle between Continuous Slide and Static Grid view"}
             >
-              {viewMode === "marquee" ? "⊞ View as Grid" : "⇄ Continuous Slide (R→L)"}
+              {language === "bn"
+                ? (viewMode === "marquee" ? "⊞ গ্রিডে দেখুন" : "⇄ নিরবচ্ছিন্ন স্লাইড (ডান থেকে বাম)")
+                : (viewMode === "marquee" ? "⊞ View as Grid" : "⇄ Continuous Slide (R→L)")}
             </button>
           </div>
         </div>
@@ -706,7 +714,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
             onMouseEnter={() => setHoverPaused(true)}
             onMouseLeave={() => setHoverPaused(false)}
             role="region"
-            aria-label="Continuous sliding continent cards"
+            aria-label={language === "bn" ? "মহাদেশভিত্তিক বৃত্তির কার্ড" : "Continuous sliding continent cards"}
           >
             <div className={`continent-marquee-track ${isPaused || hoverPaused ? "paused" : ""}`}>
               {/* Primary set of cards */}
@@ -728,20 +736,20 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
             <div>
               <div className="eyebrow">
                 <span className="eyebrow-line"></span>
-                SCHOLARSHIP DATABASE
+                {language === "bn" ? "বৃত্তির ডেটাবেস" : "SCHOLARSHIP DATABASE"}
               </div>
 
-              <h2>Verified Scholarship Opportunities</h2>
+              <h2>{language === "bn" ? "যাচাইকৃত বৃত্তির সুযোগ" : "Verified Scholarship Opportunities"}</h2>
             </div>
 
             <div className="search-box">
               <span>⌕</span>
               <input
                 type="text"
-                placeholder="Search scholarships, countries, degrees..."
+                placeholder={tx("Search scholarships, countries, degrees...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search scholarships"
+                aria-label={language === "bn" ? "বৃত্তি খুঁজুন" : "Search scholarships"}
               />
               {searchQuery && (
                 <button
@@ -756,7 +764,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                     padding: "0 4px",
                     fontSize: "0.85rem",
                   }}
-                  title="Clear search"
+                  title={language === "bn" ? "অনুসন্ধান মুছুন" : "Clear search"}
                 >
                   ✕
                 </button>
@@ -764,7 +772,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
             </div>
           </div>
 
-          <div className="verified-country-strip" aria-label="Verified scholarship countries">
+          <div className="verified-country-strip"           aria-label={language === "bn" ? "যাচাইকৃত বৃত্তির দেশসমূহ" : "Verified scholarship countries"}>
             <div className="verified-country-track">
               {verifiedCountryFlags.concat(verifiedCountryFlags).map((country, index) => (
                 <button
@@ -775,8 +783,8 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                     setCountryFilter(country.country);
                     setActive("all");
                   }}
-                  title={`View scholarships in ${country.country}`}
-                  aria-label={`View scholarships in ${country.country}`}
+                  title={language === "bn" ? `${country.country}-এর বৃত্তি দেখুন` : `View scholarships in ${country.country}`}
+                  aria-label={language === "bn" ? `${country.country}-এর বৃত্তি দেখুন` : `View scholarships in ${country.country}`}
                 >
                   <span>{country.flag}</span>
                   <small>{country.country}</small>
@@ -790,31 +798,33 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
             <select
               value={degreeFilter}
               onChange={(e) => setDegreeFilter(e.target.value)}
-              aria-label="Filter by degree"
+              aria-label={language === "bn" ? "ডিগ্রি অনুযায়ী বাছাই" : "Filter by degree"}
             >
-              <option value="all">All Degrees ▾</option>
-              <option value="Master">Master's Programs</option>
-              <option value="Bachelor">Bachelor's Programs</option>
-              <option value="PhD">PhD / Doctoral Programs</option>
+              <option value="all">{tx("All Degrees")} ▾</option>
+              <option value="Master">{language === "bn" ? "স্নাতকোত্তর প্রোগ্রাম" : "Master's Programs"}</option>
+              <option value="Bachelor">{language === "bn" ? "স্নাতক প্রোগ্রাম" : "Bachelor's Programs"}</option>
+              <option value="PhD">{language === "bn" ? "পিএইচডি / ডক্টরাল প্রোগ্রাম" : "PhD / Doctoral Programs"}</option>
             </select>
 
             <select
               value={fundingFilter}
               onChange={(e) => setFundingFilter(e.target.value)}
-              aria-label="Filter by funding"
+              aria-label={language === "bn" ? "অর্থায়ন অনুযায়ী বাছাই" : "Filter by funding"}
             >
-              <option value="all">Funding Type ▾</option>
-              <option value="fully">Fully Funded (100%)</option>
-              <option value="waiver">Tuition Waiver / Support</option>
+              <option value="all">{language === "bn" ? "অর্থায়নের ধরন" : "Funding Type"} ▾</option>
+              <option value="fully">{tx("Fully Funded")} (১০০%)</option>
+              <option value="waiver">{tx("Tuition Waiver")} / সহায়তা</option>
             </select>
 
             <select
               value={countryFilter}
               onChange={(e) => setCountryFilter(e.target.value)}
-              aria-label="Filter by country"
+              aria-label={language === "bn" ? "দেশ অনুযায়ী বাছাই" : "Filter by country"}
             >
               <option value="all">
-                {active === "all" ? "All Countries ▾" : `Countries in ${continents.find(c => c.id === active)?.name || ""} ▾`}
+                {active === "all"
+                  ? (language === "bn" ? "সব দেশ ▾" : "All Countries ▾")
+                  : (language === "bn" ? `${tx(continents.find(c => c.id === active)?.name || "")}-এর দেশ ▾` : `Countries in ${continents.find(c => c.id === active)?.name || ""} ▾`)}
               </option>
               {availableCountries.map((c) => (
                 <option key={c} value={c}>
@@ -839,7 +849,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                   borderColor: "#fca5a5",
                 }}
               >
-                Reset Filters ✕
+                {language === "bn" ? "ফিল্টার রিসেট করুন ✕" : "Reset Filters ✕"}
               </button>
             )}
           </div>
@@ -864,17 +874,17 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                   </div>
 
                   <div className="info-column">
-                    <small>Degree</small>
-                    <strong>{scholarship.degree}</strong>
+                    <small>{language === "bn" ? "ডিগ্রি" : "Degree"}</small>
+                    <strong>{tx(scholarship.degree)}</strong>
                   </div>
 
                   <div className="info-column">
-                    <small>Funding</small>
-                    <strong>{scholarship.funding}</strong>
+                    <small>{language === "bn" ? "অর্থায়ন" : "Funding"}</small>
+                    <strong>{tx(scholarship.funding)}</strong>
                   </div>
 
                   <div className="info-column">
-                    <small>Deadline</small>
+                    <small>{tx("Deadline")}</small>
                     <strong>{scholarship.deadline}</strong>
                   </div>
 
@@ -883,7 +893,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                     className="view-btn"
                     onClick={() => handleViewDetails(scholarship)}
                   >
-                    View Details →
+                    {tx("View Details")} →
                   </button>
                 </div>
               ))
@@ -892,13 +902,13 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                 <div>{active === "antarctica" ? "❄️" : "🔍"}</div>
                 <h3>
                   {active === "antarctica"
-                    ? "Polar Research Notice (Antarctica)"
-                    : "No scholarships found matching your filters"}
+                    ? (language === "bn" ? "মেরু গবেষণার বিজ্ঞপ্তি (অ্যান্টার্কটিকা)" : "Polar Research Notice (Antarctica)")
+                    : (language === "bn" ? "আপনার ফিল্টারের সঙ্গে মেলে এমন কোনো বৃত্তি নেই" : "No scholarships found matching your filters")}
                 </h3>
                 <p>
                   {active === "antarctica"
-                    ? "Antarctica does not have traditional universities or standard degree scholarships. Opportunities are focused on SCAR Polar Fellowships & scientific expeditions."
-                    : "Try choosing 'All Continents', clearing your search query, or switching degree filters."}
+                    ? (language === "bn" ? "অ্যান্টার্কটিকায় প্রচলিত বিশ্ববিদ্যালয় বা সাধারণ ডিগ্রি বৃত্তি নেই। সুযোগগুলো SCAR পোলার ফেলোশিপ ও বৈজ্ঞানিক অভিযানে কেন্দ্রীভূত।" : "Antarctica does not have traditional universities or standard degree scholarships. Opportunities are focused on SCAR Polar Fellowships & scientific expeditions.")
+                    : (language === "bn" ? "সব মহাদেশ বেছে নিন, অনুসন্ধান মুছুন অথবা ডিগ্রির ফিল্টার পরিবর্তন করুন।" : "Try choosing 'All Continents', clearing your search query, or switching degree filters.")}
                 </p>
                 <button
                   type="button"
@@ -912,7 +922,7 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
                     setCountryFilter("all");
                   }}
                 >
-                  Show All 33 Scholarships
+                  {language === "bn" ? "সব ৩৩টি বৃত্তি দেখুন" : "Show All 33 Scholarships"}
                 </button>
               </div>
             )}
@@ -923,13 +933,13 @@ export default function ContinentsScholarships({ onSelectScholarship, initialCon
         {/* Journey footer */}
         <div className="journey-line">
           <div className="journey-dot">🇧🇩</div>
-          <span>Bangladesh</span>
+          <span>{language === "bn" ? "বাংলাদেশ" : "Bangladesh"}</span>
 
           <div className="brush-line">
             <span className="plane">✈</span>
           </div>
 
-          <span>Study Anywhere</span>
+          <span>{language === "bn" ? "যেকোনো দেশে পড়ুন" : "Study Anywhere"}</span>
           <div className="journey-dot">🌍</div>
         </div>
 

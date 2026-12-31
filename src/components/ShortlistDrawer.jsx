@@ -9,6 +9,7 @@ import {
   Sparkles
 } from 'lucide-react'
 import { SCHOLARSHIPS_DATA } from '../scholarshipsData'
+import { translateText, useLanguage } from '../LanguageContext'
 
 const DOC_CHECKLIST = [
   { id: 'passport', label: 'Passport' },
@@ -30,22 +31,24 @@ export default function ShortlistDrawer({
   onToggleDoc,
   onOpenScholarship
 }) {
+  const language = useLanguage()
+  const tx = (text) => translateText(text, language)
   if (!isOpen) return null
 
   const savedScholarships = SCHOLARSHIPS_DATA.filter((s) => savedIds.includes(s.id))
 
   return (
     <div className="shortlist-backdrop" onClick={onClose}>
-      <aside className="shortlist-drawer" onClick={(e) => e.stopPropagation()} aria-label="My Saved Scholarships">
+      <aside className="shortlist-drawer" onClick={(e) => e.stopPropagation()} aria-label={language === 'bn' ? 'আমার সংরক্ষিত বৃত্তি' : 'My Saved Scholarships'}>
         <div className="shortlist-drawer-header">
           <div className="shortlist-header-title">
             <Bookmark size={20} color="#2563eb" fill="#2563eb" />
             <div>
-              <h3>My Scholarship Shortlist</h3>
-              <span>{savedScholarships.length} saved {savedScholarships.length === 1 ? 'program' : 'programs'}</span>
+              <h3>{language === 'bn' ? 'আমার সংরক্ষিত বৃত্তি' : 'My Scholarship Shortlist'}</h3>
+              <span>{savedScholarships.length} {language === 'bn' ? 'টি প্রোগ্রাম সংরক্ষিত' : `saved ${savedScholarships.length === 1 ? 'program' : 'programs'}`}</span>
             </div>
           </div>
-          <button type="button" className="shortlist-close-btn" onClick={onClose} aria-label="Close shortlist">
+          <button type="button" className="shortlist-close-btn" onClick={onClose} aria-label={language === 'bn' ? 'সংরক্ষিত তালিকা বন্ধ করুন' : 'Close shortlist'}>
             <X size={18} />
           </button>
         </div>
@@ -54,9 +57,11 @@ export default function ShortlistDrawer({
           {savedScholarships.length === 0 ? (
             <div className="shortlist-empty-state">
               <Sparkles size={36} color="#3b82f6" />
-              <h4>Your Shortlist is Empty</h4>
+              <h4>{language === 'bn' ? 'আপনার সংরক্ষিত তালিকা খালি' : 'Your Shortlist is Empty'}</h4>
               <p>
-                Click the <strong>Save</strong> bookmark icon on any scholarship card or use the Smart Matchmaker to build your personal 2026/27 application tracker.
+                {language === 'bn'
+                  ? <>যেকোনো বৃত্তির কার্ডে <strong>সংরক্ষণ</strong> আইকনে ক্লিক করুন অথবা Smart Matchmaker ব্যবহার করে আপনার ২০২৬/২৭ আবেদনের তালিকা তৈরি করুন।</>
+                  : <>Click the <strong>Save</strong> bookmark icon on any scholarship card or use the Smart Matchmaker to build your personal 2026/27 application tracker.</>}
               </p>
             </div>
           ) : (
@@ -82,7 +87,7 @@ export default function ShortlistDrawer({
                         type="button"
                         className="shortlist-remove-btn"
                         onClick={() => onRemoveSaved(sch.id)}
-                        title="Remove from shortlist"
+                        title={language === 'bn' ? 'সংরক্ষিত তালিকা থেকে সরান' : 'Remove from shortlist'}
                       >
                         <Trash2 size={15} />
                       </button>
@@ -97,7 +102,7 @@ export default function ShortlistDrawer({
                           className={`shortlist-stage-pill ${entry.status === st ? 'active' : ''}`}
                           onClick={() => onUpdateStatus(sch.id, st)}
                         >
-                          {st}
+                          {tx(st)}
                         </button>
                       ))}
                     </div>
@@ -105,8 +110,8 @@ export default function ShortlistDrawer({
                     {/* Document Checklist */}
                     <div className="shortlist-docs-box">
                       <div className="shortlist-docs-header">
-                        <span>Document Readiness</span>
-                        <span>{completedDocs}/{DOC_CHECKLIST.length} ready</span>
+                        <span>{language === 'bn' ? 'কাগজপত্রের প্রস্তুতি' : 'Document Readiness'}</span>
+                        <span>{completedDocs}/{DOC_CHECKLIST.length} {language === 'bn' ? 'টি প্রস্তুত' : 'ready'}</span>
                       </div>
                       <div className="shortlist-docs-grid">
                         {DOC_CHECKLIST.map((doc) => {
@@ -119,7 +124,7 @@ export default function ShortlistDrawer({
                               onClick={() => onToggleDoc(sch.id, doc.id)}
                             >
                               {checked ? <CheckSquare size={13} /> : <Square size={13} />}
-                              <span>{doc.label}</span>
+                              <span>{tx(doc.label)}</span>
                             </button>
                           )
                         })}
@@ -135,7 +140,7 @@ export default function ShortlistDrawer({
                           onOpenScholarship(sch)
                         }}
                       >
-                        Full Requirements
+                        {language === 'bn' ? 'সম্পূর্ণ যোগ্যতা' : 'Full Requirements'}
                       </button>
                       <a
                         href={sch.officialUrl}
@@ -143,7 +148,7 @@ export default function ShortlistDrawer({
                         rel="noreferrer"
                         className="shortlist-portal-link"
                       >
-                        <span>Official Portal</span>
+                        <span>{tx('Official Portal')}</span>
                         <ExternalLink size={13} />
                       </a>
                     </div>

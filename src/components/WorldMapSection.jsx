@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowRight, Bookmark, ExternalLink, Clock } from 'lucide-react'
 import { SCHOLARSHIPS_DATA } from '../scholarshipsData'
+import { translateText, useLanguage } from '../LanguageContext'
 
 const MAP_COUNTRIES = [
   { country: 'Canada', flag: '🇨🇦', lat: 56.13, lon: -106.34 },
@@ -35,6 +36,8 @@ export default function WorldMapSection({
   savedIds = [],
   onToggleSave
 }) {
+  const language = useLanguage()
+  const tx = (text) => translateText(text, language)
   const [selectedCountry, setSelectedCountry] = useState('Germany')
 
   const allCountries = useMemo(() => {
@@ -69,10 +72,10 @@ export default function WorldMapSection({
       <div className="container">
         <div className="world-map-header">
           <div className="world-map-title-group">
-            <h2 className="world-map-heading">Choose a Country to Explore Scholarships</h2>
+            <h2 className="world-map-heading">{tx('Choose a Country to Explore Scholarships')}</h2>
           </div>
           <p className="world-map-subtext">
-            Select a country flag to view verified opportunities, funding, deadlines and official portals.
+            {tx('Select a country flag to view verified opportunities, funding, deadlines and official portals.')}
           </p>
         </div>
 
@@ -82,7 +85,7 @@ export default function WorldMapSection({
               className="world-map-2d-svg"
               viewBox="0 0 1000 500"
               role="img"
-              aria-label="Flat world map with scholarship country locations"
+              aria-label={language === 'bn' ? 'বৃত্তির দেশগুলোর অবস্থানসহ বিশ্ব মানচিত্র' : 'Flat world map with scholarship country locations'}
             >
               <defs>
                 <pattern id="world-grid" width="50" height="50" patternUnits="userSpaceOnUse">
@@ -159,17 +162,17 @@ export default function WorldMapSection({
             <div className="world-map-selected-header">
               <span className="world-map-selected-flag">{selectedCountryMeta.flag}</span>
               <div>
-                <div className="world-map-selected-kicker">Selected Country</div>
+                <div className="world-map-selected-kicker">{tx('Selected Country')}</div>
                 <h3 className="world-map-selected-country">{selectedCountry}</h3>
               </div>
               <span className="world-map-count-badge">
-                {selectedScholarships.length} {selectedScholarships.length === 1 ? 'Scholarship' : 'Scholarships'}
+                {selectedScholarships.length} {tx(selectedScholarships.length === 1 ? 'Scholarship' : 'Scholarships')}
               </span>
             </div>
 
             <div className="world-map-scholarships-list">
               {selectedScholarships.length === 0 ? (
-                <p className="world-map-empty">No scholarships listed for this country yet.</p>
+                <p className="world-map-empty">{tx('No scholarships listed for this country yet.')}</p>
               ) : (
                 selectedScholarships.map((sch) => {
                   const isSaved = savedIds.includes(sch.id)
@@ -181,9 +184,9 @@ export default function WorldMapSection({
                       </div>
                       <p className="world-map-sch-desc">{sch.description}</p>
                       <div className="world-map-sch-meta">
-                        <span>{sch.fundingType}</span>
+                        <span>{tx(sch.fundingType)}</span>
                         <span>&bull;</span>
-                        <span>{sch.degreeLevel}</span>
+                        <span>{tx(sch.degreeLevel)}</span>
                         <span>&bull;</span>
                         <span>
                           <Clock size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 3 }} />
@@ -196,7 +199,7 @@ export default function WorldMapSection({
                           className="world-map-btn-primary"
                           onClick={() => onSelectScholarship && onSelectScholarship(sch)}
                         >
-                          <span>Full Details</span>
+                          <span>{tx('Full Details')}</span>
                           <ArrowRight size={14} />
                         </button>
                         <a
@@ -205,7 +208,7 @@ export default function WorldMapSection({
                           rel="noreferrer"
                           className="world-map-btn-outline"
                         >
-                          <span>Official Site</span>
+                          <span>{tx('Official Site')}</span>
                           <ExternalLink size={13} />
                         </a>
                         {onToggleSave && (
@@ -213,7 +216,7 @@ export default function WorldMapSection({
                             type="button"
                             className={`world-map-btn-save ${isSaved ? 'saved' : ''}`}
                             onClick={() => onToggleSave(sch.id)}
-                            title={isSaved ? 'Saved in Shortlist' : 'Save to Shortlist'}
+                            title={tx(isSaved ? 'Saved in Shortlist' : 'Save to Shortlist')}
                           >
                             <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                           </button>

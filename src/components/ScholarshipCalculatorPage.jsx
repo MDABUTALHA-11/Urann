@@ -13,8 +13,11 @@ import {
   BookOpen
 } from 'lucide-react'
 import { SCHOLARSHIP_RULES_ENGINE } from '../data/scholarshipSchedulesData.js'
+import { translateText, useLanguage } from '../LanguageContext'
 
 export default function ScholarshipCalculatorPage() {
+  const language = useLanguage()
+  const tx = (text) => translateText(text, language)
   // User Profile Form State
   const [profile, setProfile] = useState({
     degree: 'Master',
@@ -335,13 +338,15 @@ export default function ScholarshipCalculatorPage() {
           <div className="calculator-hero-content">
             <div className="calculator-badge-tag">
               <Calculator size={15} />
-              <span>MATHEMATICAL ADMISSIONS & ELIGIBILITY ENGINE</span>
+              <span>{language === 'bn' ? 'ভর্তি ও যোগ্যতার গাণিতিক বিশ্লেষণ' : 'MATHEMATICAL ADMISSIONS & ELIGIBILITY ENGINE'}</span>
             </div>
             <h1 className="calculator-title">
-              Scholarship Eligibility <span>& Odds Calculator</span>
+              {language === 'bn' ? 'বৃত্তির যোগ্যতা' : 'Scholarship Eligibility'} <span>{language === 'bn' ? 'ও সম্ভাবনা ক্যালকুলেটর' : '& Odds Calculator'}</span>
             </h1>
             <p className="calculator-subtitle">
-              Input your exact academic metrics. Our mathematical evaluation engine calculates statutory cut-offs across 12+ world premier scholarships and provides clear mathematical proof stating <strong>which ones you CAN apply for</strong> and <strong>which ones you CANNOT</strong>.
+              {language === 'bn'
+                ? <>আপনার সঠিক একাডেমিক তথ্য দিন। আমাদের মূল্যায়ন ব্যবস্থা ১২টিরও বেশি আন্তর্জাতিক বৃত্তির যোগ্যতার শর্ত হিসাব করে এবং কোনগুলোতে <strong>আবেদন করতে পারবেন</strong> বা <strong>পারবেন না</strong> তা স্পষ্টভাবে দেখায়।</>
+                : <>Input your exact academic metrics. Our mathematical evaluation engine calculates statutory cut-offs across 12+ world premier scholarships and provides clear mathematical proof stating <strong>which ones you CAN apply for</strong> and <strong>which ones you CANNOT</strong>.</>}
             </p>
           </div>
         </div>
@@ -357,13 +362,13 @@ export default function ScholarshipCalculatorPage() {
                 <Sparkles size={18} className="text-amber-500" />
               </div>
               <div>
-                <h3>Your Applicant Profile</h3>
-                <p>Adjust values to recalculate instant match scores</p>
+                <h3>{language === 'bn' ? 'আপনার আবেদনকারীর প্রোফাইল' : 'Your Applicant Profile'}</h3>
+                <p>{language === 'bn' ? 'তথ্য বদলালে মিলের স্কোর সঙ্গে সঙ্গে পুনরায় হিসাব হবে' : 'Adjust values to recalculate instant match scores'}</p>
               </div>
               <button
                 className="btn-form-reset"
                 onClick={handleResetProfile}
-                title="Reset to sample values"
+                title={language === 'bn' ? 'নমুনা মানে রিসেট করুন' : 'Reset to sample values'}
               >
                 <RefreshCw size={14} />
               </button>
@@ -371,22 +376,22 @@ export default function ScholarshipCalculatorPage() {
 
             {/* Target Degree */}
             <div className="form-group-custom">
-              <label htmlFor="input-degree">Target Degree Level</label>
+              <label htmlFor="input-degree">{language === 'bn' ? 'লক্ষ্য ডিগ্রির স্তর' : 'Target Degree Level'}</label>
               <select
                 id="input-degree"
                 value={profile.degree}
                 onChange={(e) => setProfile({ ...profile, degree: e.target.value })}
               >
-                <option value="Bachelor">Bachelor Degree (Undergraduate)</option>
-                <option value="Master">Master Degree (Postgraduate)</option>
-                <option value="PhD">PhD / Doctoral Fellowship</option>
+                <option value="Bachelor">{language === 'bn' ? 'স্নাতক ডিগ্রি' : 'Bachelor Degree (Undergraduate)'}</option>
+                <option value="Master">{language === 'bn' ? 'স্নাতকোত্তর ডিগ্রি' : 'Master Degree (Postgraduate)'}</option>
+                <option value="PhD">{language === 'bn' ? 'পিএইচডি / ডক্টরাল ফেলোশিপ' : 'PhD / Doctoral Fellowship'}</option>
               </select>
             </div>
 
             {/* Academic CGPA Slider & Numeric Box */}
             <div className="form-group-custom">
               <div className="label-with-value">
-                <label htmlFor="input-cgpa">Academic CGPA (Out of 4.00 Scale)</label>
+                <label htmlFor="input-cgpa">{language === 'bn' ? 'একাডেমিক CGPA (৪.০০-এর মধ্যে)' : 'Academic CGPA (Out of 4.00 Scale)'}</label>
                 <span className="live-cgpa-pill">
                   {parseFloat(profile.cgpa).toFixed(2)} / 4.00 ({cgpaPercentage}%)
                 </span>
@@ -418,7 +423,7 @@ export default function ScholarshipCalculatorPage() {
 
             {/* Applicant Age */}
             <div className="form-group-custom">
-              <label htmlFor="input-age">Your Current Age (Years)</label>
+              <label htmlFor="input-age">{language === 'bn' ? 'আপনার বর্তমান বয়স (বছর)' : 'Your Current Age (Years)'}</label>
               <input
                 id="input-age"
                 type="number"
@@ -428,16 +433,16 @@ export default function ScholarshipCalculatorPage() {
                 onChange={(e) => setProfile({ ...profile, age: parseInt(e.target.value, 10) || 20 })}
               />
               <span className="form-hint">
-                Strict age cutoffs apply for Türkiye (&lt;30 for Master), MEXT (&lt;35), and Eiffel France (&lt;27).
+                {language === 'bn' ? 'Türkiye (স্নাতকোত্তরে ৩০-এর কম), MEXT (৩৫-এর কম) ও Eiffel France (২৭-এর কম)-এর জন্য বয়সসীমা প্রযোজ্য।' : 'Strict age cutoffs apply for Türkiye (<30 for Master), MEXT (<35), and Eiffel France (<27).'}
               </span>
             </div>
 
             {/* Professional Work Experience */}
             <div className="form-group-custom">
               <div className="label-with-value">
-                <label htmlFor="input-work-years">Post-Graduation Work Experience</label>
+                <label htmlFor="input-work-years">{language === 'bn' ? 'স্নাতক-পরবর্তী কাজের অভিজ্ঞতা' : 'Post-Graduation Work Experience'}</label>
                 <span className="live-cgpa-pill hours-pill">
-                  {computedTotalWorkHours.toLocaleString()} Hours
+                  {computedTotalWorkHours.toLocaleString()} {language === 'bn' ? 'ঘণ্টা' : 'Hours'}
                 </span>
               </div>
               <div className="work-controls-row">
@@ -446,22 +451,22 @@ export default function ScholarshipCalculatorPage() {
                   value={profile.workYears}
                   onChange={(e) => setProfile({ ...profile, workYears: parseFloat(e.target.value) })}
                 >
-                  <option value={0}>0 Years (Fresh Graduate / No full-time work)</option>
-                  <option value={1}>1 Year (Approx. 1,400 Hours)</option>
-                  <option value={2}>2 Years (Approx. 2,800 Hours - Meets Chevening/DAAD)</option>
-                  <option value={3}>3 Years (Approx. 4,200 Hours - Meets SI Sweden)</option>
-                  <option value={4}>4 Years (Approx. 5,600 Hours)</option>
-                  <option value={5}>5+ Years Senior Career</option>
+                  <option value={0}>{language === 'bn' ? '০ বছর (নতুন স্নাতক / পূর্ণকালীন কাজ নেই)' : '0 Years (Fresh Graduate / No full-time work)'}</option>
+                  <option value={1}>{language === 'bn' ? '১ বছর (প্রায় ১,৪০০ ঘণ্টা)' : '1 Year (Approx. 1,400 Hours)'}</option>
+                  <option value={2}>{language === 'bn' ? '২ বছর (প্রায় ২,৮০০ ঘণ্টা - Chevening/DAAD-এর শর্ত পূরণ)' : '2 Years (Approx. 2,800 Hours - Meets Chevening/DAAD)'}</option>
+                  <option value={3}>{language === 'bn' ? '৩ বছর (প্রায় ৪,২০০ ঘণ্টা - SI Sweden-এর শর্ত পূরণ)' : '3 Years (Approx. 4,200 Hours - Meets SI Sweden)'}</option>
+                  <option value={4}>{language === 'bn' ? '৪ বছর (প্রায় ৫,৬০০ ঘণ্টা)' : '4 Years (Approx. 5,600 Hours)'}</option>
+                  <option value={5}>{language === 'bn' ? '৫+ বছর (অভিজ্ঞ পেশাজীবী)' : '5+ Years Senior Career'}</option>
                 </select>
               </div>
               <span className="form-hint">
-                Computed as {profile.workYears} yrs &times; {profile.weeklyHours} hrs/wk &times; 40 wks = <strong>{computedTotalWorkHours.toLocaleString()} hours</strong>.
+                {language === 'bn' ? 'হিসাব:' : 'Computed as'} {profile.workYears} {language === 'bn' ? 'বছর' : 'yrs'} &times; {profile.weeklyHours} {language === 'bn' ? 'ঘণ্টা/সপ্তাহ' : 'hrs/wk'} &times; 40 {language === 'bn' ? 'সপ্তাহ' : 'wks'} = <strong>{computedTotalWorkHours.toLocaleString()} {language === 'bn' ? 'ঘণ্টা' : 'hours'}</strong>.
               </span>
             </div>
 
             {/* English Language Proficiency */}
             <div className="form-group-custom">
-              <label htmlFor="input-english-type">English Language Test</label>
+              <label htmlFor="input-english-type">{language === 'bn' ? 'ইংরেজি ভাষার পরীক্ষা' : 'English Language Test'}</label>
               <select
                 id="input-english-type"
                 value={profile.englishType}
@@ -470,13 +475,13 @@ export default function ScholarshipCalculatorPage() {
                 <option value="ielts">IELTS Academic</option>
                 <option value="toefl">TOEFL iBT</option>
                 <option value="duolingo">Duolingo English Test (DET)</option>
-                <option value="moi">English Medium of Instruction (MOI Letter Only)</option>
-                <option value="none">No Test Yet (Planning to take / MOI only)</option>
+                <option value="moi">{language === 'bn' ? 'ইংরেজি মাধ্যমে পড়াশোনা (শুধু MOI সনদ)' : 'English Medium of Instruction (MOI Letter Only)'}</option>
+                <option value="none">{language === 'bn' ? 'এখনো পরীক্ষা দিইনি (পরীক্ষা দেব / শুধু MOI)' : 'No Test Yet (Planning to take / MOI only)'}</option>
               </select>
 
               {profile.englishType === 'ielts' && (
                 <div className="sub-input-box">
-                  <label>IELTS Overall Band Score:</label>
+                  <label>{language === 'bn' ? 'IELTS-এর সামগ্রিক ব্যান্ড স্কোর:' : 'IELTS Overall Band Score:'}</label>
                   <select
                     value={profile.ieltsScore}
                     onChange={(e) => setProfile({ ...profile, ieltsScore: parseFloat(e.target.value) })}
@@ -490,7 +495,7 @@ export default function ScholarshipCalculatorPage() {
 
               {profile.englishType === 'toefl' && (
                 <div className="sub-input-box">
-                  <label>TOEFL iBT Total Score (0 - 120):</label>
+                  <label>{language === 'bn' ? 'TOEFL iBT মোট স্কোর (০–১২০):' : 'TOEFL iBT Total Score (0 - 120):'}</label>
                   <input
                     type="number"
                     min="40"
@@ -505,7 +510,7 @@ export default function ScholarshipCalculatorPage() {
             {/* Research Publications & Extracurriculars */}
             <div className="form-row-two-col">
               <div className="form-group-custom">
-                <label htmlFor="input-research">Research Papers</label>
+                <label htmlFor="input-research">{language === 'bn' ? 'গবেষণাপত্র' : 'Research Papers'}</label>
                 <select
                   id="input-research"
                   value={profile.researchPapers}
@@ -519,7 +524,7 @@ export default function ScholarshipCalculatorPage() {
               </div>
 
               <div className="form-group-custom">
-                <label htmlFor="input-leadership">Leadership & ECs</label>
+                <label htmlFor="input-leadership">{language === 'bn' ? 'নেতৃত্ব ও সহশিক্ষা কার্যক্রম' : 'Leadership & ECs'}</label>
                 <select
                   id="input-leadership"
                   value={profile.leadershipLevel}
@@ -540,16 +545,16 @@ export default function ScholarshipCalculatorPage() {
           <div className="calc-summary-scorecard">
             <div className="scorecard-header">
               <div>
-                <h2>Mathematical Evaluation Summary</h2>
-                <p>Real-time calculation results across 12 flagship global awards</p>
+                <h2>{language === 'bn' ? 'গাণিতিক মূল্যায়নের সারাংশ' : 'Mathematical Evaluation Summary'}</h2>
+                <p>{language === 'bn' ? '১২টি প্রধান আন্তর্জাতিক বৃত্তির তাৎক্ষণিক হিসাবের ফলাফল' : 'Real-time calculation results across 12 flagship global awards'}</p>
               </div>
               <button
                 className="btn-print-summary"
                 onClick={handlePrintAssessment}
-                title="Print or Save Assessment Summary"
+                title={language === 'bn' ? 'মূল্যায়নের সারাংশ প্রিন্ট বা সংরক্ষণ করুন' : 'Print or Save Assessment Summary'}
               >
                 <Printer size={15} />
-                <span>Print Report</span>
+                <span>{language === 'bn' ? 'রিপোর্ট প্রিন্ট করুন' : 'Print Report'}</span>
               </button>
             </div>
 
@@ -562,7 +567,7 @@ export default function ScholarshipCalculatorPage() {
                 <CheckCircle2 size={18} />
                 <div className="counter-text">
                   <span className="counter-num">{stats.eligible}</span>
-                  <span className="counter-desc">You CAN Apply</span>
+                  <span className="counter-desc">{language === 'bn' ? 'আপনি আবেদন করতে পারবেন' : 'You CAN Apply'}</span>
                 </div>
               </div>
 
@@ -573,7 +578,7 @@ export default function ScholarshipCalculatorPage() {
                 <AlertTriangle size={18} />
                 <div className="counter-text">
                   <span className="counter-num">{stats.borderline}</span>
-                  <span className="counter-desc">Borderline / Stretch</span>
+                  <span className="counter-desc">{language === 'bn' ? 'সীমান্তবর্তী / প্রতিযোগিতামূলক' : 'Borderline / Stretch'}</span>
                 </div>
               </div>
 
@@ -584,7 +589,7 @@ export default function ScholarshipCalculatorPage() {
                 <XCircle size={18} />
                 <div className="counter-text">
                   <span className="counter-num">{stats.ineligible}</span>
-                  <span className="counter-desc">Cannot Apply (Blocked)</span>
+                  <span className="counter-desc">{language === 'bn' ? 'আবেদন করা যাবে না (বাধা আছে)' : 'Cannot Apply (Blocked)'}</span>
                 </div>
               </div>
             </div>
@@ -595,25 +600,25 @@ export default function ScholarshipCalculatorPage() {
                 className={`filter-tab-btn ${activeFilterTab === 'all' ? 'active' : ''}`}
                 onClick={() => setActiveFilterTab('all')}
               >
-                All Evaluations ({stats.total})
+                {language === 'bn' ? 'সব মূল্যায়ন' : tx('All Evaluations')} ({stats.total})
               </button>
               <button
                 className={`filter-tab-btn ${activeFilterTab === 'eligible' ? 'active' : ''}`}
                 onClick={() => setActiveFilterTab('eligible')}
               >
-                ✅ Eligible Opportunities ({stats.eligible})
+                ✅ {language === 'bn' ? 'যোগ্য বৃত্তির সুযোগ' : 'Eligible Opportunities'} ({stats.eligible})
               </button>
               <button
                 className={`filter-tab-btn ${activeFilterTab === 'borderline' ? 'active' : ''}`}
                 onClick={() => setActiveFilterTab('borderline')}
               >
-                ⚠️ Borderline / Competitive ({stats.borderline})
+                ⚠️ {language === 'bn' ? 'সীমান্তবর্তী / প্রতিযোগিতামূলক' : 'Borderline / Competitive'} ({stats.borderline})
               </button>
               <button
                 className={`filter-tab-btn ${activeFilterTab === 'ineligible' ? 'active' : ''}`}
                 onClick={() => setActiveFilterTab('ineligible')}
               >
-                ❌ Ineligible ({stats.ineligible})
+                ❌ {language === 'bn' ? 'অযোগ্য' : 'Ineligible'} ({stats.ineligible})
               </button>
             </div>
           </div>
@@ -646,11 +651,11 @@ export default function ScholarshipCalculatorPage() {
                         <h3>{item.name}</h3>
                         <div className="meta-badges-row">
                           <span className={`status-text-pill ${item.status.toLowerCase()}`}>
-                            {item.status === 'ELIGIBLE' && '✓ YOU CAN APPLY NOW'}
-                            {item.status === 'BORDERLINE' && '⚠ BORDERLINE APPLICATION'}
-                            {item.status === 'INELIGIBLE' && '✕ CANNOT APPLY YET'}
+                            {item.status === 'ELIGIBLE' && (language === 'bn' ? '✓ এখনই আবেদন করতে পারবেন' : '✓ YOU CAN APPLY NOW')}
+                            {item.status === 'BORDERLINE' && (language === 'bn' ? '⚠ প্রতিযোগিতাপূর্ণ আবেদন' : '⚠ BORDERLINE APPLICATION')}
+                            {item.status === 'INELIGIBLE' && (language === 'bn' ? '✕ এখনো আবেদন করা যাবে না' : '✕ CANNOT APPLY YET')}
                           </span>
-                          <span className="acceptance-tier-pill">Acceptance: {item.acceptanceTier}</span>
+                          <span className="acceptance-tier-pill">{language === 'bn' ? 'গ্রহণযোগ্যতার স্তর:' : 'Acceptance:'} {item.acceptanceTier}</span>
                         </div>
                       </div>
                     </div>
@@ -658,7 +663,7 @@ export default function ScholarshipCalculatorPage() {
                     <div className="card-score-gauge">
                       <div className="gauge-circle">
                         <span className="gauge-percent">{item.matchScore}%</span>
-                        <span className="gauge-label">Match</span>
+                        <span className="gauge-label">{language === 'bn' ? 'মিল' : 'Match'}</span>
                       </div>
                     </div>
                   </div>
@@ -669,7 +674,7 @@ export default function ScholarshipCalculatorPage() {
                       <Info size={16} />
                     </div>
                     <div className="statement-text">
-                      <strong>Mathematical Statement:</strong> {item.statement}
+                      <strong>{language === 'bn' ? 'গাণিতিক বিশ্লেষণ:' : 'Mathematical Statement:'}</strong> {item.statement}
                     </div>
                   </div>
 
@@ -679,7 +684,9 @@ export default function ScholarshipCalculatorPage() {
                       className="btn-toggle-breakdown"
                       onClick={() => setExpandedCardId(isExpanded ? null : item.id)}
                     >
-                      <span>{isExpanded ? 'Hide Mathematical Proof & Deficits' : 'View Detailed Math Breakdown & Proof'}</span>
+                      <span>{language === 'bn'
+                        ? (isExpanded ? 'গাণিতিক প্রমাণ ও ঘাটতি লুকান' : 'বিস্তারিত গাণিতিক বিশ্লেষণ ও প্রমাণ দেখুন')
+                        : (isExpanded ? 'Hide Mathematical Proof & Deficits' : 'View Detailed Math Breakdown & Proof')}</span>
                       {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </button>
                   </div>
@@ -690,10 +697,10 @@ export default function ScholarshipCalculatorPage() {
                       <table className="breakdown-table">
                         <thead>
                           <tr>
-                            <th>Eligibility Criterion</th>
-                            <th>Statutory Requirement</th>
-                            <th>Your Submitted Profile</th>
-                            <th>Result & Math Margin</th>
+                            <th>{language === 'bn' ? 'যোগ্যতার শর্ত' : 'Eligibility Criterion'}</th>
+                            <th>{language === 'bn' ? 'আনুষ্ঠানিক শর্ত' : 'Statutory Requirement'}</th>
+                            <th>{language === 'bn' ? 'আপনার দেওয়া প্রোফাইল' : 'Your Submitted Profile'}</th>
+                            <th>{language === 'bn' ? 'ফলাফল ও গাণিতিক ব্যবধান' : 'Result & Math Margin'}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -706,9 +713,9 @@ export default function ScholarshipCalculatorPage() {
                               <td>{b.applicant}</td>
                               <td>
                                 <span className={`table-status-tag ${b.status.toLowerCase()}`}>
-                                  {b.status === 'PASS' && '✓ PASSED'}
-                                  {b.status === 'WARNING' && '⚠ CAUTION'}
-                                  {b.status === 'FAIL' && '✕ DEFICIT'}
+                                  {b.status === 'PASS' && (language === 'bn' ? '✓ উত্তীর্ণ' : '✓ PASSED')}
+                                  {b.status === 'WARNING' && (language === 'bn' ? '⚠ সতর্কতা' : '⚠ CAUTION')}
+                                  {b.status === 'FAIL' && (language === 'bn' ? '✕ ঘাটতি' : '✕ DEFICIT')}
                                 </span>
                                 <span className="diff-note">{b.diff}</span>
                               </td>
@@ -722,7 +729,7 @@ export default function ScholarshipCalculatorPage() {
                         <div className="actionable-fix-box">
                           <Sparkles size={16} className="text-amber-500" />
                           <div>
-                            <strong>How to Bridge this Mathematical Gap:</strong>
+                            <strong>{language === 'bn' ? 'এই যোগ্যতার ঘাটতি কীভাবে পূরণ করবেন:' : 'How to Bridge this Mathematical Gap:'}</strong>
                             <p>
                               {item.id === 'chevening-uk' &&
                                 'Gain documented employment (full-time, part-time, or volunteering) until you reach exactly 2,800 hours. Keep letters on official organization letterhead.'}

@@ -90,6 +90,7 @@ import ShortlistDrawer from './components/ShortlistDrawer'
 import AppDownloadModal, { AppDownloadBanner } from './components/AppDownloadModal'
 import MentorshipSection from './components/MentorshipSection'
 import IeltsMentorshipSection from './components/IeltsMentorshipSection'
+import { LanguageProvider, formatBdt, translateText } from './LanguageContext'
 import { ScrollReveal } from './components/MotionEffects'
 import './components/ScholarshipPages.css'
 import './App.css'
@@ -102,8 +103,41 @@ function App() {
   // Navigation & Display State
   const [currentPage, setCurrentPage] = useState('home')
   const [darkMode, setDarkMode] = useState(false)
+  const [language, setLanguage] = useState(() => {
+    try {
+      return localStorage.getItem('uraan_language') === 'bn' ? 'bn' : 'en'
+    } catch {
+      return 'en'
+    }
+  })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [selectedServiceCategory, setSelectedServiceCategory] = useState('all')
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('uraan_language', language)
+    } catch {}
+  }, [language])
+
+  const isBangla = language === 'bn'
+  const tx = (text) => translateText(text, language)
+  const toggleLanguage = () => {
+    setLanguage((current) => current === 'en' ? 'bn' : 'en')
+    setMobileMenuOpen(false)
+  }
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = language === 'bn'
+      ? 'Uraan - আন্তর্জাতিক বৃত্তি, আবেদন পোর্টাল ও যোগ্যতা ক্যালকুলেটর'
+      : 'Uraan - Global Scholarships, Application Portals & Eligibility Calculator'
+    const description = document.querySelector('meta[name="description"]')
+    if (description) {
+      description.content = language === 'bn'
+        ? 'যাচাইকৃত আন্তর্জাতিক বৃত্তি, সরকারি আবেদন পোর্টাল এবং বৃত্তির যোগ্যতা যাচাইয়ের টুল খুঁজুন।'
+        : 'Uraan - Verified international scholarships directory, actively running government application portals, upcoming calendars, and interactive eligibility calculator.'
+    }
+  }, [language])
 
   const filteredAddonServices = useMemo(() => {
     if (selectedServiceCategory === 'all') return ADDON_SERVICES
@@ -536,7 +570,8 @@ function App() {
 
 
   return (
-    <div className={darkMode ? 'app dark' : 'app'}>
+    <LanguageProvider language={language}>
+    <div className={darkMode ? 'app dark' : 'app'} lang={language}>
       {/* Payment Gateway Status Notification Banner */}
       {paymentStatusNotice && (
         <aside
@@ -601,28 +636,28 @@ function App() {
               className={`nav-item-link ${currentPage === 'home' ? 'active' : ''}`}
               onClick={() => navigateTo('home')}
             >
-              Home
+              {isBangla ? 'হোম' : 'Home'}
             </button>
             <button
               type="button"
               className={`nav-item-link ${currentPage === 'running' ? 'active' : ''}`}
               onClick={() => navigateTo('running')}
             >
-              Running
+              {isBangla ? 'চলমান' : 'Running'}
             </button>
             <button
               type="button"
               className={`nav-item-link ${currentPage === 'upcoming' ? 'active' : ''}`}
               onClick={() => navigateTo('upcoming')}
             >
-              Upcoming
+              {isBangla ? 'আসন্ন' : 'Upcoming'}
             </button>
             <button
               type="button"
               className={`nav-item-link ${currentPage === 'calculator' ? 'active' : ''}`}
               onClick={() => navigateTo('calculator')}
             >
-              Calculator
+              {isBangla ? 'ক্যালকুলেটর' : 'Calculator'}
             </button>
             <button
               type="button"
@@ -632,35 +667,35 @@ function App() {
                 setTimeout(() => scrollToExplorer('all'), 80)
               }}
             >
-              Scholarships
+              {isBangla ? 'বৃত্তি' : 'Scholarships'}
             </button>
             <button
               type="button"
               className={`nav-item-link ${currentPage === 'pricing' ? 'active' : ''}`}
               onClick={() => navigateTo('pricing')}
             >
-              Plans
+              {isBangla ? 'পরিকল্পনা' : 'Plans'}
             </button>
             <details className="nav-more-menu">
-              <summary className="nav-more-trigger">More <span aria-hidden="true">⌄</span></summary>
+              <summary className="nav-more-trigger">{isBangla ? 'আরও' : 'More'} <span aria-hidden="true">⌄</span></summary>
               <div className="nav-more-panel">
-                <button type="button" onClick={() => navigateTo('services')}>Standalone Services</button>
+                <button type="button" onClick={() => navigateTo('services')}>{isBangla ? 'আলাদা সেবাসমূহ' : 'Standalone Services'}</button>
                 <button type="button" onClick={() => {
                   if (currentPage !== 'home') navigateTo('home')
                   setTimeout(() => document.getElementById('popular-scholarships')?.scrollIntoView({ behavior: 'smooth' }), 80)
-                }}>Popular Awards</button>
+                }}>{isBangla ? 'জনপ্রিয় বৃত্তি' : 'Popular Awards'}</button>
                 <button type="button" onClick={() => {
                   if (currentPage !== 'home') navigateTo('home')
                   setTimeout(() => document.getElementById('study-destinations')?.scrollIntoView({ behavior: 'smooth' }), 80)
-                }}>Countries</button>
+                }}>{isBangla ? 'দেশসমূহ' : 'Countries'}</button>
                 <button type="button" onClick={() => {
                   if (currentPage !== 'home') navigateTo('home')
                   setTimeout(() => document.getElementById('student-tools')?.scrollIntoView({ behavior: 'smooth' }), 80)
-                }}>Student Tools</button>
+                }}>{isBangla ? 'শিক্ষার্থী টুলস' : 'Student Tools'}</button>
                 <button type="button" onClick={() => {
                   if (currentPage !== 'home') navigateTo('home')
                   setTimeout(() => document.getElementById('bangladesh-hub')?.scrollIntoView({ behavior: 'smooth' }), 80)
-                }}>Made for BD</button>
+                }}>{isBangla ? 'বাংলাদেশের জন্য' : 'Made for BD'}</button>
               </div>
             </details>
           </nav>
@@ -679,6 +714,15 @@ function App() {
               </a>
             </div>
             <button
+              type="button"
+              className="nav-language-toggle"
+              onClick={toggleLanguage}
+              aria-label={isBangla ? 'Switch language to English' : 'ভাষা বাংলায় পরিবর্তন করুন'}
+              title={isBangla ? 'Switch to English' : 'বাংলায় পরিবর্তন করুন'}
+            >
+              {isBangla ? 'English' : 'বাংলা'}
+            </button>
+            <button
               className="nav-icon-btn"
               aria-label="Toggle Dark Mode"
               onClick={() => setDarkMode((prev) => !prev)}
@@ -693,7 +737,7 @@ function App() {
               title="View My Saved Scholarship Shortlist"
             >
               <Bookmark size={14} fill={savedScholarshipIds.length > 0 ? 'currentColor' : 'none'} />
-              <span>Saved ({savedScholarshipIds.length})</span>
+              <span>{isBangla ? `সংরক্ষিত (${savedScholarshipIds.length})` : `Saved (${savedScholarshipIds.length})`}</span>
             </button>
 
             <button
@@ -708,7 +752,7 @@ function App() {
               title="Download & Install Uraan App"
             >
               <Smartphone size={14} />
-              <span>{isAppInstalled ? 'App Ready' : 'Get App'}</span>
+              <span>{isBangla ? (isAppInstalled ? 'অ্যাপ প্রস্তুত' : 'অ্যাপ নিন') : (isAppInstalled ? 'App Ready' : 'Get App')}</span>
             </button>
 
             <button
@@ -717,7 +761,7 @@ function App() {
               title="Download Demo CV, Motivation Letter & SOP with Given Name"
             >
               <Download size={14} />
-              <span>Free CV & SOP</span>
+              <span>{isBangla ? 'বিনামূল্যে CV ও SOP' : 'Free CV & SOP'}</span>
             </button>
 
             <button
@@ -731,7 +775,7 @@ function App() {
                 <User size={14} />
               )}
               <span>
-                {studentProfile.name ? studentProfile.name.split(' ')[0] : 'Profile'} ({studentTimeline.filter((m) => m.status === 'completed').length}/{studentTimeline.length})
+                {studentProfile.name ? studentProfile.name.split(' ')[0] : (isBangla ? 'প্রোফাইল' : 'Profile')} ({studentTimeline.filter((m) => m.status === 'completed').length}/{studentTimeline.length})
               </span>
             </button>
 
@@ -741,7 +785,7 @@ function App() {
               title="Join Uraan Community & WhatsApp Group"
             >
               <UserPlus size={15} />
-              <span>Join Community</span>
+              <span>{isBangla ? 'কমিউনিটিতে যোগ দিন' : 'Join Community'}</span>
             </button>
 
             <button
@@ -757,20 +801,21 @@ function App() {
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
           <div className="mobile-nav-drawer">
-            <button className={`mobile-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>🏠 Home</button>
-            <button className={`mobile-nav-link ${currentPage === 'running' ? 'active' : ''}`} onClick={() => navigateTo('running')} style={{ color: '#dc2626', fontWeight: 800 }}>🔥 Running Scholarships (Live Portals)</button>
-            <button className={`mobile-nav-link ${currentPage === 'upcoming' ? 'active' : ''}`} onClick={() => navigateTo('upcoming')} style={{ color: '#2563eb', fontWeight: 800 }}>📅 Upcoming Scholarships (2026/27)</button>
-            <button className={`mobile-nav-link ${currentPage === 'calculator' ? 'active' : ''}`} onClick={() => navigateTo('calculator')} style={{ color: '#7c3aed', fontWeight: 800 }}>🧮 Scholarship Math & Eligibility Calculator</button>
-            <button className={`mobile-nav-link ${currentPage === 'services' ? 'active' : ''}`} onClick={() => navigateTo('services')}>🛠️ Standalone Services (Dedicated Page)</button>
-            <button className={`mobile-nav-link ${currentPage === 'pricing' ? 'active' : ''}`} onClick={() => navigateTo('pricing')}>🏷️ Application Plans & Pricing (Dedicated Page)</button>
-            <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => scrollToExplorer('all'), 80); }}>🎓 Scholarships (7 Continents)</button>
-            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowTemplateDownloaderModal(true); }}>📄 Free CV, Motivation & SOP Builder</button>
-            <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }}>💰 Solvency Calculator ($ USD)</button>
-            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowVisaDhakaModal(true); }}>🛂 Dhaka Visa & Attestation Guide</button>
-            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowShortlistDrawer(true); }}>🔖 My Saved Shortlist ({savedScholarshipIds.length})</button>
-            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowStudentProfileModal(true); }}>👤 Student Profile & Goal Timeline</button>
-            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); openAppDownloadModal('android'); }} style={{ color: '#2563eb', fontWeight: 800 }}>📱 Download Uraan App</button>
-            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowCommunityModal(true); }}>💬 Join Official WhatsApp Community</button>
+            <button type="button" className="mobile-nav-link mobile-language-toggle" onClick={toggleLanguage}>🌐 {isBangla ? 'Switch to English' : 'বাংলা ভাষায় দেখুন'}</button>
+            <button className={`mobile-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => navigateTo('home')}>🏠 {isBangla ? 'হোম' : 'Home'}</button>
+            <button className={`mobile-nav-link ${currentPage === 'running' ? 'active' : ''}`} onClick={() => navigateTo('running')} style={{ color: '#dc2626', fontWeight: 800 }}>🔥 {isBangla ? 'চলমান বৃত্তি (আবেদন চলছে)' : 'Running Scholarships (Live Portals)'}</button>
+            <button className={`mobile-nav-link ${currentPage === 'upcoming' ? 'active' : ''}`} onClick={() => navigateTo('upcoming')} style={{ color: '#2563eb', fontWeight: 800 }}>📅 {isBangla ? 'আসন্ন বৃত্তি (২০২৬/২৭)' : 'Upcoming Scholarships (2026/27)'}</button>
+            <button className={`mobile-nav-link ${currentPage === 'calculator' ? 'active' : ''}`} onClick={() => navigateTo('calculator')} style={{ color: '#7c3aed', fontWeight: 800 }}>🧮 {isBangla ? 'বৃত্তি যোগ্যতা ক্যালকুলেটর' : 'Scholarship Math & Eligibility Calculator'}</button>
+            <button className={`mobile-nav-link ${currentPage === 'services' ? 'active' : ''}`} onClick={() => navigateTo('services')}>🛠️ {isBangla ? 'আলাদা সেবাসমূহ' : 'Standalone Services (Dedicated Page)'}</button>
+            <button className={`mobile-nav-link ${currentPage === 'pricing' ? 'active' : ''}`} onClick={() => navigateTo('pricing')}>🏷️ {isBangla ? 'আবেদন পরিকল্পনা ও মূল্য' : 'Application Plans & Pricing (Dedicated Page)'}</button>
+            <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => scrollToExplorer('all'), 80); }}>🎓 {isBangla ? 'বৃত্তি (৭ মহাদেশ)' : 'Scholarships (7 Continents)'}</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowTemplateDownloaderModal(true); }}>📄 {isBangla ? 'বিনামূল্যে CV, Motivation ও SOP Builder' : 'Free CV, Motivation & SOP Builder'}</button>
+            <button className="mobile-nav-link" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setMobileMenuOpen(false); setTimeout(() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }}>💰 {isBangla ? 'আর্থিক সামর্থ্য ক্যালকুলেটর ($ USD)' : 'Solvency Calculator ($ USD)'}</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowVisaDhakaModal(true); }}>🛂 {isBangla ? 'ঢাকা ভিসা ও অ্যাটেস্টেশন গাইড' : 'Dhaka Visa & Attestation Guide'}</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowShortlistDrawer(true); }}>🔖 {isBangla ? 'সংরক্ষিত তালিকা' : 'My Saved Shortlist'} ({savedScholarshipIds.length})</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowStudentProfileModal(true); }}>👤 {isBangla ? 'শিক্ষার্থী প্রোফাইল ও লক্ষ্য' : 'Student Profile & Goal Timeline'}</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); openAppDownloadModal('android'); }} style={{ color: '#2563eb', fontWeight: 800 }}>📱 {isBangla ? 'Uraan অ্যাপ ডাউনলোড' : 'Download Uraan App'}</button>
+            <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); setShowCommunityModal(true); }}>💬 {isBangla ? 'অফিশিয়াল WhatsApp কমিউনিটিতে যোগ দিন' : 'Join Official WhatsApp Community'}</button>
           </div>
         )}
       </header>
@@ -799,16 +844,18 @@ function App() {
             <div className="hero-video-content-container">
               <div className="hero-video-badge">
                 <Sparkles size={15} />
-                <span>Student Journey &bull; Global Education & Scholarships 2026/27</span>
+                <span>{language === 'bn' ? 'শিক্ষাযাত্রা • বিশ্বশিক্ষা ও বৃত্তি ২০২৬/২৭' : 'Student Journey • Global Education & Scholarships 2026/27'}</span>
               </div>
 
               <h1 className="hero-video-title">
-                Your Global Education<br />
-                <span>Journey Starts Here</span>
+                {language === 'bn' ? 'বিশ্বশিক্ষার' : 'Your Global Education'}<br />
+                <span>{language === 'bn' ? 'যাত্রা শুরু হোক এখান থেকে' : 'Journey Starts Here'}</span>
               </h1>
 
               <p className="hero-video-description">
-                Discover real fully funded scholarships, world-class universities, and proven admission pathways — tailored for students from Bangladesh to 40+ countries worldwide.
+                {language === 'bn'
+                  ? 'বাংলাদেশি শিক্ষার্থীদের জন্য ৪০টিরও বেশি দেশে প্রকৃত সম্পূর্ণ অর্থায়িত বৃত্তি, বিশ্বমানের বিশ্ববিদ্যালয় ও ভর্তি-প্রক্রিয়ার নির্ভরযোগ্য পথ খুঁজে নিন।'
+                  : 'Discover real fully funded scholarships, world-class universities, and proven admission pathways — tailored for students from Bangladesh to 40+ countries worldwide.'}
               </p>
 
 
@@ -821,11 +868,11 @@ function App() {
                 </div>
                 <div style={{ textAlign: 'left', lineHeight: 1.25 }}>
                   <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span>3,400+ Students Guided</span>
+                    <span>{language === 'bn' ? '৩,৪০০+ শিক্ষার্থীকে দিকনির্দেশনা' : '3,400+ Students Guided'}</span>
                     <span style={{ color: '#fbbf24' }}>★★★★★</span>
                   </div>
                   <span style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>
-                    DAAD, Chevening, MEXT & Erasmus Scholars 2026/27
+                    {language === 'bn' ? 'DAAD, Chevening, MEXT ও Erasmus বৃত্তিপ্রাপ্ত শিক্ষার্থী ২০২৬/২৭' : 'DAAD, Chevening, MEXT & Erasmus Scholars 2026/27'}
                   </span>
                 </div>
               </div>
@@ -841,7 +888,7 @@ function App() {
                   }}
                 >
                   <Search size={16} />
-                  <span>Explore Scholarships Now</span>
+                  <span>{tx('Explore Scholarships Now')}</span>
                   <ArrowRight size={16} />
                 </button>
 
@@ -851,7 +898,7 @@ function App() {
                   onClick={() => setShowTemplateDownloaderModal(true)}
                 >
                   <Download size={16} />
-                  <span>Free CV, Motivation & SOP Builder</span>
+                  <span>{tx('Free CV, Motivation & SOP Builder')}</span>
                 </button>
 
                 <button
@@ -860,7 +907,7 @@ function App() {
                   onClick={() => navigateTo('running')}
                 >
                   <Clock size={15} />
-                  <span>🔥 Running Scholarships (Live)</span>
+                  <span>{language === 'bn' ? '🔥 চলমান বৃত্তি (আবেদন চলছে)' : '🔥 Running Scholarships (Live)'}</span>
                 </button>
 
                 <button
@@ -869,7 +916,7 @@ function App() {
                   onClick={() => navigateTo('calculator')}
                 >
                   <GraduationCap size={15} />
-                  <span>🧮 Odds & Eligibility Calculator</span>
+                  <span>{language === 'bn' ? '🧮 সম্ভাবনা ও যোগ্যতা ক্যালকুলেটর' : '🧮 Odds & Eligibility Calculator'}</span>
                 </button>
               </div>
 
@@ -877,22 +924,22 @@ function App() {
               <div className="hero-video-stats-strip">
                 <div className="hero-video-stat-item">
                   <span className="stat-val">120+</span>
-                  <span className="stat-lbl">Verified Scholarships</span>
+                  <span className="stat-lbl">{tx('Verified Scholarships')}</span>
                 </div>
                 <div className="hero-video-stat-divider" />
                 <div className="hero-video-stat-item">
                   <span className="stat-val">40+</span>
-                  <span className="stat-lbl">Destination Countries</span>
+                  <span className="stat-lbl">{tx('Destination Countries')}</span>
                 </div>
                 <div className="hero-video-stat-divider" />
                 <div className="hero-video-stat-item">
                   <span className="stat-val">100%</span>
-                  <span className="stat-lbl">Official Portal Links</span>
+                  <span className="stat-lbl">{tx('Official Portal Links')}</span>
                 </div>
                 <div className="hero-video-stat-divider" />
                 <div className="hero-video-stat-item">
                   <span className="stat-val">Global Hub</span>
-                  <span className="stat-lbl">Solvency ($ USD) & Visa Guide</span>
+                  <span className="stat-lbl">{tx('Solvency ($ USD) & Visa Guide')}</span>
                 </div>
               </div>
             </div>
@@ -925,22 +972,22 @@ function App() {
                   type="button"
                   className="hero-video-ctrl-btn"
                   onClick={togglePlayPause}
-                  aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-                  title={isPlaying ? 'Pause Video' : 'Play Video'}
+                  aria-label={language === 'bn' ? (isPlaying ? 'ব্যাকগ্রাউন্ড ভিডিও থামান' : 'ব্যাকগ্রাউন্ড ভিডিও চালান') : (isPlaying ? 'Pause background video' : 'Play background video')}
+                  title={language === 'bn' ? (isPlaying ? 'ভিডিও থামান' : 'ভিডিও চালান') : (isPlaying ? 'Pause Video' : 'Play Video')}
                 >
                   {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-                  <span>{isPlaying ? 'Pause' : 'Play'}</span>
+                  <span>{language === 'bn' ? (isPlaying ? 'থামান' : 'চালান') : (isPlaying ? 'Pause' : 'Play')}</span>
                 </button>
 
                 <button
                   type="button"
                   className="hero-video-ctrl-btn"
                   onClick={toggleMute}
-                  aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
-                  title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+                  aria-label={language === 'bn' ? (isMuted ? 'ভিডিওর শব্দ চালু করুন' : 'ভিডিওর শব্দ বন্ধ করুন') : (isMuted ? 'Unmute video audio' : 'Mute video audio')}
+                  title={language === 'bn' ? (isMuted ? 'শব্দ চালু করুন' : 'শব্দ বন্ধ করুন') : (isMuted ? 'Unmute Sound' : 'Mute Sound')}
                 >
                   {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-                  <span>{isMuted ? 'Sound Off' : 'Sound On'}</span>
+                  <span>{language === 'bn' ? (isMuted ? 'শব্দ বন্ধ' : 'শব্দ চালু') : (isMuted ? 'Sound Off' : 'Sound On')}</span>
                 </button>
               </div>
             </div>
@@ -966,7 +1013,7 @@ function App() {
                   <Search size={18} />
                   <input
                     type="text"
-                    placeholder="Country, scholarship, or field (e.g. Germany, MEXT, AI)..."
+                    placeholder={language === 'bn' ? 'দেশ, বৃত্তি বা বিষয় (যেমন: জার্মানি, MEXT, AI)...' : 'Country, scholarship, or field (e.g. Germany, MEXT, AI)...'}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -976,7 +1023,7 @@ function App() {
                       onClick={() => setSearchQuery('')}
                       style={{ color: '#94a3b8', padding: '2px 6px', fontSize: '0.8rem' }}
                     >
-                      Clear
+                      {tx('Clear')}
                     </button>
                   )}
                 </div>
@@ -987,12 +1034,12 @@ function App() {
                   <select
                     value={selectedDegree}
                     onChange={(e) => setSelectedDegree(e.target.value)}
-                    aria-label="Filter by Degree Level"
+                    aria-label={language === 'bn' ? 'ডিগ্রির স্তর অনুযায়ী বাছাই' : 'Filter by Degree Level'}
                   >
-                    <option value="all">All Degrees</option>
-                    <option value="Master">Master’s Degree</option>
-                    <option value="Bachelor">Bachelor’s Degree</option>
-                    <option value="PhD">PhD / Doctoral</option>
+                    <option value="all">{tx('All Degrees')}</option>
+                    <option value="Master">{language === 'bn' ? 'স্নাতকোত্তর ডিগ্রি' : 'Master’s Degree'}</option>
+                    <option value="Bachelor">{language === 'bn' ? 'স্নাতক ডিগ্রি' : 'Bachelor’s Degree'}</option>
+                    <option value="PhD">{language === 'bn' ? 'পিএইচডি / ডক্টরাল' : 'PhD / Doctoral'}</option>
                   </select>
                 </div>
 
@@ -1002,11 +1049,11 @@ function App() {
                   <select
                     value={selectedFunding}
                     onChange={(e) => setSelectedFunding(e.target.value)}
-                    aria-label="Filter by Funding Type"
+                    aria-label={language === 'bn' ? 'অর্থায়নের ধরন অনুযায়ী বাছাই' : 'Filter by Funding Type'}
                   >
-                    <option value="all">All Funding Types</option>
-                    <option value="Fully Funded">Fully Funded (100%)</option>
-                    <option value="Tuition Waiver">Tuition Waiver</option>
+                    <option value="all">{language === 'bn' ? 'সব ধরনের অর্থায়ন' : 'All Funding Types'}</option>
+                    <option value="Fully Funded">{tx('Fully Funded')} (১০০%)</option>
+                    <option value="Tuition Waiver">{language === 'bn' ? 'টিউশন ফি মওকুফ' : 'Tuition Waiver'}</option>
                   </select>
                 </div>
 
@@ -1016,7 +1063,7 @@ function App() {
                   className="finder-cta-btn"
                   onClick={() => scrollToExplorer(selectedContinent)}
                 >
-                  <span>Find Scholarships</span>
+                  <span>{tx('Find Scholarships')}</span>
                   <ArrowRight size={16} />
                 </button>
               </div>
@@ -1029,7 +1076,7 @@ function App() {
                 onClick={() => scrollToExplorer('all')}
               >
                 <Search size={16} />
-                <span>Find Scholarships</span>
+                <span>{tx('Find Scholarships')}</span>
               </button>
               <button
                 className="btn-hero-secondary"
@@ -1183,11 +1230,13 @@ function App() {
             <div className="section-header-row">
               <div>
                 <span className="section-tag-pill">
-                  <Star size={13} /> Premier Opportunities
+                  <Star size={13} /> {tx('Premier Opportunities')}
                 </span>
-                <h2 className="section-title">Popular Fully Funded Scholarships</h2>
+                <h2 className="section-title">{tx('Popular Fully Funded Scholarships')}</h2>
                 <p className="section-subtitle">
-                  The most sought-after national and international scholarship programs with guaranteed full tuition, generous living stipends, and visa sponsorship.
+                  {language === 'bn'
+                    ? 'সম্পূর্ণ টিউশন, পর্যাপ্ত জীবনযাত্রার ভাতা ও ভিসা সহায়তাসহ জনপ্রিয় দেশি-বিদেশি বৃত্তির সুযোগ।'
+                    : 'The most sought-after national and international scholarship programs with guaranteed full tuition, generous living stipends, and visa sponsorship.'}
                 </p>
               </div>
 
@@ -1198,7 +1247,7 @@ function App() {
                   scrollToExplorer('all')
                 }}
               >
-                <span>View All Fully Funded ({SCHOLARSHIPS_DATA.filter(s => s.fundingType === 'Fully Funded').length})</span>
+                <span>{tx('View All Fully Funded')} ({SCHOLARSHIPS_DATA.filter(s => s.fundingType === 'Fully Funded').length})</span>
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -1216,7 +1265,7 @@ function App() {
                     </div>
                     <div style={{ position: 'absolute', top: '10px', right: '10px' }}>
                       <span style={{ background: '#10b981', color: '#ffffff', fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                        Fully Funded
+                        {tx('Fully Funded')}
                       </span>
                     </div>
                     <div style={{ position: 'absolute', bottom: '10px', left: '12px', right: '12px' }}>
@@ -1236,7 +1285,7 @@ function App() {
 
                   <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginBottom: '14px' }}>
                     <Clock size={11} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-                    Deadline: <strong>{pop.deadline}</strong>
+                    {tx('Deadline')}: <strong>{pop.deadline}</strong>
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -1245,14 +1294,14 @@ function App() {
                       style={{ flex: 1 }}
                       onClick={() => setSelectedScholarshipModal(pop)}
                     >
-                      <span>View Scholarship →</span>
+                      <span>{language === 'bn' ? 'বৃত্তির বিস্তারিত দেখুন →' : 'View Scholarship →'}</span>
                     </button>
                     <button
                       type="button"
                       className={`btn-pop-save ${savedScholarshipIds.includes(pop.id) ? 'saved' : ''}`}
                       onClick={() => toggleSaveScholarship(pop.id)}
-                      title={savedScholarshipIds.includes(pop.id) ? 'Saved in Shortlist' : 'Save to Shortlist'}
-                      aria-label="Save scholarship"
+                      title={tx(savedScholarshipIds.includes(pop.id) ? 'Saved in Shortlist' : 'Save to Shortlist')}
+                      aria-label={language === 'bn' ? 'বৃত্তি সংরক্ষণ করুন' : 'Save scholarship'}
                     >
                       <Bookmark size={16} fill={savedScholarshipIds.includes(pop.id) ? 'currentColor' : 'none'} />
                     </button>
@@ -1271,16 +1320,18 @@ function App() {
             <div className="section-header-row">
               <div>
                 <span className="section-tag-pill">
-                  <Plane size={13} /> Global Study Hubs
+                  <Plane size={13} /> {language === 'bn' ? 'বিশ্বের শিক্ষার গন্তব্য' : 'Global Study Hubs'}
                 </span>
-                <h2 className="section-title">Explore Study Destinations</h2>
+                <h2 className="section-title">{language === 'bn' ? 'বিদেশে পড়াশোনার গন্তব্য দেখুন' : 'Explore Study Destinations'}</h2>
                 <p className="section-subtitle">
-                  Discover tuition-free and high-opportunity destinations offering post-study work permits, affordable living, and verified scholarship pathways.
+                  {language === 'bn'
+                    ? 'টিউশন ফি-মুক্ত ও অধিক সুযোগসমৃদ্ধ দেশ সম্পর্কে জানুন, যেখানে পড়াশোনা-পরবর্তী কাজের অনুমতি, সাশ্রয়ী জীবনযাত্রা ও যাচাইকৃত বৃত্তির সুযোগ রয়েছে।'
+                    : 'Discover tuition-free and high-opportunity destinations offering post-study work permits, affordable living, and verified scholarship pathways.'}
                 </p>
               </div>
 
               <div className="results-counter-text">
-                8 Premier Destination Guides Available
+                {language === 'bn' ? '৮টি সেরা গন্তব্যের গাইড রয়েছে' : '8 Premier Destination Guides Available'}
               </div>
             </div>
 
@@ -1302,27 +1353,27 @@ function App() {
 
                     <div className="dest-specs-list">
                       <div className="dest-spec-row">
-                        <span>Universities:</span>
+                        <span>{language === 'bn' ? 'বিশ্ববিদ্যালয়:' : 'Universities:'}</span>
                         <strong>{dest.universities}</strong>
                       </div>
                       <div className="dest-spec-row">
-                        <span>Tuition:</span>
+                        <span>{tx('Tuition')}:</span>
                         <strong style={{ color: dest.tuitionRange.includes('€0') ? '#15803d' : 'inherit' }}>
                           {dest.tuitionRange}
                         </strong>
                       </div>
                       <div className="dest-spec-row">
-                        <span>Living Cost:</span>
+                        <span>{language === 'bn' ? 'জীবনযাত্রার খরচ:' : 'Living Cost:'}</span>
                         <strong>{dest.livingCost}</strong>
                       </div>
                       <div className="dest-spec-row">
-                        <span>Post-Study Visa:</span>
+                        <span>{language === 'bn' ? 'পড়াশোনা-পরবর্তী ভিসা:' : 'Post-Study Visa:'}</span>
                         <strong>{dest.postStudyVisa}</strong>
                       </div>
                     </div>
 
                     <button className="btn-explore-country">
-                      <span>Explore {dest.name}</span>
+                      <span>{language === 'bn' ? `${dest.name} সম্পর্কে জানুন` : `Explore ${dest.name}`}</span>
                       <ArrowRight size={14} />
                     </button>
                   </div>
@@ -1339,44 +1390,44 @@ function App() {
           <div className="container">
             <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto' }}>
               <span className="section-tag-pill">
-                <Compass size={13} /> Step-by-Step Roadmap
+                <Compass size={13} /> {language === 'bn' ? 'ধাপে ধাপে রোডম্যাপ' : 'Step-by-Step Roadmap'}
               </span>
-              <h2 className="section-title">How Uraan Works</h2>
+              <h2 className="section-title">{language === 'bn' ? 'Uraan যেভাবে কাজ করে' : 'How Uraan Works'}</h2>
               <p className="section-subtitle" style={{ margin: '0 auto' }}>
-                A complete 6-stage site roadmap—from discovering opportunities to preparing for departure.
+                {language === 'bn' ? 'সুযোগ খোঁজা থেকে যাত্রার প্রস্তুতি পর্যন্ত ওয়েবসাইট ব্যবহারের ৬ ধাপের রোডম্যাপ।' : 'A complete 6-stage site roadmap—from discovering opportunities to preparing for departure.'}
               </p>
             </div>
 
             <div className="site-roadmap" aria-label="URAAN website study roadmap">
               <article className="site-roadmap-step">
                 <div className="site-roadmap-node">01</div>
-                <h3>Discover</h3>
-                <p>Explore running, upcoming and fully funded scholarships.</p>
+                <h3>{language === 'bn' ? 'খুঁজুন' : 'Discover'}</h3>
+                <p>{language === 'bn' ? 'চলমান, আসন্ন ও সম্পূর্ণ অর্থায়িত বৃত্তি দেখুন।' : 'Explore running, upcoming and fully funded scholarships.'}</p>
               </article>
               <article className="site-roadmap-step">
                 <div className="site-roadmap-node">02</div>
-                <h3>Compare</h3>
-                <p>Check destination, eligibility, budget and funding details.</p>
+                <h3>{language === 'bn' ? 'তুলনা করুন' : 'Compare'}</h3>
+                <p>{language === 'bn' ? 'গন্তব্য, যোগ্যতা, বাজেট ও অর্থায়নের তথ্য যাচাই করুন।' : 'Check destination, eligibility, budget and funding details.'}</p>
               </article>
               <article className="site-roadmap-step">
                 <div className="site-roadmap-node">03</div>
-                <h3>Calculate</h3>
-                <p>Estimate eligibility, living cost and solvency requirements.</p>
+                <h3>{language === 'bn' ? 'হিসাব করুন' : 'Calculate'}</h3>
+                <p>{language === 'bn' ? 'যোগ্যতা, জীবনযাত্রার খরচ ও আর্থিক সামর্থ্যের প্রয়োজনীয়তা হিসাব করুন।' : 'Estimate eligibility, living cost and solvency requirements.'}</p>
               </article>
               <article className="site-roadmap-step">
                 <div className="site-roadmap-node">04</div>
-                <h3>Prepare</h3>
-                <p>Use CV, SOP, IELTS and document preparation resources.</p>
+                <h3>{language === 'bn' ? 'প্রস্তুতি নিন' : 'Prepare'}</h3>
+                <p>{language === 'bn' ? 'CV, SOP, IELTS ও প্রয়োজনীয় কাগজপত্রের রিসোর্স ব্যবহার করুন।' : 'Use CV, SOP, IELTS and document preparation resources.'}</p>
               </article>
               <article className="site-roadmap-step">
                 <div className="site-roadmap-node">05</div>
-                <h3>Apply</h3>
-                <p>Follow official portals and track your application journey.</p>
+                <h3>{language === 'bn' ? 'আবেদন করুন' : 'Apply'}</h3>
+                <p>{language === 'bn' ? 'অফিশিয়াল পোর্টাল অনুসরণ করুন ও আবেদনের অগ্রগতি দেখুন।' : 'Follow official portals and track your application journey.'}</p>
               </article>
               <article className="site-roadmap-step">
                 <div className="site-roadmap-node">06</div>
-                <h3>Depart</h3>
-                <p>Complete visa, pre-departure and travel planning.</p>
+                <h3>{language === 'bn' ? 'যাত্রা শুরু করুন' : 'Depart'}</h3>
+                <p>{language === 'bn' ? 'ভিসা, যাত্রাপূর্ব ও ভ্রমণ পরিকল্পনা সম্পন্ন করুন।' : 'Complete visa, pre-departure and travel planning.'}</p>
               </article>
             </div>
 
@@ -1391,11 +1442,11 @@ function App() {
             <div className="section-header-row">
               <div>
                 <span className="section-tag-pill">
-                  <Sparkles size={13} /> Student Productivity Suite
+                  <Sparkles size={13} /> {language === 'bn' ? 'শিক্ষার্থীদের সহায়ক টুলস' : 'Student Productivity Suite'}
                 </span>
-                <h2 className="section-title">Everything You Need to Study Abroad</h2>
+                <h2 className="section-title">{language === 'bn' ? 'বিদেশে পড়াশোনার জন্য প্রয়োজনীয় সবকিছু' : 'Everything You Need to Study Abroad'}</h2>
                 <p className="section-subtitle">
-                  Free interactive tools, calculators, document builders, and checklists to streamline your study abroad preparation.
+                  {language === 'bn' ? 'বিদেশে পড়াশোনার প্রস্তুতি সহজ করতে বিনামূল্যের ইন্টারঅ্যাকটিভ টুল, ক্যালকুলেটর, ডকুমেন্ট বিল্ডার ও চেকলিস্ট ব্যবহার করুন।' : 'Free interactive tools, calculators, document builders, and checklists to streamline your study abroad preparation.'}
                 </p>
               </div>
 
@@ -1404,7 +1455,7 @@ function App() {
                 onClick={() => setShowTemplateDownloaderModal(true)}
               >
                 <Download size={14} />
-                <span>Open CV & SOP Generator</span>
+                <span>{language === 'bn' ? 'CV ও SOP জেনারেটর খুলুন' : 'Open CV & SOP Generator'}</span>
               </button>
             </div>
 
@@ -1435,11 +1486,11 @@ function App() {
           <div className="container">
             <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto' }}>
               <span className="section-tag-pill" style={{ background: '#dcfce7', color: '#15803d' }}>
-                🌐 Global Student Hub
+                {language === 'bn' ? '🌐 আন্তর্জাতিক শিক্ষার্থী সহায়তা কেন্দ্র' : '🌐 Global Student Hub'}
               </span>
-              <h2 className="section-title">International Student Solvency & Visa Hub</h2>
+              <h2 className="section-title">{language === 'bn' ? 'আন্তর্জাতিক শিক্ষার্থীদের আর্থিক সামর্থ্য ও ভিসা সহায়তা' : 'International Student Solvency & Visa Hub'}</h2>
               <p className="section-subtitle" style={{ margin: '0 auto' }}>
-                Tailored solutions for international applicants: Dollar ($ USD) cost calculations, Embassy checklists, MOFA attestation guidelines, and CGPA equivalencies.
+              {language === 'bn' ? 'আন্তর্জাতিক আবেদনকারীদের জন্য ডলারে ($ USD) খরচের হিসাব, দূতাবাসের চেকলিস্ট, MOFA সত্যায়ন নির্দেশিকা ও CGPA সমতুল্যতা।' : 'Tailored solutions for international applicants: Dollar ($ USD) cost calculations, Embassy checklists, MOFA attestation guidelines, and CGPA equivalencies.'}
               </p>
             </div>
 
@@ -1451,7 +1502,7 @@ function App() {
                     <DollarSign size={20} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.2rem', marginBottom: '2px' }}>Live Solvency & Living Cost Calculator ($ USD)</h3>
+                    <h3 style={{ fontSize: '1.2rem', marginBottom: '2px' }}>{language === 'bn' ? 'আর্থিক সামর্থ্য ও জীবনযাত্রার খরচ ক্যালকুলেটর (USD)' : 'Live Solvency & Living Cost Calculator ($ USD)'}</h3>
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                       Updated exchange rates (1 EUR ≈ $1.09 USD &bull; 1 GBP ≈ $1.28 USD &bull; 1 CAD ≈ $0.73 USD)
                     </span>
@@ -1460,7 +1511,7 @@ function App() {
 
                 <div className="bd-calc-inputs-row">
                   <div className="form-field-group">
-                    <label>Select Currency</label>
+                    <label>{language === 'bn' ? 'মুদ্রা নির্বাচন করুন' : 'Select Currency'}</label>
                     <select
                       value={calcCurrency}
                       onChange={(e) => setCalcCurrency(e.target.value)}
@@ -1477,7 +1528,7 @@ function App() {
                   </div>
 
                   <div className="form-field-group">
-                    <label>Amount in Foreign Currency</label>
+                    <label>{language === 'bn' ? 'বিদেশি মুদ্রায় পরিমাণ' : 'Amount in Foreign Currency'}</label>
                     <input
                       type="number"
                       value={calcAmount}
@@ -1490,19 +1541,19 @@ function App() {
                 {/* Live Output */}
                 <div className="bd-calc-results-box">
                   <div className="bd-calc-stat-row">
-                    <span>Equivalent in US Dollars:</span>
+                    <span>{language === 'bn' ? 'মার্কিন ডলারে সমপরিমাণ:' : 'Equivalent in US Dollars:'}</span>
                     <span className="bd-calc-usd-val">≈ ${usdCalculatedValue} USD</span>
                   </div>
                   <div className="bd-calc-stat-row">
-                    <span>Standard Blocked Account (Germany €11,904):</span>
+                    <span>{language === 'bn' ? 'জার্মানির নির্ধারিত ব্লকড অ্যাকাউন্ট (€11,904):' : 'Standard Blocked Account (Germany €11,904):'}</span>
                     <strong>≈ $12,985 USD (Exempt with DAAD)</strong>
                   </div>
                   <div className="bd-calc-stat-row">
-                    <span>Standard Blocked Account (Italy €6,079):</span>
+                    <span>{language === 'bn' ? 'ইতালির নির্ধারিত ব্লকড অ্যাকাউন্ট (€6,079):' : 'Standard Blocked Account (Italy €6,079):'}</span>
                     <strong>≈ $6,626 USD (Waived with DSU)</strong>
                   </div>
                   <div className="bd-calc-stat-row">
-                    <span>Standard Blocked Account (Finland €6,720):</span>
+                    <span>{language === 'bn' ? 'ফিনল্যান্ডের নির্ধারিত ব্লকড অ্যাকাউন্ট (€6,720):' : 'Standard Blocked Account (Finland €6,720):'}</span>
                     <strong>≈ $7,325 USD</strong>
                   </div>
                 </div>
@@ -1513,7 +1564,7 @@ function App() {
                   style={{ width: '100%' }}
                   onClick={() => setShowVisaDhakaModal(true)}
                 >
-                  <span>View Dhaka Embassy & VFS Appointment Guide</span>
+                  <span>{language === 'bn' ? 'ঢাকা দূতাবাস ও VFS অ্যাপয়েন্টমেন্ট গাইড দেখুন' : 'View Dhaka Embassy & VFS Appointment Guide'}</span>
                   <ArrowRight size={15} />
                 </button>
               </div>
@@ -1525,9 +1576,9 @@ function App() {
                     <FileText size={20} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.2rem', marginBottom: '2px' }}>Document Attestation Roadmap</h3>
+                    <h3 style={{ fontSize: '1.2rem', marginBottom: '2px' }}>{language === 'bn' ? 'কাগজপত্র সত্যায়নের রোডম্যাপ' : 'Document Attestation Roadmap'}</h3>
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                      Mandatory 5-tier verification for European & Asian student visas
+                      {language === 'bn' ? 'ইউরোপ ও এশিয়ার শিক্ষার্থী ভিসার জন্য ৫ ধাপের বাধ্যতামূলক যাচাই' : 'Mandatory 5-tier verification for European & Asian student visas'}
                     </span>
                   </div>
                 </div>
@@ -1724,13 +1775,6 @@ function App() {
         {currentPage === 'pricing' && (
           <section id="pricing-plans" className="section-pricing-plans" style={{ paddingTop: '48px', minHeight: '80vh' }}>
             <div className="container">
-              {/* Breadcrumbs */}
-              <div className="services-breadcrumb">
-                <button type="button" onClick={() => navigateTo('home')}>Home</button>
-                <span>/</span>
-                <span>Application Plans & Pricing</span>
-              </div>
-
               {/* Visual Banner */}
               <div className="pricing-editorial-banner">
                 <div className="pricing-editorial-image">
@@ -1738,21 +1782,21 @@ function App() {
                 </div>
                 <div className="pricing-editorial-copy">
                   <div className="pricing-editorial-kicker">
-                      <Sparkles size={12} /> Transparent Global Support
+                      <Sparkles size={12} /> {isBangla ? 'বিশ্বজুড়ে স্বচ্ছ সহায়তা' : 'Transparent Global Support'}
                   </div>
-                  <h3>Achieve Your Dream of Studying Abroad Without Breaking the Bank</h3>
-                  <p>Direct mentorship, transparent fees and 100% student advocacy, starting from $20.</p>
+                  <h3>{isBangla ? 'সাশ্রয়ী খরচে বিদেশে পড়াশোনার স্বপ্ন পূরণ করুন' : 'Achieve Your Dream of Studying Abroad Without Breaking the Bank'}</h3>
+                  <p>{isBangla ? 'সরাসরি মেন্টরশিপ, স্বচ্ছ ফি এবং শিক্ষার্থীর স্বার্থে ১০০% সহায়তা—শুরু মাত্র $20 থেকে।' : 'Direct mentorship, transparent fees and 100% student advocacy, starting from $20.'}</p>
                 </div>
               </div>
 
               {/* Section Header */}
               <div className="pricing-header-center">
                 <span className="section-tag-pill" style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca' }}>
-                  <Tag size={13} /> Affordable & Professional Application Support
+                  <Tag size={13} /> {isBangla ? 'সাশ্রয়ী ও পেশাদার আবেদন সহায়তা' : 'Affordable & Professional Application Support'}
                 </span>
-                <h1 className="section-title" style={{ fontSize: '2.4rem' }}>Uraan Application Plans & Pricing</h1>
+                <h1 className="section-title" style={{ fontSize: '2.4rem' }}>{isBangla ? 'Uraan আবেদন পরিকল্পনা ও মূল্য' : 'Uraan Application Plans & Pricing'}</h1>
                 <p className="section-subtitle" style={{ maxWidth: '750px', margin: '0 auto' }}>
-                  Professional, transparent, and student-first study abroad guidance. High-touch mentorship priced affordably for Bangladeshi applicants targeting global scholarships and admissions.
+                  {isBangla ? 'পেশাদার, স্বচ্ছ এবং শিক্ষার্থীকেন্দ্রিক বিদেশে পড়াশোনার দিকনির্দেশনা। আন্তর্জাতিক বৃত্তি ও বিশ্ববিদ্যালয়ে আবেদনে আগ্রহী বাংলাদেশি শিক্ষার্থীদের জন্য সাশ্রয়ী মেন্টরশিপ।' : 'Professional, transparent, and student-first study abroad guidance. High-touch mentorship priced affordably for Bangladeshi applicants targeting global scholarships and admissions.'}
                 </p>
               </div>
 
@@ -1760,10 +1804,10 @@ function App() {
               <div className="pricing-service-fee-banner">
                 <div className="pricing-fee-badge">
                   <ShieldCheck size={16} />
-                  <span>Uraan Service Fee</span>
+                  <span>{tx('Uraan Service Fee')}</span>
                 </div>
                 <p className="pricing-fee-disclaimer-text">
-                  <strong>Notice:</strong> University application fees, visa fees, embassy fees and other official third-party charges are not included.
+                  <strong>{tx('Notice:')}</strong> {tx('University application fees, visa fees, embassy fees and other official third-party charges are not included.')}
                 </p>
               </div>
 
@@ -1772,10 +1816,10 @@ function App() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '10px' }}>
                   <div>
                     <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-                      🌍 Country Application Plans
+                      🌍 {tx('Country Application Plans')}
                     </h3>
                     <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-                      Complete end-to-end guidance for single destination countries starting from $20 to $35
+                      {tx('Complete end-to-end guidance for single destination countries starting from $20 to $35')}
                     </span>
                   </div>
                 </div>
@@ -1788,7 +1832,7 @@ function App() {
                     >
                       {plan.badge && (
                         <span className={`pricing-card-badge ${plan.popular ? 'popular' : 'focus'}`}>
-                          {plan.badge}
+                          {tx(plan.badge)}
                         </span>
                       )}
 
@@ -1805,9 +1849,9 @@ function App() {
                       <div className="pricing-country-header">
                         <div className="pricing-flag-circle">{plan.flag}</div>
                         <div>
-                          <h3>{plan.title}</h3>
+                          <h3>{tx(plan.title)}</h3>
                           <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                            {plan.country}
+                            {tx(plan.country)}
                           </span>
                         </div>
                       </div>
@@ -1815,7 +1859,7 @@ function App() {
                       <div className="pricing-price-box">
                         <div className="pricing-amount-val">
                           {plan.priceFormatted}
-                          <span className="pricing-amount-sub">/ Uraan Service Fee</span>
+                          <span className="pricing-amount-sub">/ {tx('Uraan Service Fee')}</span>
                         </div>
                       </div>
 
@@ -1823,7 +1867,7 @@ function App() {
                         {plan.features.map((feat, idx) => (
                           <li key={idx} className="pricing-feature-item">
                             <Check size={15} className="pricing-feature-check" />
-                            <span>{feat}</span>
+                            <span>{tx(feat)}</span>
                           </li>
                         ))}
                       </ul>
@@ -1835,7 +1879,7 @@ function App() {
                           setPlanBookingSubmitted(false)
                         }}
                       >
-                        <span>{plan.ctaText}</span>
+                        <span>{tx(plan.ctaText)}</span>
                       </button>
                     </div>
                   ))}
@@ -1846,13 +1890,13 @@ function App() {
               <div className="multi-country-section">
                 <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto' }}>
                   <span className="package-savings-pill green" style={{ margin: '0 auto 10px' }}>
-                    <BadgePercent size={13} /> Multi-Country Bundle & Save
+                  <BadgePercent size={13} /> {tx('Multi-Country Bundle & Save')}
                   </span>
                   <h3 style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '8px' }}>
-                    Multi-Country Application Packages
+                    {tx('Multi-Country Application Packages')}
                   </h3>
                   <p style={{ fontSize: '0.94rem', color: 'var(--text-muted)', margin: 0 }}>
-                    Diversify your applications across multiple nations to maximize admission and scholarship chances while saving substantially on advisor support.
+                    {tx('Diversify your applications across multiple nations to maximize admission and scholarship chances while saving substantially on advisor support.')}
                   </p>
                 </div>
 
@@ -1864,47 +1908,47 @@ function App() {
                     >
                       {pkg.hero && (
                         <span className="package-hero-badge">
-                          ⭐ {pkg.badge}
+                          ⭐ {tx(pkg.badge)}
                         </span>
                       )}
                       {pkg.popular && (
                         <span className="package-popular-badge">
-                          🔥 {pkg.badge}
+                          🔥 {tx(pkg.badge)}
                         </span>
                       )}
 
                       {pkg.image && (
                         <div style={{ position: 'relative', height: '115px', overflow: 'hidden', borderRadius: '18px 18px 0 0', margin: '-28px -24px 16px -24px' }}>
-                          <img src={pkg.image} alt={pkg.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={pkg.image} alt={tx(pkg.title)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(15, 23, 42, 0.75) 0%, transparent 70%)' }} />
                           <div style={{ position: 'absolute', bottom: '8px', left: '16px', color: '#fff', fontSize: '0.82rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <span>🌐</span> <span>{pkg.title}</span>
+                            <span>🌐</span> <span>{tx(pkg.title)}</span>
                           </div>
                         </div>
                       )}
 
                       <span className={`package-savings-pill ${pkg.hero ? 'purple' : pkg.popular ? 'blue' : 'green'}`}>
-                        <BadgePercent size={13} /> {pkg.savingsText}
+                        <BadgePercent size={13} /> {tx(pkg.savingsText)}
                       </span>
 
                       <div className="package-title-row">
-                        <h3>{pkg.title}</h3>
+                        <h3>{tx(pkg.title)}</h3>
                         <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                          Up to {pkg.countriesCount} target destination countries
+                          {language === 'bn' ? `সর্বোচ্চ ${pkg.countriesCount}টি গন্তব্য দেশ` : `Up to ${pkg.countriesCount} target destination countries`}
                         </span>
                       </div>
 
                       <div className="package-pricing-row">
                         <div className="pkg-strikethrough-price">{pkg.originalPriceFormatted}</div>
                         <div className="pkg-current-price">{pkg.priceFormatted}</div>
-                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Uraan Service Fee (All {pkg.countriesCount} countries)</span>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{language === 'bn' ? `${pkg.countriesCount}টি দেশের জন্য Uraan সেবা ফি` : `Uraan Service Fee (All ${pkg.countriesCount} countries)`}</span>
                       </div>
 
                       <ul className="pricing-features-list">
                         {pkg.features.map((f, idx) => (
                           <li key={idx} className="pricing-feature-item">
                             <Check size={15} className="pricing-feature-check" />
-                            <span>{f}</span>
+                            <span>{tx(f)}</span>
                           </li>
                         ))}
                       </ul>
@@ -1916,7 +1960,7 @@ function App() {
                           setPlanBookingSubmitted(false)
                         }}
                       >
-                        <span>{pkg.ctaText}</span>
+                        <span>{tx(pkg.ctaText)}</span>
                       </button>
                     </div>
                   ))}
@@ -1927,37 +1971,37 @@ function App() {
               <div className="pricing-comparison-section">
                 <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 16px' }}>
                   <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
-                    Quick Plan Comparison
+                    {tx('Quick Plan Comparison')}
                   </h3>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: 0 }}>
-                    Side-by-side comparison of features included across single and multi-country packages.
+                    {language === 'bn' ? 'একক ও একাধিক দেশের প্যাকেজে অন্তর্ভুক্ত সুবিধাগুলোর পাশাপাশি তুলনা।' : 'Side-by-side comparison of features included across single and multi-country packages.'}
                   </p>
                 </div>
 
                 <div className="mobile-swipe-hint">
                   <ArrowRight size={13} />
-                  <span>Swipe horizontally to view all country packages</span>
+                  <span>{language === 'bn' ? 'সব দেশের প্যাকেজ দেখতে আড়াআড়িভাবে সরান' : 'Swipe horizontally to view all country packages'}</span>
                 </div>
 
                 <div className="comparison-table-wrap">
                   <table className="comparison-table">
                     <thead>
                       <tr>
-                        <th style={{ minWidth: '220px' }}>Features & Deliverables</th>
-                        <th style={{ textAlign: 'center' }}>1 Country</th>
-                        <th style={{ textAlign: 'center' }}>2 Countries</th>
-                        <th style={{ textAlign: 'center', background: '#eff6ff', color: '#1d4ed8' }}>4 Countries (Popular)</th>
-                        <th style={{ textAlign: 'center', background: '#f5f3ff', color: '#6d28d9' }}>7 Countries (Hero)</th>
+                        <th style={{ minWidth: '220px' }}>{tx('Features & Deliverables')}</th>
+                        <th style={{ textAlign: 'center' }}>{language === 'bn' ? '১টি দেশ' : '1 Country'}</th>
+                        <th style={{ textAlign: 'center' }}>{language === 'bn' ? '২টি দেশ' : '2 Countries'}</th>
+                        <th style={{ textAlign: 'center', background: '#eff6ff', color: '#1d4ed8' }}>{language === 'bn' ? '৪টি দেশ (জনপ্রিয়)' : '4 Countries (Popular)'}</th>
+                        <th style={{ textAlign: 'center', background: '#f5f3ff', color: '#6d28d9' }}>{language === 'bn' ? '৭টি দেশ (বিশেষ)' : '7 Countries (Hero)'}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {COMPARISON_MATRIX.map((row, idx) => (
                         <tr key={idx}>
-                          <td>{row.feature}</td>
-                          <td style={{ textAlign: 'center' }}>{row.c1}</td>
-                          <td style={{ textAlign: 'center' }}>{row.c2}</td>
-                          <td style={{ textAlign: 'center', background: 'rgba(37, 99, 235, 0.03)', fontWeight: 600 }}>{row.c4}</td>
-                          <td style={{ textAlign: 'center', background: 'rgba(109, 40, 217, 0.03)', fontWeight: 700, color: '#6d28d9' }}>{row.c7}</td>
+                          <td>{tx(row.feature)}</td>
+                          <td style={{ textAlign: 'center' }}>{tx(row.c1)}</td>
+                          <td style={{ textAlign: 'center' }}>{tx(row.c2)}</td>
+                          <td style={{ textAlign: 'center', background: 'rgba(37, 99, 235, 0.03)', fontWeight: 600 }}>{tx(row.c4)}</td>
+                          <td style={{ textAlign: 'center', background: 'rgba(109, 40, 217, 0.03)', fontWeight: 700, color: '#6d28d9' }}>{tx(row.c7)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1969,31 +2013,31 @@ function App() {
               <div className="pricing-transparency-card">
                 <div className="transparency-header">
                   <Lock size={20} className="transparency-icon" />
-                  <h4>Uraan Service Scope & Transparency Notice</h4>
+                  <h4>{tx('Uraan Service Scope & Transparency Notice')}</h4>
                 </div>
                 <p className="transparency-text">
-                  <strong>Uraan Service Fee Coverage:</strong> Uraan charges exclusively for professional advisory support, profile assessment, university course shortlisting, SOP & motivation letter editing, portal application navigation, and document compliance checks.
+                  <strong>{language === 'bn' ? 'Uraan সেবা ফি-তে অন্তর্ভুক্ত:' : 'Uraan Service Fee Coverage:'}</strong> {language === 'bn' ? 'পেশাদার পরামর্শ, প্রোফাইল মূল্যায়ন, বিশ্ববিদ্যালয়ের কোর্স বাছাই, SOP ও মোটিভেশন লেটার সম্পাদনা, পোর্টালে আবেদন নির্দেশনা এবং কাগজপত্রের শর্ত যাচাই।' : 'Uraan charges exclusively for professional advisory support, profile assessment, university course shortlisting, SOP & motivation letter editing, portal application navigation, and document compliance checks.'}
                 </p>
                 <p className="transparency-text">
-                  <strong>Third-Party Official Charges:</strong> University application fees, visa fees, embassy fees and other official third-party charges are not included. All institutional application fees (e.g. Uni-Assist, UCAS, university direct portals) and visa/embassy processing charges must be settled directly with the respective official entities.
+                  <strong>{language === 'bn' ? 'তৃতীয় পক্ষের সরকারি ফি:' : 'Third-Party Official Charges:'}</strong> {language === 'bn' ? 'বিশ্ববিদ্যালয়ের আবেদন, ভিসা, দূতাবাস ও অন্যান্য সরকারি ফি অন্তর্ভুক্ত নয়। Uni-Assist, UCAS, বিশ্ববিদ্যালয়ের পোর্টাল ও ভিসা প্রক্রিয়াকরণের ফি সংশ্লিষ্ট কর্তৃপক্ষকে সরাসরি দিতে হবে।' : 'University application fees, visa fees, embassy fees and other official third-party charges are not included. All institutional application fees (e.g. Uni-Assist, UCAS, university direct portals) and visa/embassy processing charges must be settled directly with the respective official entities.'}
                 </p>
                 <p className="transparency-text">
-                  <strong>Admission Discretion:</strong> While our expert review strictly enhances acceptance probabilities and scholarship competitiveness, university admissions and visa decisions rest exclusively with university faculties and immigration embassies.
+                  <strong>{language === 'bn' ? 'ভর্তি-সংক্রান্ত সিদ্ধান্ত:' : 'Admission Discretion:'}</strong> {language === 'bn' ? 'আমাদের বিশেষজ্ঞ পর্যালোচনা আপনার আবেদনকে শক্তিশালী করলেও ভর্তি ও ভিসার সিদ্ধান্ত সম্পূর্ণভাবে বিশ্ববিদ্যালয় ও অভিবাসন কর্তৃপক্ষের।' : 'While our expert review strictly enhances acceptance probabilities and scholarship competitiveness, university admissions and visa decisions rest exclusively with university faculties and immigration embassies.'}
                 </p>
               </div>
 
               {/* 🚀 5. MAIN PRICING BOTTOM CTA */}
               <div className="pricing-bottom-cta-box">
-                <h3>Ready to Start Your Study Abroad Journey?</h3>
+                <h3>{tx('Ready to Start Your Study Abroad Journey?')}</h3>
                 <p>
-                  Get personal guidance from experienced counselors who have helped Bangladeshi students successfully secure admissions and scholarships worldwide.
+                  {tx('Get personal guidance from experienced counselors who have helped Bangladeshi students successfully secure admissions and scholarships worldwide.')}
                 </p>
                 <div className="pricing-cta-btn-group">
                   <button
                     className="btn-pricing-main-white"
                     onClick={() => navigateTo('services')}
                   >
-                    <span>Explore Standalone Services ($5–$9) →</span>
+                    <span>{tx('Explore Standalone Services ($5–$9) →')}</span>
                   </button>
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent('Hello Uraan team! I am interested in your Study Abroad Application Support Plans.')}`}
@@ -2002,7 +2046,7 @@ function App() {
                     className="btn-pricing-main-wa"
                   >
                     <MessageCircle size={18} />
-                    <span>Talk to an Advisor on WhatsApp →</span>
+                    <span>{tx('Talk to an Advisor on WhatsApp →')}</span>
                   </a>
                 </div>
               </div>
@@ -2018,9 +2062,9 @@ function App() {
             <div className="container">
               {/* Breadcrumb */}
               <div className="services-breadcrumb">
-                <button type="button" onClick={() => navigateTo('home')}>Home</button>
+                <button type="button" onClick={() => navigateTo('home')}>{tx('Home')}</button>
                 <span>/</span>
-                <span>Standalone Services</span>
+                <span>{tx('Standalone Services')}</span>
               </div>
 
               {/* Visual Banner */}
@@ -2030,23 +2074,23 @@ function App() {
                 </div>
                 <div className="pricing-editorial-copy">
                   <div className="pricing-editorial-kicker">
-                      <Layers size={12} /> A-La-Carte Modular Mentorship
+                      <Layers size={12} /> {tx('A-La-Carte Modular Mentorship')}
                   </div>
-                  <h3>Targeted Mentorship Built by Scholars, for Scholars</h3>
-                  <p>From SOP polishing to mock visa interviews, pay only for what you need ($5–$9).</p>
+                  <h3>{tx('Targeted Mentorship Built by Scholars, for Scholars')}</h3>
+                  <p>{tx('From SOP polishing to mock visa interviews, pay only for what you need ($5–$9).')}</p>
                 </div>
               </div>
 
               {/* Page Header */}
               <div className="services-page-header">
                 <span className="section-tag-pill" style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a', marginBottom: '12px' }}>
-                  <Layers size={13} /> Modular A-la-Carte Assistance
+                  <Layers size={13} /> {tx('Modular A-la-Carte Assistance')}
                 </span>
                 <h1 className="section-title" style={{ fontSize: '2.4rem' }}>
-                  Uraan Standalone Application Services
+                  {tx('Uraan Standalone Application Services')}
                 </h1>
                 <p className="section-subtitle" style={{ maxWidth: '720px', margin: '0 auto' }}>
-                  Pick only the exact assistance you need for your study-abroad application without committing to full agency fees. Fast 24–72 hour turnaround with senior Bangladeshi scholar mentorship.
+                  {tx('Pick only the exact assistance you need for your study-abroad application without committing to full agency fees. Fast 24–72 hour turnaround with senior Bangladeshi scholar mentorship.')}
                 </p>
               </div>
 
@@ -2057,35 +2101,35 @@ function App() {
                   className={`service-filter-btn ${selectedServiceCategory === 'all' ? 'active' : ''}`}
                   onClick={() => setSelectedServiceCategory('all')}
                 >
-                  All Services ({ADDON_SERVICES.length})
+                  {tx('All Services')} ({ADDON_SERVICES.length})
                 </button>
                 <button
                   type="button"
                   className={`service-filter-btn ${selectedServiceCategory === 'writing' ? 'active' : ''}`}
                   onClick={() => setSelectedServiceCategory('writing')}
                 >
-                  ✍️ Academic Writing & SOP
+                  ✍️ {tx('Academic Writing & SOP')}
                 </button>
                 <button
                   type="button"
                   className={`service-filter-btn ${selectedServiceCategory === 'review' ? 'active' : ''}`}
                   onClick={() => setSelectedServiceCategory('review')}
                 >
-                  📄 CV & Document Review
+                  📄 {tx('CV & Document Review')}
                 </button>
                 <button
                   type="button"
                   className={`service-filter-btn ${selectedServiceCategory === 'visa' ? 'active' : ''}`}
                   onClick={() => setSelectedServiceCategory('visa')}
                 >
-                  🛂 Visa & Embassies
+                  🛂 {tx('Visa & Embassies')}
                 </button>
                 <button
                   type="button"
                   className={`service-filter-btn ${selectedServiceCategory === 'strategy' ? 'active' : ''}`}
                   onClick={() => setSelectedServiceCategory('strategy')}
                 >
-                  💬 Advisory & Strategy
+                  💬 {tx('Advisory & Strategy')}
                 </button>
               </div>
 
@@ -2096,24 +2140,24 @@ function App() {
                     <div className="service-card-top-row">
                       <span className="service-icon-bubble">{service.icon}</span>
                       <span className="service-turnaround-pill">
-                        <Clock size={12} /> {service.turnaround}
+                        <Clock size={12} /> {tx(service.turnaround)}
                       </span>
                     </div>
 
-                    <span className="service-category-tag">{service.categoryLabel || 'Standalone Service'}</span>
-                    <h4>{service.title}</h4>
-                    <p>{service.desc}</p>
+                    <span className="service-category-tag">{tx(service.categoryLabel || 'Standalone Service')}</span>
+                    <h4>{tx(service.title)}</h4>
+                    <p>{tx(service.desc)}</p>
 
                     <div className="service-price-wrap">
                       <span className="service-price-val">{service.priceFormatted}</span>
-                      <span className="service-price-sub">/ one-time review fee</span>
+                      <span className="service-price-sub">/ {tx('one-time review fee')}</span>
                     </div>
 
                     <ul className="service-deliverables-list">
                       {service.deliverables && service.deliverables.map((item, idx) => (
                         <li key={idx}>
                           <Check size={14} className="service-deliverable-check" />
-                          <span>{item}</span>
+                          <span>{tx(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -2126,7 +2170,7 @@ function App() {
                         setPlanBookingSubmitted(false)
                       }}
                     >
-                      <span>+ Book Service →</span>
+                      <span>{language === 'bn' ? '+ সেবা বুক করুন →' : '+ Book Service →'}</span>
                     </button>
                   </div>
                 ))}
@@ -2136,23 +2180,23 @@ function App() {
               <div className="services-why-grid">
                 <div className="services-why-card">
                   <div style={{ fontSize: '1.6rem' }}>🎯</div>
-                  <h5>Pay Only What You Need</h5>
-                  <p>Never pay $500+ agency packages. Pick specific SOP polishing or mock visa interview only when you need it.</p>
+                  <h5>{tx('Pay Only What You Need')}</h5>
+                  <p>{language === 'bn' ? 'এজেন্সির $500+ প্যাকেজের জন্য অর্থ দেবেন না। প্রয়োজনমতো শুধু SOP পরিমার্জন বা ভিসা মক ইন্টারভিউ বেছে নিন।' : 'Never pay $500+ agency packages. Pick specific SOP polishing or mock visa interview only when you need it.'}</p>
                 </div>
                 <div className="services-why-card">
                   <div style={{ fontSize: '1.6rem' }}>🇧🇩</div>
-                  <h5>Bangladeshi Scholar Mentors</h5>
-                  <p>Reviewed personally by alumni who have secured DAAD, Chevening, MEXT, Stipendium Hungaricum and Erasmus awards.</p>
+                  <h5>{tx('Bangladeshi Scholar Mentors')}</h5>
+                  <p>{language === 'bn' ? 'DAAD, Chevening, MEXT, Stipendium Hungaricum ও Erasmus বৃত্তিপ্রাপ্ত প্রাক্তন শিক্ষার্থীরা ব্যক্তিগতভাবে পর্যালোচনা করেন।' : 'Reviewed personally by alumni who have secured DAAD, Chevening, MEXT, Stipendium Hungaricum and Erasmus awards.'}</p>
                 </div>
                 <div className="services-why-card">
                   <div style={{ fontSize: '1.6rem' }}>⚡</div>
-                  <h5>Fast 24–72h Turnaround</h5>
-                  <p>Urgent deadline approaching? Get thoroughly annotated Google Docs & PDF reviews back with zero stress.</p>
+                  <h5>{tx('Fast 24–72h Turnaround')}</h5>
+                  <p>{language === 'bn' ? 'জরুরি সময়সীমা? বিস্তারিত মন্তব্যসহ Google Docs ও PDF পর্যালোচনা দ্রুত পান।' : 'Urgent deadline approaching? Get thoroughly annotated Google Docs & PDF reviews back with zero stress.'}</p>
                 </div>
                 <div className="services-why-card">
                   <div style={{ fontSize: '1.6rem' }}>🛡️</div>
-                  <h5>100% Integrity & AI Check</h5>
-                  <p>We provide structural line-by-line feedback, Turnitin-ready originality checks, and ethical advisor standards.</p>
+                  <h5>{tx('100% Integrity & AI Check')}</h5>
+                  <p>{language === 'bn' ? 'কাঠামোগত লাইন ধরে মতামত, মৌলিকতা যাচাই এবং নৈতিক পরামর্শের মান নিশ্চিত করি।' : 'We provide structural line-by-line feedback, Turnitin-ready originality checks, and ethical advisor standards.'}</p>
                 </div>
               </div>
 
@@ -2160,13 +2204,13 @@ function App() {
               <div className="services-process-wrap">
                 <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto' }}>
                   <span className="section-tag-pill" style={{ background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0' }}>
-                    Simple 3-Step Process
+                    {tx('Simple 3-Step Process')}
                   </span>
                   <h3 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '8px 0 6px', color: 'var(--text-main)' }}>
-                    How Our Standalone Services Work
+                    {tx('How Our Standalone Services Work')}
                   </h3>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: 0 }}>
-                    Straightforward, transparent, and direct communication via WhatsApp and email.
+                    {language === 'bn' ? 'WhatsApp ও ইমেইলের মাধ্যমে সহজ, স্বচ্ছ ও সরাসরি যোগাযোগ।' : 'Straightforward, transparent, and direct communication via WhatsApp and email.'}
                   </p>
                 </div>
 
@@ -2174,22 +2218,22 @@ function App() {
                   <div className="services-step-item">
                     <div className="services-step-num">1</div>
                     <div className="services-step-info">
-                      <h6>Select Your Service</h6>
-                      <p>Click "+ Book Service" on any card to confirm your target degree, destination country, and requirements.</p>
+                      <h6>{tx('Select Your Service')}</h6>
+                      <p>{language === 'bn' ? 'আপনার লক্ষ্য ডিগ্রি, গন্তব্য দেশ ও প্রয়োজন নিশ্চিত করতে যেকোনো কার্ডে “সেবা বুক করুন” ক্লিক করুন।' : 'Click "+ Book Service" on any card to confirm your target degree, destination country, and requirements.'}</p>
                     </div>
                   </div>
                   <div className="services-step-item">
                     <div className="services-step-num">2</div>
                     <div className="services-step-info">
-                      <h6>Share Your Draft / Profile</h6>
-                      <p>Send your document or schedule your video call slot directly with our lead counselor on WhatsApp.</p>
+                      <h6>{tx('Share Your Draft / Profile')}</h6>
+                      <p>{language === 'bn' ? 'আপনার কাগজপত্র পাঠান অথবা WhatsApp-এ প্রধান পরামর্শকের সঙ্গে ভিডিও কলের সময় ঠিক করুন।' : 'Send your document or schedule your video call slot directly with our lead counselor on WhatsApp.'}</p>
                     </div>
                   </div>
                   <div className="services-step-item">
                     <div className="services-step-num">3</div>
                     <div className="services-step-info">
-                      <h6>Receive Detailed Deliverables</h6>
-                      <p>Get line-by-line annotated feedback, ATS score report, and follow-up consultation within 24-72 hours.</p>
+                      <h6>{tx('Receive Detailed Deliverables')}</h6>
+                      <p>{language === 'bn' ? '২৪–৭২ ঘণ্টার মধ্যে লাইন ধরে মন্তব্যসহ মতামত, ATS স্কোর রিপোর্ট ও পরবর্তী পরামর্শ পাবেন।' : 'Get line-by-line annotated feedback, ATS score report, and follow-up consultation within 24-72 hours.'}</p>
                     </div>
                   </div>
                 </div>
@@ -2197,9 +2241,9 @@ function App() {
 
               {/* Bottom Support CTA */}
               <div className="pricing-bottom-cta-box" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', color: '#ffffff' }}>
-                <h3>Have a Custom Requirement or Multiple Documents?</h3>
+                <h3>{tx('Have a Custom Requirement or Multiple Documents?')}</h3>
                 <p>
-                  Chat directly with our Dhaka admissions team to create a personalized service bundle tailored to your target scholarship deadline.
+                  {language === 'bn' ? 'আপনার বৃত্তির সময়সীমা অনুযায়ী ব্যক্তিগত সেবা প্যাকেজ তৈরি করতে ঢাকার ভর্তি-সহায়তা দলের সঙ্গে কথা বলুন।' : 'Chat directly with our Dhaka admissions team to create a personalized service bundle tailored to your target scholarship deadline.'}
                 </p>
                 <div className="pricing-cta-btn-group">
                   <a
@@ -2279,7 +2323,9 @@ function App() {
                 <div className="footer-brand-name">Ur<span>aan</span></div>
               </div>
               <p className="footer-about-blurb">
-                Uraan is a modern education technology platform helping ambitious international students discover real fully funded scholarships, tuition-free universities, and study-abroad pathways with 100% official integrity.
+                {language === 'bn'
+                  ? 'Uraan একটি আধুনিক শিক্ষা প্রযুক্তি প্ল্যাটফর্ম, যা আন্তর্জাতিক শিক্ষার্থীদের প্রকৃত সম্পূর্ণ অর্থায়িত বৃত্তি, টিউশন ফি-মুক্ত বিশ্ববিদ্যালয় এবং বিদেশে পড়াশোনার নির্ভরযোগ্য পথ খুঁজে পেতে সহায়তা করে।'
+                  : 'Uraan is a modern education technology platform helping ambitious international students discover real fully funded scholarships, tuition-free universities, and study-abroad pathways with 100% official integrity.'}
               </p>
               <div className="footer-social-row">
                 <a href="https://web.facebook.com/profile.php?id=61594911420967" target="_blank" rel="noreferrer" className="social-icon-btn" aria-label="Facebook">
@@ -2299,56 +2345,56 @@ function App() {
 
             {/* Col 2: 7 Continents */}
             <div className="footer-col">
-              <h4>Continents</h4>
+              <h4>{tx('Continents')}</h4>
               <div className="footer-links-list">
-                <button className="footer-link-btn" onClick={() => scrollToExplorer('asia')}>🌏 Asia Scholarships</button>
-                <button className="footer-link-btn" onClick={() => scrollToExplorer('europe')}>🌍 Europe Scholarships</button>
-                <button className="footer-link-btn" onClick={() => scrollToExplorer('north-america')}>🌎 North America</button>
-                <button className="footer-link-btn" onClick={() => scrollToExplorer('south-america')}>🌎 South America</button>
-                <button className="footer-link-btn" onClick={() => scrollToExplorer('africa')}>🌍 Africa Scholarships</button>
-                <button className="footer-link-btn" onClick={() => scrollToExplorer('oceania')}>🌏 Oceania (Australia/NZ)</button>
+                <button className="footer-link-btn" onClick={() => scrollToExplorer('asia')}>🌏 {language === 'bn' ? 'এশিয়ার বৃত্তি' : 'Asia Scholarships'}</button>
+                <button className="footer-link-btn" onClick={() => scrollToExplorer('europe')}>🌍 {language === 'bn' ? 'ইউরোপের বৃত্তি' : 'Europe Scholarships'}</button>
+                <button className="footer-link-btn" onClick={() => scrollToExplorer('north-america')}>🌎 {tx('North America')}</button>
+                <button className="footer-link-btn" onClick={() => scrollToExplorer('south-america')}>🌎 {tx('South America')}</button>
+                <button className="footer-link-btn" onClick={() => scrollToExplorer('africa')}>🌍 {language === 'bn' ? 'আফ্রিকার বৃত্তি' : 'Africa Scholarships'}</button>
+                <button className="footer-link-btn" onClick={() => scrollToExplorer('oceania')}>🌏 {language === 'bn' ? 'ওশেনিয়া (অস্ট্রেলিয়া/নিউজিল্যান্ড)' : 'Oceania (Australia/NZ)'}</button>
               </div>
             </div>
 
             {/* Col 3: Student Tools */}
             <div className="footer-col">
-              <h4>Tools & Guides</h4>
+              <h4>{tx('Tools & Guides')}</h4>
               <div className="footer-links-list">
-                <button className="footer-link-btn" onClick={() => navigateTo('calculator')} style={{ color: '#a855f7', fontWeight: 700 }}>🧮 Scholarship Odds Calculator</button>
-                <button className="footer-link-btn" onClick={() => navigateTo('running')} style={{ color: '#ef4444', fontWeight: 700 }}>🔥 Running Scholarships</button>
-                <button className="footer-link-btn" onClick={() => navigateTo('upcoming')} style={{ color: '#38bdf8', fontWeight: 700 }}>📅 Upcoming Cycles (2026/27)</button>
-                <button className="footer-link-btn" onClick={() => setShowTemplateDownloaderModal(true)}>Academic CV Builder</button>
-                <button className="footer-link-btn" onClick={() => setShowTemplateDownloaderModal(true)}>SOP Generator</button>
-                <button className="footer-link-btn" onClick={() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }) }}>Global Solvency Calculator ($ USD)</button>
-                <button className="footer-link-btn" onClick={() => setShowVisaDhakaModal(true)}>Dhaka Visa Guide</button>
-                <button className="footer-link-btn" onClick={() => setShowIeltsWaiverModal(true)}>IELTS / MOI Waivers</button>
-                <button className="footer-link-btn" onClick={() => setShowCommunityModal(true)}>WhatsApp Community</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('calculator')} style={{ color: '#a855f7', fontWeight: 700 }}>🧮 {language === 'bn' ? 'বৃত্তির সম্ভাবনা ক্যালকুলেটর' : 'Scholarship Odds Calculator'}</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('running')} style={{ color: '#ef4444', fontWeight: 700 }}>🔥 {isBangla ? 'চলমান বৃত্তি' : 'Running Scholarships'}</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('upcoming')} style={{ color: '#38bdf8', fontWeight: 700 }}>📅 {language === 'bn' ? 'আসন্ন সেশন (২০২৬/২৭)' : 'Upcoming Cycles (2026/27)'}</button>
+                <button className="footer-link-btn" onClick={() => setShowTemplateDownloaderModal(true)}>{language === 'bn' ? 'একাডেমিক CV Builder' : 'Academic CV Builder'}</button>
+                <button className="footer-link-btn" onClick={() => setShowTemplateDownloaderModal(true)}>{language === 'bn' ? 'SOP জেনারেটর' : 'SOP Generator'}</button>
+                <button className="footer-link-btn" onClick={() => { const el = document.getElementById('bangladesh-hub'); if (el) el.scrollIntoView({ behavior: 'smooth' }) }}>{language === 'bn' ? 'আর্থিক সামর্থ্য ক্যালকুলেটর (USD)' : 'Global Solvency Calculator ($ USD)'}</button>
+                <button className="footer-link-btn" onClick={() => setShowVisaDhakaModal(true)}>{language === 'bn' ? 'ঢাকা ভিসা গাইড' : 'Dhaka Visa Guide'}</button>
+                <button className="footer-link-btn" onClick={() => setShowIeltsWaiverModal(true)}>IELTS / MOI {language === 'bn' ? 'ছাড়ের তথ্য' : 'Waivers'}</button>
+                <button className="footer-link-btn" onClick={() => setShowCommunityModal(true)}>{language === 'bn' ? 'WhatsApp কমিউনিটি' : 'WhatsApp Community'}</button>
               </div>
             </div>
 
             {/* Col 4: Trust & Navigation */}
             <div className="footer-col">
-              <h4>Platform & Support</h4>
+              <h4>{tx('Platform & Support')}</h4>
               <div className="footer-links-list">
-                <button className="footer-link-btn" onClick={() => navigateTo('home')}>Home</button>
-                <button className="footer-link-btn" onClick={() => navigateTo('services')}>Standalone Services ($5–$9)</button>
-                <button className="footer-link-btn" onClick={() => navigateTo('pricing')}>Plans & Pricing ($20–$35)</button>
-                <button className="footer-link-btn" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setTimeout(() => scrollToExplorer('all'), 80); }}>Scholarship Directory</button>
-                <button className="footer-link-btn" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setTimeout(() => { const el = document.getElementById('study-destinations'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }}>Study Destinations</button>
-                <button className="footer-link-btn" onClick={() => setShowCommunityModal(true)}>Contact Counselors</button>
-                <a href="#disclaimer" className="footer-link-btn" onClick={(e) => { e.preventDefault(); alert('Scholarship Disclaimer: Uraan aggregates verified information exclusively from official government and university portals. No fees are ever charged to students.') }}>Scholarship Disclaimer</a>
+                <button className="footer-link-btn" onClick={() => navigateTo('home')}>{tx('Home')}</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('services')}>{language === 'bn' ? 'আলাদা সেবা ($5–$9)' : 'Standalone Services ($5–$9)'}</button>
+                <button className="footer-link-btn" onClick={() => navigateTo('pricing')}>{language === 'bn' ? 'পরিকল্পনা ও মূল্য ($20–$35)' : 'Plans & Pricing ($20–$35)'}</button>
+                <button className="footer-link-btn" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setTimeout(() => scrollToExplorer('all'), 80); }}>{tx('Scholarship Directory')}</button>
+                <button className="footer-link-btn" onClick={() => { if (currentPage !== 'home') navigateTo('home'); setTimeout(() => { const el = document.getElementById('study-destinations'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }}>{tx('Study Destinations')}</button>
+                <button className="footer-link-btn" onClick={() => setShowCommunityModal(true)}>{tx('Contact Counselors')}</button>
+                <a href="#disclaimer" className="footer-link-btn" onClick={(e) => { e.preventDefault(); alert(language === 'bn' ? 'বৃত্তির বিজ্ঞপ্তি: Uraan শুধুমাত্র সরকারি ও বিশ্ববিদ্যালয়ের অফিশিয়াল পোর্টাল থেকে যাচাইকৃত তথ্য সংগ্রহ করে। শিক্ষার্থীদের কাছ থেকে কোনো বৃত্তি ফি নেওয়া হয় না।' : 'Scholarship Disclaimer: Uraan aggregates verified information exclusively from official government and university portals. No fees are ever charged to students.') }}>{language === 'bn' ? 'বৃত্তির বিজ্ঞপ্তি' : 'Scholarship Disclaimer'}</a>
               </div>
             </div>
           </div>
 
           <div className="footer-bottom-bar">
-            <span>&copy; 2026 Uraan &bull; All rights reserved.</span>
+            <span>&copy; 2026 Uraan &bull; {tx('All rights reserved.')}</span>
             <div className="footer-legal-row">
-              <a href="#privacy" onClick={(e) => { e.preventDefault(); alert('Privacy Policy: Uraan upholds strict data protection standards.') }}>Privacy Policy</a>
+              <a href="#privacy" onClick={(e) => { e.preventDefault(); alert(language === 'bn' ? 'গোপনীয়তা নীতি: Uraan কঠোর তথ্য সুরক্ষা মান বজায় রাখে।' : 'Privacy Policy: Uraan upholds strict data protection standards.') }}>{tx('Privacy Policy')}</a>
               <span>&bull;</span>
-              <a href="#terms" onClick={(e) => { e.preventDefault(); alert('Terms of Service: Free educational portal for students worldwide.') }}>Terms & Conditions</a>
+              <a href="#terms" onClick={(e) => { e.preventDefault(); alert(language === 'bn' ? 'সেবার শর্তাবলি: বিশ্বজুড়ে শিক্ষার্থীদের জন্য বিনামূল্যের শিক্ষামূলক পোর্টাল।' : 'Terms of Service: Free educational portal for students worldwide.') }}>{tx('Terms & Conditions')}</a>
               <span>&bull;</span>
-              <a href="#sources" onClick={(e) => { e.preventDefault(); alert('Official Sources: All links lead directly to authorized university and government domains.') }}>✓ Official Sources</a>
+              <a href="#sources" onClick={(e) => { e.preventDefault(); alert(language === 'bn' ? 'অফিশিয়াল সূত্র: সব লিংক অনুমোদিত বিশ্ববিদ্যালয় ও সরকারি ডোমেইনে নিয়ে যায়।' : 'Official Sources: All links lead directly to authorized university and government domains.') }}>✓ {tx('Official Sources')}</a>
             </div>
           </div>
         </div>
@@ -2530,8 +2576,7 @@ function App() {
                     </span>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#059669' }}>$15</span>
-                    <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block' }}>approx. ৳1,650 BDT</span>
+                    <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#059669' }}>{formatBdt(1650, language)}</span>
                   </div>
                 </div>
 
@@ -3657,6 +3702,7 @@ function App() {
         onSaveTimeline={setStudentTimeline}
       />
     </div>
+    </LanguageProvider>
   )
 }
 

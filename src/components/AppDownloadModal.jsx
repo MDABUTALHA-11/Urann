@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLanguage } from '../LanguageContext'
 import {
   Smartphone,
   Download,
@@ -15,6 +16,7 @@ import {
 import uraanLogo from '../assets/uraan_logo.jpeg'
 
 export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNativeInstall, isInstalled }) {
+  const isBangla = useLanguage() === 'bn'
   return (
     <section className="section-app-download" id="download-app" aria-label="Download Uraan App">
       <div className="container">
@@ -24,29 +26,31 @@ export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNa
           <div className="app-download-left">
             <div className="app-download-pill">
               <Smartphone size={14} />
-              <span>Uraan Mobile &amp; Desktop App &bull; v2.6</span>
+              <span>{isBangla ? 'Uraan মোবাইল ও ডেস্কটপ অ্যাপ • v2.6' : 'Uraan Mobile & Desktop App • v2.6'}</span>
             </div>
 
             <h2 className="app-download-title">
-              Carry 120+ Global Scholarships <span>In Your Pocket</span>
+              {isBangla ? <>১২০টিরও বেশি আন্তর্জাতিক বৃত্তি <span>এখন আপনার হাতেই</span></> : <>Carry 120+ Global Scholarships <span>In Your Pocket</span></>}
             </h2>
 
             <p className="app-download-desc">
-              Install the Uraan App on Android, iPhone, Windows, or Mac for instant offline access to deadlines, your saved shortlist, SOP templates, and the eligibility calculator.
+              {isBangla
+                ? 'আবেদনের শেষ সময়, সংরক্ষিত বৃত্তি, SOP টেমপ্লেট ও যোগ্যতা ক্যালকুলেটর অফলাইনে ব্যবহার করতে Android, iPhone, Windows বা Mac-এ Uraan অ্যাপ ইনস্টল করুন।'
+                : 'Install the Uraan App on Android, iPhone, Windows, or Mac for instant offline access to deadlines, your saved shortlist, SOP templates, and the eligibility calculator.'}
             </p>
 
             <div className="app-download-perks">
               <div className="app-perk-item">
                 <Zap size={15} />
-                <span>Instant 1-Tap Launch</span>
+                <span>{isBangla ? 'এক ট্যাপে অ্যাপ চালু' : 'Instant 1-Tap Launch'}</span>
               </div>
               <div className="app-perk-item">
                 <WifiOff size={15} />
-                <span>Offline Shortlist Access</span>
+                <span>{isBangla ? 'অফলাইনে সংরক্ষিত তালিকা' : 'Offline Shortlist Access'}</span>
               </div>
               <div className="app-perk-item">
                 <BellRing size={15} />
-                <span>2026/27 Cycle Alerts</span>
+                <span>{isBangla ? '২০২৬/২৭ সেশনের বিজ্ঞপ্তি' : '2026/27 Cycle Alerts'}</span>
               </div>
             </div>
 
@@ -54,7 +58,7 @@ export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNa
               {isInstalled ? (
                 <div className="app-installed-badge">
                   <CheckCircle2 size={18} />
-                  <span>Uraan App Installed on This Device</span>
+                  <span>{isBangla ? 'এই ডিভাইসে Uraan অ্যাপ ইনস্টল করা আছে' : 'Uraan App Installed on This Device'}</span>
                 </div>
               ) : (
                 <>
@@ -70,7 +74,7 @@ export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNa
                     }}
                   >
                     <Download size={18} />
-                    <span>{canNativeInstall ? 'Install Uraan App Now' : 'Download Uraan App'}</span>
+                    <span>{canNativeInstall ? (isBangla ? 'এখনই Uraan অ্যাপ ইনস্টল করুন' : 'Install Uraan App Now') : (isBangla ? 'Uraan অ্যাপ ডাউনলোড করুন' : 'Download Uraan App')}</span>
                   </button>
 
                   <button
@@ -109,18 +113,18 @@ export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNa
                 </div>
 
                 <div className="app-phone-stat-box">
-                  <span>Live Open Portals</span>
-                  <strong>35+ Active</strong>
+                  <span>{isBangla ? 'চলমান আবেদন পোর্টাল' : 'Live Open Portals'}</span>
+                  <strong>{isBangla ? '৩৫টিরও বেশি' : '35+ Active'}</strong>
                 </div>
 
                 <div className="app-phone-mini-list">
                   <div className="app-phone-mini-row">
                     <span>🇩🇪 DAAD Germany</span>
-                    <span className="tag-open">Open</span>
+                    <span className="tag-open">{isBangla ? 'চলছে' : 'Open'}</span>
                   </div>
                   <div className="app-phone-mini-row">
                     <span>🇯🇵 MEXT Japan</span>
-                    <span className="tag-open">Open</span>
+                    <span className="tag-open">{isBangla ? 'চলছে' : 'Open'}</span>
                   </div>
                   <div className="app-phone-mini-row">
                     <span>🇬🇧 Chevening UK</span>
@@ -134,7 +138,7 @@ export function AppDownloadBanner({ onOpenDownloadModal, onTriggerInstall, canNa
                   onClick={() => onOpenDownloadModal('android')}
                 >
                   <Download size={13} />
-                  <span>Get App</span>
+                  <span>{isBangla ? 'অ্যাপ নিন' : 'Get App'}</span>
                 </button>
               </div>
             </div>
@@ -154,6 +158,7 @@ export default function AppDownloadModal({
   onTriggerInstall
 }) {
   const [platform, setPlatform] = useState(initialPlatform)
+  const isBangla = useLanguage() === 'bn'
 
   if (!isOpen) return null
 
@@ -169,10 +174,10 @@ export default function AppDownloadModal({
           <div>
             <div className="app-modal-badge">
               <Sparkles size={13} />
-              <span>Official Uraan App</span>
+              <span>{isBangla ? 'Uraan-এর অফিশিয়াল অ্যাপ' : 'Official Uraan App'}</span>
             </div>
-            <h3>Download &amp; Install Uraan</h3>
-            <p>Fast, lightweight, zero-ads standalone app experience for your device.</p>
+            <h3>{isBangla ? 'Uraan ডাউনলোড ও ইনস্টল করুন' : 'Download & Install Uraan'}</h3>
+            <p>{isBangla ? 'আপনার ডিভাইসে দ্রুত, হালকা ও বিজ্ঞাপনমুক্ত অ্যাপ অভিজ্ঞতা পান।' : 'Fast, lightweight, zero-ads standalone app experience for your device.'}</p>
           </div>
         </div>
 
@@ -181,19 +186,19 @@ export default function AppDownloadModal({
           <div className="app-modal-native-box installed">
             <CheckCircle2 size={20} />
             <div>
-              <strong>Already Installed!</strong>
-              <span>Uraan is ready on your home screen / app launcher.</span>
+              <strong>{isBangla ? 'ইনস্টল করা হয়েছে!' : 'Already Installed!'}</strong>
+              <span>{isBangla ? 'আপনার হোম স্ক্রিন বা অ্যাপ লঞ্চারে Uraan প্রস্তুত।' : 'Uraan is ready on your home screen / app launcher.'}</span>
             </div>
           </div>
         ) : canNativeInstall ? (
           <div className="app-modal-native-box">
             <div>
-              <strong>1-Click Instant Install Available</strong>
-              <span>Your browser supports direct app installation without an app store.</span>
+              <strong>{isBangla ? 'এক ক্লিকেই ইনস্টল করা যাবে' : '1-Click Instant Install Available'}</strong>
+              <span>{isBangla ? 'আপনার ব্রাউজারে অ্যাপ স্টোর ছাড়াই সরাসরি ইনস্টল করা যায়।' : 'Your browser supports direct app installation without an app store.'}</span>
             </div>
             <button type="button" className="btn-app-native-install" onClick={onTriggerInstall}>
               <Download size={16} />
-              <span>Install Now</span>
+              <span>{isBangla ? 'এখনই ইনস্টল করুন' : 'Install Now'}</span>
             </button>
           </div>
         ) : null}
@@ -231,13 +236,13 @@ export default function AppDownloadModal({
           {platform === 'android' && (
             <ol className="app-install-steps">
               <li>
-                <strong>Open in Chrome:</strong> Make sure you are viewing Uraan in Google Chrome on Android.
+                <strong>{isBangla ? 'Chrome-এ খুলুন:' : 'Open in Chrome:'}</strong> {isBangla ? 'Android-এ Google Chrome থেকে Uraan খুলুন।' : 'Make sure you are viewing Uraan in Google Chrome on Android.'}
               </li>
               <li>
-                <strong>Tap Install:</strong> Click <em>&ldquo;Install Now&rdquo;</em> above or open Chrome&apos;s <strong>⋮ Menu</strong> &rarr; <strong>Add to Home screen / Install app</strong>.
+                <strong>{isBangla ? 'ইনস্টল নির্বাচন করুন:' : 'Tap Install:'}</strong> {isBangla ? <>উপরের <em>“এখনই ইনস্টল করুন”</em> চাপুন অথবা Chrome-এর <strong>⋮ মেনু</strong> → <strong>হোম স্ক্রিনে যোগ করুন / অ্যাপ ইনস্টল করুন</strong> বেছে নিন।</> : <>Click <em>&ldquo;Install Now&rdquo;</em> above or open Chrome&apos;s <strong>⋮ Menu</strong> &rarr; <strong>Add to Home screen / Install app</strong>.</>}
               </li>
               <li>
-                <strong>Launch Anywhere:</strong> Uraan will appear in your Android app drawer with full-screen mode &amp; offline shortlist access.
+                <strong>{isBangla ? 'যেকোনো সময় চালু করুন:' : 'Launch Anywhere:'}</strong> {isBangla ? 'Uraan Android অ্যাপ ড্রয়ারে থাকবে এবং পূর্ণ-পর্দায় অফলাইনে সংরক্ষিত তালিকা দেখা যাবে।' : 'Uraan will appear in your Android app drawer with full-screen mode &amp; offline shortlist access.'}
               </li>
             </ol>
           )}
@@ -245,13 +250,13 @@ export default function AppDownloadModal({
           {platform === 'ios' && (
             <ol className="app-install-steps">
               <li>
-                <strong>Open in Safari:</strong> Visit this page using Apple Safari on your iPhone or iPad.
+                <strong>{isBangla ? 'Safari-তে খুলুন:' : 'Open in Safari:'}</strong> {isBangla ? 'iPhone বা iPad-এ Apple Safari ব্যবহার করে এই পেজ খুলুন।' : 'Visit this page using Apple Safari on your iPhone or iPad.'}
               </li>
               <li>
-                <strong>Tap Share (<Share size={13} style={{ display: 'inline', verticalAlign: 'middle' }} />):</strong> Tap the Share icon at the bottom of Safari.
+                <strong>{isBangla ? 'শেয়ার চাপুন (' : 'Tap Share ('}<Share size={13} style={{ display: 'inline', verticalAlign: 'middle' }} />):</strong> {isBangla ? 'Safari-এর নিচে থাকা শেয়ার আইকনে চাপুন।' : 'Tap the Share icon at the bottom of Safari.'}
               </li>
               <li>
-                <strong>Add to Home Screen:</strong> Scroll down, tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.
+                <strong>{isBangla ? 'হোম স্ক্রিনে যোগ করুন:' : 'Add to Home Screen:'}</strong> {isBangla ? <>নিচে স্ক্রল করে <strong>হোম স্ক্রিনে যোগ করুন</strong>, তারপর <strong>যোগ করুন</strong> চাপুন।</> : <>Scroll down, tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</>}
               </li>
             </ol>
           )}
@@ -259,13 +264,13 @@ export default function AppDownloadModal({
           {platform === 'desktop' && (
             <ol className="app-install-steps">
               <li>
-                <strong>Use Chrome or Edge:</strong> Open Uraan in Google Chrome or Microsoft Edge on Windows/macOS.
+                <strong>{isBangla ? 'Chrome বা Edge ব্যবহার করুন:' : 'Use Chrome or Edge:'}</strong> {isBangla ? 'Windows/macOS-এ Google Chrome বা Microsoft Edge থেকে Uraan খুলুন।' : 'Open Uraan in Google Chrome or Microsoft Edge on Windows/macOS.'}
               </li>
               <li>
-                <strong>Click the Install Icon:</strong> Look for the <strong>Install Uraan App</strong> icon in the right side of your address bar (or click <em>Install Now</em> above).
+                <strong>{isBangla ? 'ইনস্টল আইকনে ক্লিক করুন:' : 'Click the Install Icon:'}</strong> {isBangla ? <>অ্যাড্রেস বারের ডান পাশে <strong>Uraan অ্যাপ ইনস্টল</strong> আইকনটি খুঁজুন (অথবা উপরের <em>এখনই ইনস্টল করুন</em> চাপুন)।</> : <>Look for the <strong>Install Uraan App</strong> icon in the right side of your address bar (or click <em>Install Now</em> above).</>}
               </li>
               <li>
-                <strong>Pin to Taskbar / Dock:</strong> Launch Uraan in its own dedicated desktop window anytime.
+                <strong>{isBangla ? 'টাস্কবার / Dock-এ পিন করুন:' : 'Pin to Taskbar / Dock:'}</strong> {isBangla ? 'নিজস্ব ডেস্কটপ উইন্ডোতে যেকোনো সময় Uraan চালু করুন।' : 'Launch Uraan in its own dedicated desktop window anytime.'}
               </li>
             </ol>
           )}

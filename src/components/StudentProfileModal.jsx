@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { useLanguage } from '../LanguageContext'
 import {
   X,
   User,
@@ -120,6 +121,7 @@ export default function StudentProfileModal({
   timeline,
   onSaveTimeline
 }) {
+  const language = useLanguage()
   const [activeTab, setActiveTab] = useState('timeline')
   const [name, setName] = useState(profile.name || '')
   const [about, setAbout] = useState(profile.about || '')
@@ -230,18 +232,22 @@ export default function StudentProfileModal({
               )}
             </div>
             <div>
-              <h2 className="sp-title">{name ? `${name}'s Study Journey` : 'Student Profile & Goal Timeline'}</h2>
+              <h2 className="sp-title">{name
+                ? (language === 'bn' ? `${name}-এর শিক্ষাযাত্রা` : `${name}'s Study Journey`)
+                : (language === 'bn' ? 'শিক্ষার্থী প্রোফাইল ও লক্ষ্যের সময়রেখা' : 'Student Profile & Goal Timeline')}</h2>
               <p className="sp-subtitle">
-                <Globe size={14} /> Target Country: <strong>{effectiveCountry}</strong>
+                <Globe size={14} /> {language === 'bn' ? 'লক্ষ্য দেশ:' : 'Target Country:'} <strong>{effectiveCountry}</strong>
                 {daysToGoal !== null && (
                   <span className="sp-days-badge">
-                    {daysToGoal >= 0 ? `${daysToGoal} days to goal` : 'Goal date reached!'}
+                    {daysToGoal >= 0
+                      ? (language === 'bn' ? `লক্ষ্যে পৌঁছাতে ${daysToGoal} দিন` : `${daysToGoal} days to goal`)
+                      : (language === 'bn' ? 'লক্ষ্যের তারিখে পৌঁছেছেন!' : 'Goal date reached!')}
                   </span>
                 )}
               </p>
             </div>
           </div>
-          <button type="button" className="sp-close-btn" onClick={onClose} aria-label="Close Student Profile">
+          <button type="button" className="sp-close-btn" onClick={onClose} aria-label={language === 'bn' ? 'শিক্ষার্থী প্রোফাইল বন্ধ করুন' : 'Close Student Profile'}>
             <X size={18} />
           </button>
         </div>
@@ -249,7 +255,7 @@ export default function StudentProfileModal({
         {/* Progress Summary Bar */}
         <div className="sp-progress-strip">
           <div className="sp-progress-meta">
-            <span><Target size={14} /> Goal Progress to Reach {effectiveCountry}</span>
+            <span><Target size={14} /> {language === 'bn' ? `${effectiveCountry}-এ পৌঁছানোর লক্ষ্যে অগ্রগতি` : `Goal Progress to Reach ${effectiveCountry}`}</span>
             <strong>{completedCount} / {timeline.length} Milestones ({progressPct}%)</strong>
           </div>
           <div className="sp-progress-track">
@@ -265,7 +271,7 @@ export default function StudentProfileModal({
             onClick={() => setActiveTab('timeline')}
           >
             <Flag size={15} />
-            <span>Goal Timeline ({timeline.length})</span>
+            <span>{language === 'bn' ? `লক্ষ্যের সময়রেখা (${timeline.length})` : `Goal Timeline (${timeline.length})`}</span>
           </button>
           <button
             type="button"
@@ -273,7 +279,7 @@ export default function StudentProfileModal({
             onClick={() => setActiveTab('profile')}
           >
             <Edit3 size={15} />
-            <span>Student Profile</span>
+            <span>{language === 'bn' ? 'শিক্ষার্থী প্রোফাইল' : 'Student Profile'}</span>
           </button>
         </div>
 
@@ -290,8 +296,8 @@ export default function StudentProfileModal({
                   )}
                 </div>
                 <div className="sp-photo-actions">
-                  <h4>Profile Picture</h4>
-                  <p>Upload a clear headshot or avatar for your scholarship profile.</p>
+                  <h4>{language === 'bn' ? 'প্রোফাইল ছবি' : 'Profile Picture'}</h4>
+                  <p>{language === 'bn' ? 'আপনার বৃত্তির প্রোফাইলের জন্য পরিষ্কার ছবি বা অ্যাভাটার আপলোড করুন।' : 'Upload a clear headshot or avatar for your scholarship profile.'}</p>
                   <div className="sp-photo-btns">
                     <button
                       type="button"
@@ -299,7 +305,7 @@ export default function StudentProfileModal({
                       onClick={() => fileInputRef.current?.click()}
                     >
                       <Camera size={14} />
-                      <span>Upload Photo</span>
+                      <span>{language === 'bn' ? 'ছবি আপলোড করুন' : 'Upload Photo'}</span>
                     </button>
                     {avatar && (
                       <button
@@ -308,7 +314,7 @@ export default function StudentProfileModal({
                         onClick={() => setAvatar('')}
                       >
                         <Trash2 size={14} />
-                        <span>Remove</span>
+                        <span>{language === 'bn' ? 'সরান' : 'Remove'}</span>
                       </button>
                     )}
                   </div>
@@ -324,18 +330,18 @@ export default function StudentProfileModal({
 
               <div className="sp-form-grid">
                 <div className="sp-field">
-                  <label htmlFor="sp-name">Student Name</label>
+                  <label htmlFor="sp-name">{language === 'bn' ? 'শিক্ষার্থীর নাম' : 'Student Name'}</label>
                   <input
                     id="sp-name"
                     type="text"
-                    placeholder="e.g., Ayesha Rahman"
+                    placeholder={language === 'bn' ? 'যেমন: আয়েশা রহমান' : 'e.g., Ayesha Rahman'}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                   />
                 </div>
 
                 <div className="sp-field">
-                  <label htmlFor="sp-country">Country to Read (Study Destination)</label>
+                  <label htmlFor="sp-country">{language === 'bn' ? 'পড়াশোনার গন্তব্য দেশ' : 'Country to Read (Study Destination)'}</label>
                   <select
                     id="sp-country"
                     value={countryToRead}
@@ -349,11 +355,11 @@ export default function StudentProfileModal({
 
                 {countryToRead === 'Other' && (
                   <div className="sp-field">
-                    <label htmlFor="sp-custom-country">Specify Country</label>
+                    <label htmlFor="sp-custom-country">{language === 'bn' ? 'দেশের নাম লিখুন' : 'Specify Country'}</label>
                     <input
                       id="sp-custom-country"
                       type="text"
-                      placeholder="Enter target country"
+                      placeholder={language === 'bn' ? 'লক্ষ্য দেশের নাম লিখুন' : 'Enter target country'}
                       value={customCountry}
                       onChange={(e) => setCustomCountry(e.target.value)}
                     />
@@ -361,7 +367,7 @@ export default function StudentProfileModal({
                 )}
 
                 <div className="sp-field">
-                  <label htmlFor="sp-target-date">Target Arrival / Intake Date</label>
+                  <label htmlFor="sp-target-date">{language === 'bn' ? 'পৌঁছানো / শিক্ষাবর্ষ শুরুর লক্ষ্য তারিখ' : 'Target Arrival / Intake Date'}</label>
                   <input
                     id="sp-target-date"
                     type="date"
@@ -372,11 +378,11 @@ export default function StudentProfileModal({
               </div>
 
               <div className="sp-field">
-                <label htmlFor="sp-about">About Me (Academic Background, Target Degree & Goals)</label>
+                <label htmlFor="sp-about">{language === 'bn' ? 'আমার সম্পর্কে (শিক্ষাগত যোগ্যতা, লক্ষ্য ডিগ্রি ও উদ্দেশ্য)' : 'About Me (Academic Background, Target Degree & Goals)'}</label>
                 <textarea
                   id="sp-about"
                   rows={3}
-                  placeholder="e.g., BSc in Computer Science (CGPA 3.78/4.00), aiming for an MSc in AI with a fully funded scholarship..."
+                  placeholder={language === 'bn' ? 'যেমন: কম্পিউটার সায়েন্সে BSc (CGPA 3.78/4.00), সম্পূর্ণ বৃত্তি নিয়ে AI-তে MSc করার লক্ষ্য...' : 'e.g., BSc in Computer Science (CGPA 3.78/4.00), aiming for an MSc in AI with a fully funded scholarship...'}
                   value={about}
                   onChange={(e) => setAbout(e.target.value)}
                 />
@@ -390,7 +396,7 @@ export default function StudentProfileModal({
                 )}
                 <button type="submit" className="sp-save-btn">
                   <Sparkles size={15} />
-                  <span>Save Student Profile</span>
+                  <span>{language === 'bn' ? 'শিক্ষার্থী প্রোফাইল সংরক্ষণ করুন' : 'Save Student Profile'}</span>
                 </button>
               </div>
             </form>
@@ -410,7 +416,7 @@ export default function StudentProfileModal({
                         type="button"
                         className="sp-status-toggle"
                         onClick={() => cycleMilestoneStatus(item.id)}
-                        title="Click to cycle status: Pending -> In Progress -> Completed"
+                        title={language === 'bn' ? 'অবস্থা পরিবর্তন করুন: অপেক্ষমাণ → চলমান → সম্পন্ন' : 'Click to cycle status: Pending -> In Progress -> Completed'}
                       >
                         {item.status === 'completed' ? (
                           <CheckCircle2 size={16} />
@@ -442,7 +448,7 @@ export default function StudentProfileModal({
                             type="button"
                             className="sp-delete-ms-btn"
                             onClick={() => deleteMilestone(item.id)}
-                            title="Remove milestone"
+                            title={language === 'bn' ? 'মাইলফলক সরান' : 'Remove milestone'}
                           >
                             <Trash2 size={13} />
                           </button>
@@ -456,11 +462,11 @@ export default function StudentProfileModal({
 
               {/* Add new milestone */}
               <form className="sp-add-milestone-form" onSubmit={handleAddMilestone}>
-                <h4><Plus size={15} /> Set a New Milestone to Reach {effectiveCountry}</h4>
+                <h4><Plus size={15} /> {language === 'bn' ? `${effectiveCountry}-এ পৌঁছানোর নতুন মাইলফলক যোগ করুন` : `Set a New Milestone to Reach ${effectiveCountry}`}</h4>
                 <div className="sp-add-grid">
                   <input
                     type="text"
-                    placeholder="Milestone title (e.g., Email 5 Professors)"
+                    placeholder={language === 'bn' ? 'মাইলফলকের নাম (যেমন: ৫ জন অধ্যাপককে ইমেইল)' : 'Milestone title (e.g., Email 5 Professors)'}
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     required
@@ -473,7 +479,7 @@ export default function StudentProfileModal({
                 </div>
                 <input
                   type="text"
-                  placeholder="Optional note or checklist detail..."
+                  placeholder={language === 'bn' ? 'ঐচ্ছিক নোট বা চেকলিস্টের বিবরণ...' : 'Optional note or checklist detail...'}
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                 />
@@ -483,7 +489,7 @@ export default function StudentProfileModal({
                   </button>
                   <button type="submit" className="sp-add-btn">
                     <Plus size={14} />
-                    <span>Add to Timeline</span>
+                    <span>{language === 'bn' ? 'সময়রেখায় যোগ করুন' : 'Add to Timeline'}</span>
                   </button>
                 </div>
               </form>
