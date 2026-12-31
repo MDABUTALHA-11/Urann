@@ -8,7 +8,6 @@ import bannerMotivation from './assets/banner_motivation.jpg'
 import bannerMountains from './assets/banner_mountains.jpg'
 import heroLandmarks from './assets/hero_landmarks.jpg'
 import heroTravelPanorama from './assets/hero_travel_panorama.jpg'
-import scholarshipHero from './assets/scholarship_hero.png'
 
 // Icons
 import {
@@ -845,6 +844,13 @@ function App() {
                 Discover real fully funded scholarships, world-class universities, and proven admission pathways — tailored for students from Bangladesh to 40+ countries worldwide.
               </p>
 
+              <svg className="pen-trace-motion" viewBox="0 0 520 54" role="img" aria-label="Write your own study abroad journey">
+                <path id="uraanJourneyPath" d="M12 38 C110 4 186 50 282 18 S430 8 508 34" fill="none" stroke="transparent" />
+                <text>
+                  <textPath href="#uraanJourneyPath" startOffset="0%">WRITE YOUR OWN JOURNEY</textPath>
+                </text>
+              </svg>
+
               {/* Floating Verified Scholar Acceptance Showcase */}
               <div className="hero-scholar-showcase">
                 <div style={{ display: 'flex', marginLeft: '4px' }}>
@@ -1376,54 +1382,41 @@ function App() {
               </span>
               <h2 className="section-title">How Uraan Works</h2>
               <p className="section-subtitle" style={{ margin: '0 auto' }}>
-                A transparent 4-step framework engineered to take international applicants from zero to accepted with full scholarship funding.
+                A complete 6-stage site roadmap—from discovering opportunities to preparing for departure.
               </p>
             </div>
 
-            <div className="steps-four-grid">
-              <div className="step-card-item">
-                <div style={{ height: '140px', borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', background: 'var(--surface-sunken)' }}>
-                  <img src={heroLandmarks} alt="Find Opportunities" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
-                </div>
-                <div className="step-num-pill">01 — Explore</div>
-                <h3>Find Opportunities</h3>
-                <p>
-                  Discover verified scholarships, top universities and study destinations matching your GPA and budget in USD ($).
-                </p>
-              </div>
-
-              <div className="step-card-item">
-                <div style={{ height: '140px', borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', background: '#ecfdf5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <img src={scholarshipHero} alt="Compare Requirements" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
-                </div>
-                <div className="step-num-pill">02 — Check Eligibility</div>
-                <h3>Compare Requirements</h3>
-                <p>
-                  Review GPA equivalence, language test rules, blocked account requirements, and funding benefits.
-                </p>
-              </div>
-
-              <div className="step-card-item">
-                <div style={{ height: '140px', borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', background: 'var(--surface-sunken)' }}>
-                  <img src={bannerMotivation} alt="Generate Documents" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
-                </div>
-                <div className="step-num-pill">03 — Prepare</div>
-                <h3>Generate Documents</h3>
-                <p>
-                  Build custom academic CVs, winning Statements of Purpose (SOP), and professor cold emails customized with your given name.
-                </p>
-              </div>
-
-              <div className="step-card-item">
-                <div style={{ height: '140px', borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', background: 'var(--surface-sunken)' }}>
-                  <img src={heroTravelPanorama} alt="Submit & Secure Visa" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
-                </div>
-                <div className="step-num-pill">04 — Apply & Track</div>
-                <h3>Submit & Secure Visa</h3>
-                <p>
-                  Submit your application directly on official portals and follow our visa roadmap with verified 98.4% success.
-                </p>
-              </div>
+            <div className="site-roadmap" aria-label="URAAN website study roadmap">
+              <article className="site-roadmap-step">
+                <div className="site-roadmap-node">01</div>
+                <h3>Discover</h3>
+                <p>Explore running, upcoming and fully funded scholarships.</p>
+              </article>
+              <article className="site-roadmap-step">
+                <div className="site-roadmap-node">02</div>
+                <h3>Compare</h3>
+                <p>Check destination, eligibility, budget and funding details.</p>
+              </article>
+              <article className="site-roadmap-step">
+                <div className="site-roadmap-node">03</div>
+                <h3>Calculate</h3>
+                <p>Estimate eligibility, living cost and solvency requirements.</p>
+              </article>
+              <article className="site-roadmap-step">
+                <div className="site-roadmap-node">04</div>
+                <h3>Prepare</h3>
+                <p>Use CV, SOP, IELTS and document preparation resources.</p>
+              </article>
+              <article className="site-roadmap-step">
+                <div className="site-roadmap-node">05</div>
+                <h3>Apply</h3>
+                <p>Follow official portals and track your application journey.</p>
+              </article>
+              <article className="site-roadmap-step">
+                <div className="site-roadmap-node">06</div>
+                <h3>Depart</h3>
+                <p>Complete visa, pre-departure and travel planning.</p>
+              </article>
             </div>
 
           </div>
